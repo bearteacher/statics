@@ -1,0 +1,675 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>210 第十一週｜作品欣賞與期末專題規劃</title><style>
+:root{
+  --paper:#FCFBF8;--field:#E7EDF0;--ink:#203246;--sub:#536C80;--pale:#C4D6DE;
+  --soft:#E6EEF2;--rule:#B4C9D9;--akane:#C52832;
+  --serif:"Noto Serif TC","Songti TC","Source Han Serif TC","Yu Mincho","MS Mincho",serif;
+  --sans:"Noto Sans TC","PingFang TC","Hiragino Sans","Microsoft JhengHei",sans-serif;
+  --mono:"JetBrains Mono","Cascadia Mono","Consolas","Menlo","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--field);color:var(--ink);font-family:var(--sans);
+  padding:2.2rem 0 4rem}
+.stage{--pw:min(92vw, 790px);display:flex;flex-direction:column;
+  align-items:center;gap:1.8rem}
+.paper{display:flex;flex-direction:column;position:relative;width:var(--pw);
+  min-height:22em;height:auto;background:var(--paper);
+  border:1px solid var(--rule);box-shadow:0 1px 2px rgba(43,57,69,.06),0 18px 44px rgba(43,57,69,.14);
+  font-size:clamp(12px, calc(var(--pw)/46), 17px);padding:2.9em 2.6em 3.4em;
+  scroll-margin-top:1.6rem;--accent:var(--sub);--tint:var(--soft)}
+.paper::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:var(--accent)}
+@media (max-width:640px){.stage{--pw:94vw}}
+
+.side{position:absolute;top:2.8em;right:.9em;display:flex;flex-direction:column;align-items:center;
+  font-family:var(--serif);font-size:.88em;color:var(--accent);opacity:.9}
+.side span{line-height:1.42;display:block}
+.side span.dot{font-size:.55em;line-height:2.2;opacity:.7}
+.side::after{content:"";display:block;margin-top:.5em;width:1px;height:3em;background:var(--accent);opacity:.4}
+.folio{position:absolute;bottom:1.1em;right:1.9em;font-family:var(--serif);color:var(--sub);
+  font-size:.74em;letter-spacing:.2em}
+.folio b{font-weight:400;font-size:1.6em;color:var(--ink);margin:0 .18em}
+
+.eyebrow{font-size:.82em;letter-spacing:.4em;color:var(--accent);font-weight:700;
+  padding-bottom:.65em;border-bottom:2px solid var(--accent);margin-right:2.2em}
+h1{font-family:var(--serif);font-size:2em;line-height:1.32;font-weight:700;
+  margin:.55em 1.8em .3em 0;letter-spacing:.03em}
+
+.body{display:flex;flex-direction:column;gap:1.15em}
+figure{margin:0;display:flex;align-items:center;justify-content:center}
+figure img{display:block;width:100%;height:auto}
+
+ul.items{list-style:none;margin:0;padding:0}
+ul.items li{position:relative;padding:.55em 0 .55em 1.5em;font-size:1.02em;line-height:1.75;
+  border-top:1px solid var(--rule)}
+ul.items li:last-child{border-bottom:1px solid var(--rule)}
+ul.items li::before{content:"";position:absolute;left:.1em;top:1.25em;width:.5em;height:.5em;background:var(--accent)}
+ul.items li b{color:var(--accent)}
+
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:.55em 0 .55em 2.2em;
+  font-size:1.02em;line-height:1.65;border-bottom:1px solid var(--rule)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:.62em;width:1.5em;height:1.5em;
+  line-height:1.5em;text-align:center;background:var(--accent);color:var(--paper);
+  font-family:var(--serif);font-size:.85em}
+ol.steps li b{color:var(--accent)}
+
+.foot{margin-top:.7em;background:var(--tint);border-left:5px solid var(--accent);
+  padding:.75em 1em;font-size:1em;line-height:1.65;flex:0 0 auto}
+.foot b{color:var(--accent)}
+.warn{background:var(--akane);color:var(--paper);font-family:var(--serif);font-weight:700;
+  font-size:1.05em;padding:.5em .85em;text-align:center;letter-spacing:.05em}
+
+table{border-collapse:collapse;width:100%;font-size:.98em}
+th,td{border:1px solid var(--rule);padding:.62em .75em;text-align:left;line-height:1.6}
+th{background:var(--tint);color:var(--accent);font-weight:700;font-size:.95em}
+td:first-child{font-family:var(--mono);font-weight:700;color:var(--accent);white-space:nowrap}
+tbody tr:nth-child(even){background:#FAFCFD}
+
+/* 程式碼 */
+.code{position:relative;background:#F6F8F6;border:1px solid #DDE4E2;border-left:4px solid var(--accent);
+  padding:.7em .95em .75em}
+.c-label{font-size:.82em;color:var(--sub);letter-spacing:.06em;margin-bottom:.35em;
+  font-family:var(--serif)}
+pre{margin:0;font-family:var(--mono);font-size:1.06em;line-height:1.75;white-space:pre-wrap;
+  word-break:break-word}
+.c-src{color:#203246}
+.c-kw{color:#C52832;font-weight:700}
+.c-fn{color:#0868B2;font-weight:700}
+.c-str{color:#008451}
+.c-num{color:#B87905;font-weight:700}
+.c-com{color:#93A2AC;font-style:italic}
+.c-out{margin-top:.5em;padding-top:.45em;border-top:1px dashed #C9D5D2;color:#4C5B66;font-size:.94em}
+.c-out::before{content:"▸ 執行結果";display:block;font-family:var(--sans);font-size:.8em;
+  color:var(--sub);letter-spacing:.12em;margin-bottom:.25em}
+.c-out.err{color:#C52832}
+.c-out.err::before{content:"▸ 錯誤訊息";color:#C52832}
+.copy{position:absolute;top:.45em;right:.5em;font-family:var(--sans);font-size:.76em;
+  letter-spacing:.1em;color:var(--sub);background:var(--paper);border:1px solid var(--rule);
+  border-radius:3px;padding:.2em .55em;cursor:pointer}
+.copy:hover{background:var(--soft);color:var(--ink)}
+.copy.done{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+
+/* 圖 + 程式 對照 */
+.split{display:grid;grid-template-columns:38% 1fr;gap:1em;align-items:center}
+.split.narrow{grid-template-columns:31% 1fr}
+.split.narrow pre{font-size:.97em}
+.split.stack{grid-template-columns:1fr;gap:.6em}
+.split.big{grid-template-columns:1fr;gap:.7em}
+.split.big{grid-template-rows:auto auto auto}
+.split.big .fc img{width:auto;height:auto;max-width:100%;max-height:26em}
+.split.stack .fc img{max-height:12em;width:auto;margin:0 auto}
+.split .fc{border:1px dashed var(--pale);background:#FBFCFD;padding:.4em;display:flex;
+  align-items:center;justify-content:center}
+.split .fc img{width:100%;max-height:100%;display:block}
+.split .cap{grid-column:1/-1;font-size:.85em;color:var(--sub);font-family:var(--serif);
+  letter-spacing:.1em;margin-bottom:-.35em}
+
+/* 練習操作頁（drill） */
+.drill-time{display:flex;align-items:center;gap:.7em;background:var(--accent);
+  color:var(--paper);padding:.65em 1.1em;margin:.2em 0 .1em}
+.drill-time b{font-family:var(--serif);font-size:3.4em;line-height:.85;font-weight:700}
+.drill-time .u{font-size:1.15em;font-weight:700;letter-spacing:.08em}
+.drill-time .t{margin-left:auto;text-align:right;font-size:.95em;line-height:1.55;opacity:.95}
+.drill-time .t b{font-family:var(--sans);font-size:1em;font-weight:700;line-height:1.55}
+.dsec{margin-top:.2em}
+.dsec h4{font-family:var(--serif);font-size:1.05em;letter-spacing:.2em;margin:0 0 .45em;
+  color:var(--accent);padding-bottom:.3em;border-bottom:2px solid var(--accent)}
+.dsec ol.steps li{font-size:1.12em;padding:.6em 0 .6em 2.3em}
+.dsec ol.steps li::before{top:.72em;width:1.6em;height:1.6em;line-height:1.6em;font-size:.88em}
+.note{background:var(--tint);border-left:5px solid var(--accent);padding:.75em 1em}
+.note h4{font-family:var(--serif);font-size:1em;letter-spacing:.2em;margin:0 0 .35em;color:var(--accent)}
+.note ul{list-style:none;margin:0;padding:0}
+.note li{position:relative;padding:.3em 0 .3em 1.3em;font-size:1.02em;line-height:1.7}
+.note li::before{content:"";position:absolute;left:.1em;top:1.02em;width:.45em;height:.45em;
+  background:var(--accent)}
+.note li b{color:var(--accent)}
+.dex{border:1.6px dashed var(--accent);background:#FBFCFD;padding:.65em .9em}
+.dex h4{font-family:var(--serif);font-size:1em;letter-spacing:.2em;margin:0 0 .4em;color:var(--accent)}
+.dex .row{display:grid;grid-template-columns:auto 1fr;gap:.3em .9em;
+  font-size:1em;line-height:1.65}
+.dex .k{color:var(--accent);font-weight:700;white-space:nowrap}
+.dex .v b{color:var(--ink)}
+
+/* 練習頁 */
+.file{position:absolute;top:2.4em;right:2.9em;font-family:var(--serif);font-size:.86em;
+  font-weight:700;color:var(--accent);border:2px solid var(--accent);padding:.2em .6em;background:var(--paper)}
+.task{background:var(--tint);border:2px solid var(--accent);padding:.9em 1em;
+  font-size:1.15em;line-height:1.8}
+.task b{color:var(--accent)}
+.task .ex{display:block;margin-top:.4em;font-size:.85em;color:var(--sub)}
+.hint{margin-top:.6em;border-top:2px solid var(--accent);padding-top:.5em}
+.hint h4{font-family:var(--serif);font-size:.98em;margin:0 0 .3em;color:var(--accent);letter-spacing:.16em}
+.hint ol{list-style:none;margin:0;padding:0;counter-reset:h}
+.hint ol li{counter-increment:h;position:relative;padding:.28em 0 .28em 1.8em;font-size:.98em;line-height:1.6}
+.hint ol li::before{content:counter(h);position:absolute;left:0;top:.38em;width:1.25em;height:1.25em;
+  line-height:1.25em;text-align:center;background:var(--accent);color:var(--paper);
+  font-size:.78em;font-family:var(--serif)}
+.hint ol li b{color:var(--accent)}
+
+/* 封面 */
+.paper.cover{padding-top:4em}
+.cover .seal{position:absolute;top:2.6em;right:2.8em;width:3.1em;height:3.1em;
+  border:2.5px solid var(--akane);border-radius:3px;color:var(--akane);font-family:var(--serif);
+  font-size:1em;font-weight:700;display:flex;align-items:center;justify-content:center;
+  line-height:1.05;text-align:center;transform:rotate(-4deg)}
+.cover .mark{font-family:var(--serif);font-size:.85em;letter-spacing:.5em;color:var(--sub)}
+.cover h1{font-size:3em;line-height:1.24;margin:.6em 1.4em .3em 0}
+.cover .sub{font-family:var(--serif);font-size:1.15em;letter-spacing:.22em;color:var(--accent);font-weight:600}
+.cover .rule{height:2px;background:var(--accent);margin:1.1em 2em 1.1em 0;opacity:.5}
+.cover .lead{font-size:1.1em;line-height:1.9;background:var(--tint);border-left:6px solid var(--accent);
+  padding:.9em 1em;margin-right:1em}
+.cover .lead b{color:var(--accent)}
+
+@media (max-width:640px){.split{grid-template-columns:1fr}}
+
+.menu-btn{position:fixed;top:1.1rem;right:1.1rem;z-index:30;background:var(--paper);
+  border:1px solid var(--rule);border-radius:2px;color:var(--ink);font-family:var(--serif);
+  font-size:.9rem;letter-spacing:.24em;padding:.6rem 1rem;cursor:pointer;box-shadow:0 2px 10px rgba(43,57,69,.1)}
+.menu-btn:hover{background:var(--soft)}
+.menu-btn:focus-visible,.nav button:focus-visible,.toc li:focus-visible,.copy:focus-visible{outline:2px solid var(--sub);outline-offset:2px}
+.scrim{position:fixed;inset:0;background:rgba(43,57,69,.22);opacity:0;pointer-events:none;transition:opacity .25s;z-index:31}
+.scrim.on{opacity:1;pointer-events:auto}
+.toc{position:fixed;top:0;right:0;height:100%;width:min(23rem,88vw);z-index:32;background:var(--paper);
+  border-left:1px solid var(--rule);transform:translateX(101%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+  padding:2.5rem 1.4rem;overflow-y:auto}
+.toc.on{transform:none}
+.toc h2{font-family:var(--serif);font-size:1rem;letter-spacing:.5em;font-weight:600;color:var(--sub);
+  margin:0 0 1.1rem;padding-bottom:.8rem;border-bottom:1px solid var(--rule)}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{display:flex;gap:.7rem;align-items:baseline;cursor:pointer;padding:.55rem .5rem;
+  border-bottom:1px solid var(--rule);font-size:.9rem;border-left:5px solid var(--accent,var(--pale))}
+.toc li:hover{background:var(--soft)}
+.toc li.cur{background:var(--soft)}
+.paper.cur{box-shadow:0 1px 2px rgba(43,57,69,.06),0 18px 44px rgba(43,57,69,.14),
+  0 0 0 2px var(--accent)}
+.toc .n{font-family:var(--serif);color:var(--accent,var(--sub));min-width:2.4em;font-weight:700;font-size:.85rem}
+.toc .close{position:absolute;top:.9rem;right:1rem;background:none;border:0;font-size:1.3rem;color:var(--sub);cursor:pointer;line-height:1}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:1.1rem;z-index:25;display:flex;
+  align-items:center;gap:.5rem;background:var(--paper);border:1px solid var(--rule);border-radius:999px;
+  padding:.34rem .5rem;box-shadow:0 2px 12px rgba(43,57,69,.12)}
+.nav button{border:0;background:none;cursor:pointer;color:var(--ink);font-size:1rem;padding:.35rem .7rem;border-radius:999px}
+.nav button:hover:not(:disabled){background:var(--soft)}
+.nav button:disabled{color:var(--pale);cursor:default}
+.nav .pos{font-family:var(--serif);font-size:.88rem;color:var(--sub);letter-spacing:.1em;min-width:6.5rem;text-align:center}
+.print{position:fixed;left:1.1rem;bottom:1.1rem;z-index:25;background:none;border:1px solid var(--rule);
+  border-radius:2px;color:var(--sub);font-size:.8rem;letter-spacing:.2em;padding:.5rem .8rem;cursor:pointer;font-family:var(--serif)}
+.print:hover{background:var(--paper)}
+
+
+/* ---------- 右側控制列（大綱／翻頁／列印） ---------- */
+.menu-btn{display:none!important}
+.rail{position:fixed;right:.8rem;top:50%;transform:translateY(-50%);z-index:30;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.rail button{width:2.4rem;height:2.4rem;display:flex;align-items:center;justify-content:center;
+  background:var(--paper);border:1px solid var(--rule);border-radius:6px;color:var(--sub);
+  font-size:1rem;line-height:1;cursor:pointer;padding:0;font-family:var(--sans);
+  box-shadow:0 1px 6px rgba(43,57,69,.1)}
+.rail button:hover:not(:disabled){background:var(--soft);color:var(--ink)}
+.rail button:disabled{color:var(--pale);cursor:default}
+.rail button:focus-visible{outline:2px solid var(--sub);outline-offset:2px}
+.pager{display:flex;flex-direction:column;align-items:center;background:var(--paper);
+  border:1px solid var(--rule);border-radius:6px;overflow:hidden;
+  box-shadow:0 1px 6px rgba(43,57,69,.1)}
+.pager button{border:0;border-radius:0;box-shadow:none;height:2rem;font-size:.8rem}
+.pager .pos{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:100%;min-width:2.4rem;padding:.3rem 0;font-family:var(--serif);color:var(--sub);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);line-height:1.15}
+.pager .pos b{font-weight:600;font-size:.82rem;color:var(--ink)}
+.pager .pos i{font-style:normal;font-size:.66rem}
+.pager .pos s{display:block;width:1.05rem;height:1px;background:var(--rule);margin:.15rem 0;
+  text-decoration:none}
+@media (max-width:640px){.rail{right:.4rem;gap:.35rem}
+  .rail button{width:2.1rem;height:2.1rem}}
+@media print{.rail{display:none!important}}
+
+@media print{
+  @page{size:A4 portrait;margin:0}
+  body{background:#fff;display:block;overflow:visible}
+  .menu-btn,.toc,.scrim,.nav,.print,.copy{display:none!important}
+  .stage{--pw:210mm}
+  .stage{--pw:210mm;gap:0}
+  .paper{display:flex!important;flex-direction:column;width:210mm;min-height:0;height:auto;
+    font-size:11.5pt;border:0;box-shadow:none;page-break-after:always;
+    padding:16mm 15mm 14mm}
+  .paper.cur{box-shadow:none}
+  .paper:last-child{page-break-after:auto}
+}
+
+.stage{--pw:790px}.paper{width:790px;min-height:1117px;padding:45px 55px 57px;font-size:15px}.paper h1{font-size:33px;margin:.48em 15px .3em 0;line-height:1.32}.paper .body{gap:14px}.eyebrow{font-size:12px;font-weight:800;border-bottom-width:3px}.side{font-size:12px;top:55px}.deck{line-height:1.75;color:var(--sub);margin:0 0 16px}.topic{font-family:var(--serif);font-size:20px;color:var(--accent);margin:0 0 9px;font-weight:700}.diagram{background:#FBFCFD;border:1px solid #A7C8DF;padding:10px 13px 8px;margin:0}.diagram svg{display:block;width:100%;height:auto}.diagram figcaption{color:var(--sub);font-size:11px;line-height:1.6;margin-top:4px}.task-grid{display:grid;grid-template-columns:282px 1fr;gap:19px;align-items:start}.task-grid .code{padding:12px 12px 13px;border-left-width:5px}.task-grid pre{font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}.c-label{font-size:11px;margin-bottom:8px;padding-right:40px}.c-fn{color:#0868B2}.c-num{color:#A36400}.c-com{color:#536C80}.variation{border-top:1px solid var(--rule);padding:8px 0;font-size:13px;line-height:1.75}.variation:first-child{border-top:0;padding-top:0}.variation b{color:var(--accent)}.listen-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.listen-grid>div{border-top:3px solid var(--accent);padding-top:8px;font-size:13px;line-height:1.7}.listen-grid b{display:block;color:var(--accent);margin-bottom:4px}.record-link{font-size:11px;color:var(--sub);margin:0}.mini-code{font-family:var(--mono);color:#0868B2;background:#EAF3FA;padding:1px 4px}.overview{display:grid;grid-template-columns:1fr 1fr;gap:14px}.overview div{border-top:3px solid var(--accent);background:var(--tint);padding:14px;line-height:1.8}.overview b{display:block;color:var(--accent)}.body p{line-height:1.8;margin:.1em 0}.paper.cover h1{font-size:49px;margin-right:40px}.cover .lead{font-size:17px}.code-full pre{font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.code-full{padding:15px 18px}.step-label{font-size:12px;color:var(--accent);letter-spacing:.1em}.notes-list{padding-left:20px;margin:0}.notes-list li{line-height:1.8;margin:7px 0}.folio{font-size:11px}.pair-time{background:var(--accent);color:#fff;padding:9px 12px;font-size:12px;line-height:1.7}.paper td:first-child{white-space:normal;font-family:var(--sans)}.paper th{background:#0868B2;color:white}.paper table{font-size:13px}.cover .seal{border-color:#B87905;color:#B87905}.paper .foot{font-size:13px}.rail{right:1rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.toc{width:min(27rem,92vw)}
+@media screen and (max-width:850px){.stage{--pw:94vw}.paper{width:94vw;min-height:0;padding:32px 36px 50px 27px}.paper h1{font-size:28px}.paper.cover h1{font-size:39px}.side{display:none}.task-grid,.overview,.listen-grid{grid-template-columns:1fr}.task-grid pre{font-size:14px}.diagram{padding:8px}.rail{right:4px}.paper .body{gap:13px}}
+@media print{.stage{--pw:210mm;gap:0}.paper{width:210mm;min-height:0;height:auto;padding:13mm 14mm 17mm;font-size:10pt;break-after:page;overflow:visible}.paper h1{font-size:25pt}.paper .body{gap:10px}.deck{font-size:10pt;margin-bottom:10px}.eyebrow{font-size:9pt}.task-grid{grid-template-columns:74mm 1fr;gap:5mm}.task-grid pre{font-size:9.3pt;line-height:1.55}.variation{font-size:9pt;padding:6px 0;line-height:1.65}.listen-grid>div{font-size:9pt}.diagram{break-inside:avoid}.diagram figcaption{font-size:8pt}.code{break-inside:avoid}.code-full pre{font-size:9.2pt;line-height:1.55}.folio{bottom:5mm}.overview{break-inside:avoid}.rail{display:none!important}.paper.cover{min-height:297mm}.paper:last-child{break-after:auto}.side{display:none}.copy{display:none}.record-link{font-size:8pt}}
+
+.diagram{display:block}@media print{body{padding:0!important;margin:0}.paper.cover{min-height:295mm}}
+
+.paper,.paper.cover{min-height:0;height:auto}.paper.cover{padding-top:45px}.paper{padding-bottom:60px}.paper h1{font-size:32px}.diagram{display:block}.optional{border:1px solid var(--rule);padding:12px 14px;background:#F5FAF7}.optional summary{cursor:pointer;color:var(--accent);font-weight:bold;font-size:15px;line-height:1.7}.optional[open] summary{margin-bottom:12px}.optional .code{margin-top:10px}.optional p{font-size:14px;line-height:1.8}.record-link{font-size:14px;line-height:1.8}.core{background:var(--tint);border-left:5px solid var(--accent);padding:11px 14px;font-size:15px;line-height:1.8}.step-label{font-size:14px}.folio{font-size:12px}@media print{.paper,.paper.cover{min-height:0;height:auto}.optional{display:none}.paper{break-after:page}.record-link{font-size:10pt}.core{font-size:10pt}.paper h1{font-size:25pt}.paper:last-child{break-after:auto}}
+</style></head><body><div class="scrim" id="scrim"></div><nav class="toc" id="toc" aria-label="頁面大綱"><button class="close" id="close" aria-label="關閉大綱">×</button><h2>目次</h2><ul><li style="--accent:#0868B2"><span class="n">扉</span><span class="t">作品欣賞與期末專題規劃</span></li><li style="--accent:#008451"><span class="n">一</span><span class="t">類型一　風格仿作</span></li><li style="--accent:#7A3E8E"><span class="n">二</span><span class="t">類型二　音樂 Remix</span></li><li style="--accent:#B87905"><span class="n">三</span><span class="t">怎麼聽一首作品</span></li><li style="--accent:#008451"><span class="n">四</span><span class="t">01　埃及音樂仿作</span></li><li style="--accent:#008451"><span class="n">五</span><span class="t">02　界間迴廊</span></li><li style="--accent:#008451"><span class="n">六</span><span class="t">03　NewJeans can&#x27;t back</span></li><li style="--accent:#7A3E8E"><span class="n">七</span><span class="t">04　Can You Feel My Heart</span></li><li style="--accent:#7A3E8E"><span class="n">八</span><span class="t">05　群青</span></li><li style="--accent:#7A3E8E"><span class="n">九</span><span class="t">06　粥店爛之歌 Mii Remixed</span></li><li style="--accent:#008451"><span class="n">十</span><span class="t">07　叢林深處的快樂回聲</span></li><li style="--accent:#008451"><span class="n">十一</span><span class="t">08　Hardcore</span></li><li style="--accent:#008451"><span class="n">十二</span><span class="t">09　Kahoot 風電子樂</span></li><li style="--accent:#7A3E8E"><span class="n">十三</span><span class="t">10　前前前世 Remix</span></li><li style="--accent:#B87905"><span class="n">十四</span><span class="t">從欣賞到你的專題</span></li><li style="--accent:#B87905"><span class="n">十五</span><span class="t">完成與繳交</span></li></ul></nav><main class="stage"><article id="p1" data-folio="扉" class="paper cover" style="--accent:#0868B2;--tint:#D8EBFA"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">210 班　／　第十一週</div><h1>作品欣賞與期末專題規劃</h1><div class="body"><p>今天做兩件事：<b>聽學長姐的期末作品</b>，看看用 Sonic Pi 能做出什麼樣的音樂；然後<b>決定你自己期末專題的方向</b>。</p><div class="core"><b>第一節</b>　聽十首學長姐作品中的精選六首，看他們的創作構想和程式亮點。<br><b>第二節</b>　填寫「期末專題規劃單」，決定類型、題材和初步的曲式。</div><div class="foot"><b>先說一件事</b>　這些作品來自資優班學長姐，有些程式用了我們沒學過的語法。別擔心：每一首作品頁都有一欄「用我們學過的語法也能做到」，你要學的是他們<b>音樂上的想法</b>，不是程式技巧。</div><div class="foot"><b>怎麼播放</b>　講義和「音樂」資料夾要放在同一個資料夾裡（解壓縮後不要搬動），每一頁的播放器才能直接播放。</div></div></article><article id="p2" data-folio="一" class="paper " style="--accent:#008451;--tint:#DCF2E5"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">期末專題　／　類型一</div><h1>風格仿作</h1><div class="body"><p class="deck">期末專題是<b>個人作品</b>，從「風格仿作」和「音樂 Remix」兩種類型選一種。這一頁介紹風格仿作。</p><div class="core"><b>風格仿作</b>＝選一種音樂風格，<b>自己創作</b>完整的曲目與節奏，讓人一聽就認得出是這種風格。<br>構想說明要包含<b>曲風介紹</b>：這個曲風的速度、節奏、音色、和聲有什麼特徵。<br>適合：喜歡某種曲風、想自己寫旋律的人。</div><h2 class="topic">風格仿作參考例子（點連結就能聽）</h2><table><thead><tr><th style="white-space:normal">曲風</th><th style="white-space:normal">代表曲</th><th style="white-space:normal">聽什麼特徵</th><th style="white-space:normal">Sonic Pi 怎麼做</th></tr></thead><tbody><tr><td style="white-space:normal"><b>Reggae</b></td><td style="white-space:normal"><a href="https://www.youtube.com/watch?v=HNBCVM4KbUM" target="_blank">Bob Marley &amp; The Wailers – Three Little Birds</a></td><td style="white-space:normal">和弦打在反拍、悠閒的速度</td><td style="white-space:normal">in_thread 寫反拍和弦、chord</td></tr><tr><td style="white-space:normal"><b>House</b></td><td style="white-space:normal"><a href="https://www.youtube.com/watch?v=K0HSD_i2DvA" target="_blank">Daft Punk – Around The World</a></td><td style="white-space:normal">四拍都有大鼓、同一句反覆很多次</td><td style="white-space:normal">每拍一顆 :bd_haus、迴圈</td></tr><tr><td style="white-space:normal"><b>Techno</b></td><td style="white-space:normal"><a href="https://www.youtube.com/watch?v=Fw45wEsLliw" target="_blank">Jeff Mills – The Bells</a>＊</td><td style="white-space:normal">速度快、機械感、短音型反覆並慢慢變化</td><td style="white-space:normal">|i| 逐步改變、:lpf</td></tr><tr><td style="white-space:normal"><b>Lo-fi hip hop</b></td><td style="white-space:normal"><a href="https://www.youtube.com/channel/UCSJ4gkVC6NrvII8umztf0Ow" target="_blank">Lofi Girl 頻道</a></td><td style="white-space:normal">慢、柔和的七和弦、悶悶的鋼琴、環境音</td><td style="white-space:normal">chord(…, :minor7)、:lpf、:ambi_ 音效</td></tr><tr><td style="white-space:normal"><b>Synthwave</b></td><td style="white-space:normal"><a href="https://www.youtube.com/watch?v=ZVS6Q_lbKQ0" target="_blank">Kavinsky – Nightcall</a></td><td style="white-space:normal">80 年代合成器音色、厚重的長音和弦</td><td style="white-space:normal">use_synth :prophet、:reverb</td></tr><tr><td style="white-space:normal"><b>Bossa Nova</b></td><td style="white-space:normal"><a href="https://www.youtube.com/watch?v=s61-e29Vr6Q" target="_blank">Stan Getz &amp; Astrud Gilberto – The Girl From Ipanema</a></td><td style="white-space:normal">切分的吉他節奏、豐富的七和弦</td><td style="white-space:normal">chord、play_pattern_timed 寫切分</td></tr><tr><td style="white-space:normal"><b>電影配樂</b></td><td style="white-space:normal"><a href="https://www.youtube.com/watch?v=n8W0jTxORDE" target="_blank">Hans Zimmer – Paul's Dream（《沙丘》）</a></td><td style="white-space:normal">低沉長音、人聲吟唱、巨大的鼓聲</td><td style="white-space:normal">對照學長姐作品 02 界間迴廊</td></tr><tr><td style="white-space:normal"><b>電玩音樂</b></td><td style="white-space:normal"><a href="https://www.youtube.com/watch?v=RiUyO5_ryjo" target="_blank">Super Mario Bros. – Ground Theme</a>＊</td><td style="white-space:normal">8-bit 電子音色、輕快的旋律</td><td style="white-space:normal">use_synth :chiplead、:square</td></tr></tbody></table><p style="font-size:.85em;color:#536C80">＊ 非官方上傳，連結之後可能失效。Lofi Girl 放的是頻道首頁，從裡面挑一首聽即可。</p><h2 class="topic">學長姐的風格仿作</h2><ul class="items"><li>01 埃及音樂仿作（埃及／中東風格）</li><li>02 界間迴廊（電影《沙丘》配樂＋電子）</li><li>03 NewJeans can't back（千禧年大遊行）</li><li>07 叢林深處的快樂回聲、08 Hardcore、09 Kahoot 風電子樂（延伸聆聽）</li></ul><h2 class="topic">期末要交的東西</h2><ul class="items"><li>創作構想說明</li><li>程式碼說明</li><li>完成的音樂檔</li></ul><div class="foot"><b>今天只要做</b>　<b>初步規劃</b>：選類型、選題材、想好大概的曲式和聲部。構想說明、程式碼和音樂檔之後的課再一步一步完成。</div></div><div class="folio">第<b>一</b>頁</div></article><article id="p3" data-folio="二" class="paper " style="--accent:#7A3E8E;--tint:#F1E4F5"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">期末專題　／　類型二</div><h1>音樂 Remix</h1><div class="body"><div class="core"><b>音樂 Remix</b>＝以一首或幾首音樂當作 Remix 的來源，進行<b>改編創作</b>：換風格、換節奏、換和聲、串接、融合……<br>構想說明要寫清楚<b>原曲是哪一首</b>，以及<b>你怎麼改編</b>。<br>適合：有一首很想改編的歌、會彈或擅長扒譜的人。</div><h2 class="topic">Remix 參考例子（點連結就能聽）</h2><table><thead><tr><th style="white-space:normal">原曲</th><th style="white-space:normal">改編後的參考作品</th><th style="white-space:normal">改編方向</th></tr></thead><tbody><tr><td style="white-space:normal"><a href="https://www.youtube.com/watch?v=6rZGru8vdaM" target="_blank">電影配樂 Schindler's List</a></td><td style="white-space:normal"><a href="https://www.youtube.com/watch?v=R31nyLUAoyw" target="_blank">Schindler's list techno remix</a></td><td style="white-space:normal">電影配樂 → techno</td></tr><tr><td style="white-space:normal"><a href="https://www.youtube.com/watch?v=WNcsUNKlAKw" target="_blank">Debussy – Clair de Lune</a></td><td style="white-space:normal"><a href="https://www.youtube.com/watch?v=F9smI1AHMEg" target="_blank">Clair de Lune [EduTry Remix]</a></td><td style="white-space:normal">古典鋼琴曲改編</td></tr><tr><td style="white-space:normal"><a href="https://www.youtube.com/watch?v=Gus4dnQuiGk" target="_blank">Chopin – Fantaisie-Impromptu Op. 66</a></td><td style="white-space:normal"><a href="https://www.youtube.com/watch?v=MauFPxkE2Wg" target="_blank">Fantaisie-Impromptu [EduTry Remix]</a></td><td style="white-space:normal">古典鋼琴曲改編</td></tr><tr><td style="white-space:normal"><a href="https://www.youtube.com/watch?v=31crA53Dgu0" target="_blank">Sia – Cheap Thrills</a></td><td style="white-space:normal"><a href="https://www.youtube.com/watch?v=YkDBM800-Vw" target="_blank">Cheap Thrills (Instrumental Remix)</a><br><a href="https://www.youtube.com/watch?v=uryVw968ZMM" target="_blank">Faded / Cheap Thrills / Alive / Airplanes</a></td><td style="white-space:normal">器樂版改編；把四首歌串接在一起</td></tr><tr><td style="white-space:normal"><a href="https://www.youtube.com/watch?v=1G4isv_Fylg" target="_blank">Coldplay – Paradise</a></td><td style="white-space:normal"><a href="https://www.youtube.com/watch?v=YDeZ7JcAvmA" target="_blank">Paradise (BillyBoy Reggae Remix)</a></td><td style="white-space:normal">流行歌 → reggae</td></tr></tbody></table><h2 class="topic">常見的改編手法</h2><ul class="items"><li><b>換風格</b>：保留旋律，換成另一種曲風的節奏和音色（例如流行歌改成 reggae）。</li><li><b>換和聲</b>：同樣的旋律，配上不同的和弦或加上七音。</li><li><b>換速度、移調</b>：放慢變成抒情版，或加快變成舞曲。</li><li><b>串接、融合</b>：把兩三首歌的片段接在一起，或疊在一起。</li></ul><h2 class="topic">學長姐的 Remix</h2><ul class="items"><li>04 Can You Feel My Heart（搖滾 → Phonk）</li><li>05 群青（YOASOBI，鋼琴譜轉成程式再加伴奏）</li><li>06 粥店爛之歌 Mii Remixed（每一遍逐步電音化）</li><li>10 前前前世 Remix（延伸聆聽）</li></ul><h2 class="topic">期末要交的東西</h2><ul class="items"><li>創作構想說明</li><li>程式碼說明</li><li>完成的音樂檔</li></ul><div class="foot"><b>今天只要做</b>　<b>初步規劃</b>：選類型、選題材、想好大概的曲式和聲部。構想說明、程式碼和音樂檔之後的課再一步一步完成。</div></div><div class="folio">第<b>二</b>頁</div></article><article id="p4" data-folio="三" class="paper " style="--accent:#B87905;--tint:#FFF0CB"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">第一節</div><h1>怎麼聽一首作品</h1><div class="body"><p class="deck">聽每一首作品時，用這四個角度觀察，等一下填規劃單時就有東西可以借用。</p><ol class="steps"><li><b>曲式</b>　分成幾段？哪裡是高潮？怎麼開始、怎麼結束？</li><li><b>聲部</b>　同時有幾層聲音？哪一層先進來、哪一層後進來？</li><li><b>音色與效果</b>　用了什麼樂器音色？有沒有殘響、回音、失真？</li><li><b>招牌手法</b>　這首最讓你記得的一個做法是什麼？</li></ol><h2 class="topic">十首作品總覽（前六首精選，後四首延伸聆聽）</h2><table><thead><tr><th>作品</th><th style="white-space:normal">名稱</th><th>類型</th><th style="white-space:normal">曲風／原曲</th><th>BPM</th><th>長度</th></tr></thead><tbody><tr><td>01</td><td style="white-space:normal"><b>埃及音樂仿作</b></td><td>風格仿作</td><td style="white-space:normal">埃及／中東風格</td><td>60</td><td>27 秒</td></tr><tr><td>02</td><td style="white-space:normal"><b>界間迴廊</b></td><td>風格仿作</td><td style="white-space:normal">電影《沙丘》配樂＋電子</td><td>115</td><td>1 分 54 秒</td></tr><tr><td>03</td><td style="white-space:normal"><b>NewJeans can't back</b></td><td>風格仿作</td><td style="white-space:normal">千禧年大遊行（millennium parade）</td><td>96</td><td>2 分 18 秒</td></tr><tr><td>04</td><td style="white-space:normal"><b>Can You Feel My Heart</b></td><td>Remix</td><td style="white-space:normal">原曲 Bring Me The Horizon → Phonk</td><td>60</td><td>1 分 24 秒</td></tr><tr><td>05</td><td style="white-space:normal"><b>群青</b></td><td>Remix</td><td style="white-space:normal">原曲 YOASOBI → 加上鼓與貝斯伴奏</td><td>135</td><td>43 秒</td></tr><tr><td>06</td><td style="white-space:normal"><b>粥店爛之歌 Mii Remixed</b></td><td>Remix</td><td style="white-space:normal">原曲 Mii 頻道主題曲 → 逐步電音化</td><td>114 起</td><td>2 分 58 秒</td></tr><tr><td>07</td><td style="white-space:normal"><b>叢林深處的快樂回聲</b></td><td>風格仿作</td><td style="white-space:normal">原創，G 大調輕快叢林風</td><td>100</td><td>1 分 50 秒</td></tr><tr><td>08</td><td style="white-space:normal"><b>Hardcore</b></td><td>風格仿作</td><td style="white-space:normal">Hardcore 電子舞曲</td><td>170</td><td>50 秒</td></tr><tr><td>09</td><td style="white-space:normal"><b>Kahoot 風電子樂</b></td><td>風格仿作</td><td style="white-space:normal">參考 Kahoot 遊戲音樂</td><td>80</td><td>1 分 17 秒</td></tr><tr><td>10</td><td style="white-space:normal"><b>前前前世 Remix</b></td><td>Remix</td><td style="white-space:normal">原曲 RADWIMPS → 加上陰暗音效與打擊</td><td>105</td><td>48 秒</td></tr></tbody></table><div class="foot"><b>語法標籤怎麼看</b>　程式片段旁會標出「第幾週學過」。標著<b>沒學過</b>的語法不用學，看「用我們學過的語法也能做到」那一欄就好。</div></div><div class="folio">第<b>三</b>頁</div></article><article id="p5" data-folio="四" class="paper " style="--accent:#008451;--tint:#DCF2E5"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">精選作品　／　風格仿作</div><h1>01　埃及音樂仿作</h1><div class="body"><div class="core"><b style="color:#008451">【風格仿作】</b>　這首是<b>風格仿作</b>：模仿一種曲風，旋律自己創作。</div><table><tbody><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>類型</b></td><td style="white-space:normal">風格仿作：埃及／中東風格</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>作者</b></td><td style="white-space:normal">吳OO、林OO</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>速度</b></td><td style="white-space:normal">60 BPM，長度 27 秒</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>聲部</b></td><td style="white-space:normal">撥弦主旋律、tabla 鼓、大鼓、hollow 低音、合唱取樣</td></tr></tbody></table><div class="note" style="margin-top:6px"><h4>▶ 直接播放（27 秒）</h4><audio controls preload="none" style="width:100%;margin:4px 0" src="音樂/%E4%BD%9C%E5%93%8101_%E9%A2%A8%E6%A0%BC%E4%BB%BF%E4%BD%9C_%E5%9F%83%E5%8F%8A%E9%9F%B3%E6%A8%82%E4%BB%BF%E4%BD%9C.mp3"></audio><p style="font-size:.82em;color:#536C80;margin:2px 0 0">音檔：音樂／作品01_風格仿作_埃及音樂仿作.mp3</p></div><h2 class="topic">學長姐的創作構想</h2><ul class="items"><li>學長姐先研究埃及音樂的特徵：常用降二度、增二度的音階；主旋律常是弦樂和笛子；鼓用 tabla、鈴鐺、大鼓；節奏常出現「短短短長短」。</li><li>Sonic Pi 沒有小提琴和長笛，所以用撥弦音色 :pluck 來接近弦樂，再用 attack 讓起音變柔，聽起來比較像弓拉出來的聲音。</li><li>鼓的部分用 tabla 鼓取樣，每 6 拍加一聲大鼓製造磅礡感。</li></ul><h2 class="topic">聽的時候注意</h2><ul class="items"><li>只有 27 秒，但一聽就有「異國」的感覺。注意是哪幾個音造成這種感覺。</li><li>把合唱聲取樣拉長，音高會跟著變低，形成背景的「回音感」。</li></ul><h2 class="topic">程式亮點</h2><div class="code" data-code="melody = [:D4, :F4, :A4, :B4, :Db5, :D5, :F5, :E5, ...]   # 音高清單
+rhythm = [1, 0.5, 0.5, 1, 0.5, 0.5, 1, 0.75, ...]          # 每個音等幾拍
+in_thread do
+  40.times do |i|
+    use_synth :pluck
+    play melody[i]      # 第 i 個音（沒學過的寫法）
+    sleep rhythm[i]
+  end
+end"><div class="c-label">原作程式片段：用兩串清單寫旋律</div><button class="copy" type="button">複製</button><pre class="c-src">melody = [:D4, :F4, :A4, :B4, :Db5, :D5, :F5, :E5, ...]   <span class="c-com"># 音高清單</span>
+rhythm = [<span class="c-num">1</span>, <span class="c-num">0.5</span>, <span class="c-num">0.5</span>, <span class="c-num">1</span>, <span class="c-num">0.5</span>, <span class="c-num">0.5</span>, <span class="c-num">1</span>, <span class="c-num">0.75</span>, ...]          <span class="c-com"># 每個音等幾拍</span>
+<span class="c-fn">in_thread</span> <span class="c-fn">do</span>
+  <span class="c-num">40.</span><span class="c-fn">times</span> <span class="c-fn">do</span> |i|
+    <span class="c-fn">use_synth</span> <span class="c-str">:pluck</span>
+    <span class="c-fn">play</span> melody[i]      <span class="c-com"># 第 i 個音（沒學過的寫法）</span>
+    <span class="c-fn">sleep</span> rhythm[i]
+  <span class="c-fn">end</span>
+<span class="c-fn">end</span></pre></div><ul class="items"><li><b>in_thread</b>（第六週）讓主旋律和鼓同時進行；<b>40.times do |i|</b>（第五週）一個一個彈。</li><li><b>melody[i]</b> 是「清單裡的第 i 個」，我們沒學過，但效果其實就是第二週的 play_pattern_timed。</li></ul><h2 class="topic">用我們學過的語法也能做到</h2><div class="code" data-code="melody = [:D4, :F4, :A4, :B4, :Db5, :D5, :F5, :E5]
+rhythm = [1, 0.5, 0.5, 1, 0.5, 0.5, 1, 1]
+in_thread do
+  use_synth :pluck
+  play_pattern_timed melody, rhythm, attack: 0.4   # 第二、三週
+end
+in_thread do
+  24.times do
+    sample :tabla_tas3, amp: 0.3                    # 第三週
+    sleep 0.25
+  end
+end"><div class="c-label">我們的寫法：一行就能彈完整串</div><button class="copy" type="button">複製</button><pre class="c-src">melody = [:D4, :F4, :A4, :B4, :Db5, :D5, :F5, :E5]
+rhythm = [<span class="c-num">1</span>, <span class="c-num">0.5</span>, <span class="c-num">0.5</span>, <span class="c-num">1</span>, <span class="c-num">0.5</span>, <span class="c-num">0.5</span>, <span class="c-num">1</span>, <span class="c-num">1</span>]
+<span class="c-fn">in_thread</span> <span class="c-fn">do</span>
+  <span class="c-fn">use_synth</span> <span class="c-str">:pluck</span>
+  <span class="c-fn">play_pattern_timed</span> melody, rhythm, attack: <span class="c-num">0.4</span>   <span class="c-com"># 第二、三週</span>
+<span class="c-fn">end</span>
+<span class="c-fn">in_thread</span> <span class="c-fn">do</span>
+  <span class="c-num">24.</span><span class="c-fn">times</span> <span class="c-fn">do</span>
+    <span class="c-fn">sample</span> <span class="c-str">:tabla_tas3</span>, amp: <span class="c-num">0.3</span>                    <span class="c-com"># 第三週</span>
+    <span class="c-fn">sleep</span> <span class="c-num">0.25</span>
+  <span class="c-fn">end</span>
+<span class="c-fn">end</span></pre></div><ul class="items"><li>音高和拍值分成兩串，用 play_pattern_timed 配對，和第二週學的一模一樣。</li></ul><div class="foot"><b>想一想</b>　學長姐說用了增二度，請你用樂理檢查這串音：裡面真的有增二度嗎？如果改用第八週的 <b>scale(:D4, :harmonic_minor)</b>（和聲小音階，降 B 到升 C 就是增二度），聽起來會不會更像中東音樂？</div></div><div class="folio">第<b>四</b>頁</div></article><article id="p6" data-folio="五" class="paper " style="--accent:#008451;--tint:#DCF2E5"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">精選作品　／　風格仿作</div><h1>02　界間迴廊</h1><div class="body"><div class="core"><b style="color:#008451">【風格仿作】</b>　這首是<b>風格仿作</b>：模仿一種曲風，旋律自己創作。</div><table><tbody><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>類型</b></td><td style="white-space:normal">風格仿作：電影《沙丘》配樂風格，融合電子音樂</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>作者</b></td><td style="white-space:normal">林OO</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>速度</b></td><td style="white-space:normal">115 BPM，長度 1 分 54 秒</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>曲式</b></td><td style="white-space:normal">引子 → 第一次高潮 → 橋段 → 重建 → 第二次高潮 → 結尾</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>聲部</b></td><td style="white-space:normal">氛圍音效、kalimba、主旋律兩種音色對話、hollow 人聲吟唱、低音與模擬定音鼓、緊湊和弦</td></tr></tbody></table><div class="note" style="margin-top:6px"><h4>▶ 直接播放（1 分 54 秒）</h4><audio controls preload="none" style="width:100%;margin:4px 0" src="音樂/%E4%BD%9C%E5%93%8102_%E9%A2%A8%E6%A0%BC%E4%BB%BF%E4%BD%9C_%E7%95%8C%E9%96%93%E8%BF%B4%E5%BB%8A.mp3"></audio><p style="font-size:.82em;color:#536C80;margin:2px 0 0">音檔：音樂／作品02_風格仿作_界間迴廊.mp3</p></div><h2 class="topic">學長姐的創作構想</h2><ul class="items"><li>靈感來自 Hans Zimmer 的《沙丘》配樂：人聲和傳統樂器融合出宏大、蒼涼、有儀式感的氛圍。</li><li>三個關鍵字：<b>傳奇</b>（模擬定音鼓、莊嚴的長音）、<b>電子</b>（細碎節拍、失真和弦）、<b>神秘</b>（空靈的氛圍音效、hollow 模擬人聲吟唱）。</li><li>每一段都有畫面：引子是「旅人踏入迴廊的入口」，kalimba 像在敲門；高潮是「和迴廊另一頭的神秘生物對話」；結尾漸弱，象徵迴廊關閉。</li><li>主旋律用兩種音色輪流：pretty_bell 像旅人的吶喊，低沉的 sine 像迴廊的回應。Sonic Pi 沒有定音鼓，就用大鼓取樣加 prophet 低音來模仿。</li></ul><h2 class="topic">聽的時候注意</h2><ul class="items"><li>這是十首裡<b>說明寫得最完整</b>的一首：每一段都寫出想表達的畫面，你的構想說明可以照這個方式寫。</li><li>注意主旋律的「一問一答」：同一句旋律，高音色唱一次、低音色回答一次。</li></ul><h2 class="topic">程式亮點</h2><div class="code" data-code="define :climax_theme_a do                 # 主題 A（第七週）
+  play_pattern_timed [:c5, :bb4, :a4, :g4], [1, 1, 1, 1]
+  play_pattern_timed [:a4, :g4, :f4, :e4], [1, 1, 1, 1]
+  play_pattern_timed [:f4, :g4, :a4], [1.5, 0.5, 2]
+  play_pattern_timed [:g4, :f4, :e4, :d4], [1, 1, 1, 1]
+end
+
+live_loop :intro_kalimba do
+  sleep 16                                 # 先休息 16 拍再進場（第六週）
+  use_synth :kalimba
+  with_fx :reverb, room: 0.8 do            # 第九週
+    play_pattern_timed [:d5, :f5, :a5, :g5], [1, 1, 0.5, 1.5]
+  end
+  stop
+end"><div class="c-label">原作程式片段：用 define 寫主題，用 sleep 安排進場</div><button class="copy" type="button">複製</button><pre class="c-src"><span class="c-fn">define</span> <span class="c-str">:climax_theme_a</span> <span class="c-fn">do</span>                 <span class="c-com"># 主題 A（第七週）</span>
+  <span class="c-fn">play_pattern_timed</span> [<span class="c-str">:c5</span>, <span class="c-str">:bb4</span>, <span class="c-str">:a4</span>, <span class="c-str">:g4</span>], [<span class="c-num">1</span>, <span class="c-num">1</span>, <span class="c-num">1</span>, <span class="c-num">1</span>]
+  <span class="c-fn">play_pattern_timed</span> [<span class="c-str">:a4</span>, <span class="c-str">:g4</span>, <span class="c-str">:f4</span>, <span class="c-str">:e4</span>], [<span class="c-num">1</span>, <span class="c-num">1</span>, <span class="c-num">1</span>, <span class="c-num">1</span>]
+  <span class="c-fn">play_pattern_timed</span> [<span class="c-str">:f4</span>, <span class="c-str">:g4</span>, <span class="c-str">:a4</span>], [<span class="c-num">1.5</span>, <span class="c-num">0.5</span>, <span class="c-num">2</span>]
+  <span class="c-fn">play_pattern_timed</span> [<span class="c-str">:g4</span>, <span class="c-str">:f4</span>, <span class="c-str">:e4</span>, <span class="c-str">:d4</span>], [<span class="c-num">1</span>, <span class="c-num">1</span>, <span class="c-num">1</span>, <span class="c-num">1</span>]
+<span class="c-fn">end</span>
+
+<span class="c-fn">live_loop</span> <span class="c-str">:intro_kalimba</span> <span class="c-fn">do</span>
+  <span class="c-fn">sleep</span> <span class="c-num">16</span>                                 <span class="c-com"># 先休息 16 拍再進場（第六週）</span>
+  <span class="c-fn">use_synth</span> <span class="c-str">:kalimba</span>
+  <span class="c-fn">with_fx</span> <span class="c-str">:reverb</span>, room: <span class="c-num">0.8</span> <span class="c-fn">do</span>            <span class="c-com"># 第九週</span>
+    <span class="c-fn">play_pattern_timed</span> [<span class="c-str">:d5</span>, <span class="c-str">:f5</span>, <span class="c-str">:a5</span>, <span class="c-str">:g5</span>], [<span class="c-num">1</span>, <span class="c-num">1</span>, <span class="c-num">0.5</span>, <span class="c-num">1.5</span>]
+  <span class="c-fn">end</span>
+  stop
+<span class="c-fn">end</span></pre></div><ul class="items"><li>主題用 <b>define</b> 寫好，需要時呼叫，和第七週的「給樂句取名字」完全一樣。</li><li>學長姐還把所有聲部的音量集中寫在程式最上面（amp_intro_pad = 5 之類），要調整混音時只改那一區，這是第四週「變數」的好用法。</li><li>段落之間的銜接用了 cue／sync（沒學過）；我們可以用 in_thread 加開頭 sleep 達到同樣效果。</li></ul><h2 class="topic">用我們學過的語法也能做到</h2><div class="code" data-code="use_bpm 115
+amp_melody = 1          # 設定區：音量集中管理（第四週）
+define :theme_a do      # 素材區：主題（第七週）
+  play_pattern_timed [:c5, :bb4, :a4, :g4], 1
+end
+in_thread do            # 演出區：氛圍音效先進場
+  use_synth :dark_ambience
+  play :d2, attack: 4, release: 8
+end
+sleep 16                # 16 拍後主題進來（第六週）
+use_synth :pretty_bell
+with_fx :reverb, room: 0.8 do
+  theme_a
+end"><div class="c-label">我們的寫法：三區結構＋依序進場</div><button class="copy" type="button">複製</button><pre class="c-src"><span class="c-fn">use_bpm</span> <span class="c-num">115</span>
+amp_melody = <span class="c-num">1</span>          <span class="c-com"># 設定區：音量集中管理（第四週）</span>
+<span class="c-fn">define</span> <span class="c-str">:theme_a</span> <span class="c-fn">do</span>      <span class="c-com"># 素材區：主題（第七週）</span>
+  <span class="c-fn">play_pattern_timed</span> [<span class="c-str">:c5</span>, <span class="c-str">:bb4</span>, <span class="c-str">:a4</span>, <span class="c-str">:g4</span>], <span class="c-num">1</span>
+<span class="c-fn">end</span>
+<span class="c-fn">in_thread</span> <span class="c-fn">do</span>            <span class="c-com"># 演出區：氛圍音效先進場</span>
+  <span class="c-fn">use_synth</span> <span class="c-str">:dark_ambience</span>
+  <span class="c-fn">play</span> <span class="c-str">:d2</span>, attack: <span class="c-num">4</span>, release: <span class="c-num">8</span>
+<span class="c-fn">end</span>
+<span class="c-fn">sleep</span> <span class="c-num">16</span>                <span class="c-com"># 16 拍後主題進來（第六週）</span>
+<span class="c-fn">use_synth</span> <span class="c-str">:pretty_bell</span>
+<span class="c-fn">with_fx</span> <span class="c-str">:reverb</span>, room: <span class="c-num">0.8</span> <span class="c-fn">do</span>
+  theme_a
+<span class="c-fn">end</span></pre></div><ul class="items"><li>只用第四到九週學過的語法，就能做出「先氛圍、後主題」的電影感開場。</li></ul><div class="foot"><b>想一想</b>　如果你要做「電影配樂」風格，你會選哪一部電影？開場第一個聲音會是什麼？</div></div><div class="folio">第<b>五</b>頁</div></article><article id="p7" data-folio="六" class="paper " style="--accent:#008451;--tint:#DCF2E5"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">精選作品　／　風格仿作</div><h1>03　NewJeans can't back</h1><div class="body"><div class="core"><b style="color:#008451">【風格仿作】</b>　這首是<b>風格仿作</b>：模仿一種曲風，旋律自己創作。</div><table><tbody><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>類型</b></td><td style="white-space:normal">風格仿作：千禧年大遊行（millennium parade，常田大希的實驗音樂計畫）</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>作者</b></td><td style="white-space:normal">黃OO</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>速度</b></td><td style="white-space:normal">96 BPM，長度 2 分 18 秒</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>曲式</b></td><td style="white-space:normal">拱橋式：八個聲部一層一層疊上去，最後以一聲噪音結尾</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>聲部</b></td><td style="white-space:normal">和聲、貝斯、鼓組、背景旋律、主 riff、主旋律兩部、噪音模擬</td></tr></tbody></table><div class="note" style="margin-top:6px"><h4>▶ 直接播放（2 分 18 秒）</h4><audio controls preload="none" style="width:100%;margin:4px 0" src="音樂/%E4%BD%9C%E5%93%8103_%E9%A2%A8%E6%A0%BC%E4%BB%BF%E4%BD%9C_NewJeans_Cant_Back.mp3"></audio><p style="font-size:.82em;color:#536C80;margin:2px 0 0">音檔：音樂／作品03_風格仿作_NewJeans_Cant_Back.mp3</p></div><h2 class="topic">學長姐的創作構想</h2><ul class="items"><li>完全自創。學長姐想探索現代電子音樂裡的「不穩定感」和「噪聲美學」，但調式上刻意保守，專注把音符和節奏控制精準。</li><li>刻意<b>不用 live_loop，全部用 in_thread</b>，因為這樣比較好掌握每個聲部什麼時候進來。</li><li>效果器用得最豐富：reverb 潤色、wah wah 讓貝斯有活力、distortion 做出厚重的音牆，結尾疊了 echo、bitcrusher、濾波器模擬老式磁碟機的噪音。</li><li>鼓點刻意做成有點雷鬼、反拍的感覺。</li></ul><h2 class="topic">聽的時候注意</h2><ul class="items"><li>數一數：每過一段，就多了一層聲音。最後總共有幾層？</li><li>比較開頭的和弦和後面加了 distortion 的主旋律，音色差在哪裡？</li></ul><h2 class="topic">程式亮點</h2><div class="code" data-code="use_bpm 96
+# 和聲
+in_thread do
+  with_fx :reverb, mix: 0.8, room: 0.8 do
+    13.times do
+      use_synth :beep
+      play chord(:f4, :major7), release: 3
+      sleep 3
+      play chord(:e4, :major7), release: 1
+      sleep 1
+      play chord(:a3, :minor7), release: 2
+      sleep 2
+      ...
+    end
+  end
+end
+# 小鼓：休息 32 拍才進場
+in_thread do
+  sleep 32
+  32.times do
+    sleep 3
+    sample :sn_dolf, amp: 1.5
+    sleep 1
+  end
+end"><div class="c-label">原作程式片段：和弦聲部＋鼓組依序進場</div><button class="copy" type="button">複製</button><pre class="c-src"><span class="c-fn">use_bpm</span> <span class="c-num">96</span>
+<span class="c-com"># 和聲</span>
+<span class="c-fn">in_thread</span> <span class="c-fn">do</span>
+  <span class="c-fn">with_fx</span> <span class="c-str">:reverb</span>, mix: <span class="c-num">0.8</span>, room: <span class="c-num">0.8</span> <span class="c-fn">do</span>
+    <span class="c-num">13.</span><span class="c-fn">times</span> <span class="c-fn">do</span>
+      <span class="c-fn">use_synth</span> <span class="c-str">:beep</span>
+      <span class="c-fn">play</span> <span class="c-fn">chord</span>(<span class="c-str">:f4</span>, <span class="c-str">:major7</span>), release: <span class="c-num">3</span>
+      <span class="c-fn">sleep</span> <span class="c-num">3</span>
+      <span class="c-fn">play</span> <span class="c-fn">chord</span>(<span class="c-str">:e4</span>, <span class="c-str">:major7</span>), release: <span class="c-num">1</span>
+      <span class="c-fn">sleep</span> <span class="c-num">1</span>
+      <span class="c-fn">play</span> <span class="c-fn">chord</span>(<span class="c-str">:a3</span>, <span class="c-str">:minor7</span>), release: <span class="c-num">2</span>
+      <span class="c-fn">sleep</span> <span class="c-num">2</span>
+      ...
+    <span class="c-fn">end</span>
+  <span class="c-fn">end</span>
+<span class="c-fn">end</span>
+<span class="c-com"># 小鼓：休息 32 拍才進場</span>
+<span class="c-fn">in_thread</span> <span class="c-fn">do</span>
+  <span class="c-fn">sleep</span> <span class="c-num">32</span>
+  <span class="c-num">32.</span><span class="c-fn">times</span> <span class="c-fn">do</span>
+    <span class="c-fn">sleep</span> <span class="c-num">3</span>
+    <span class="c-fn">sample</span> <span class="c-str">:sn_dolf</span>, amp: <span class="c-num">1.5</span>
+    <span class="c-fn">sleep</span> <span class="c-num">1</span>
+  <span class="c-fn">end</span>
+<span class="c-fn">end</span></pre></div><ul class="items"><li>in_thread（第六週）、times（第五週）、chord（第八週）、with_fx（第九週）：<b>這首幾乎全部用我們學過的語法</b>。</li><li>和弦用了大七、小七和弦（:major7、:minor7），色彩比三和弦更像都會流行樂。</li><li>每個聲部開頭的 sleep 不同（16、32、48 拍），就做出了「一層一層疊上去」的拱橋式曲式。</li></ul><h2 class="topic">用我們學過的語法也能做到</h2><div class="code" data-code="in_thread do            # 第 1 層：和弦，第 1 拍進場
+  with_fx :reverb, room: 0.8 do
+    play chord(:f4, :major7), release: 4
+  end
+end
+in_thread do            # 第 2 層：貝斯，第 17 拍進場
+  sleep 16
+  play :f2
+end
+in_thread do            # 第 3 層：鼓，第 33 拍進場
+  sleep 32
+  sample :bd_haus
+end"><div class="c-label">我們的寫法：一模一樣的結構</div><button class="copy" type="button">複製</button><pre class="c-src"><span class="c-fn">in_thread</span> <span class="c-fn">do</span>            <span class="c-com"># 第 1 層：和弦，第 1 拍進場</span>
+  <span class="c-fn">with_fx</span> <span class="c-str">:reverb</span>, room: <span class="c-num">0.8</span> <span class="c-fn">do</span>
+    <span class="c-fn">play</span> <span class="c-fn">chord</span>(<span class="c-str">:f4</span>, <span class="c-str">:major7</span>), release: <span class="c-num">4</span>
+  <span class="c-fn">end</span>
+<span class="c-fn">end</span>
+<span class="c-fn">in_thread</span> <span class="c-fn">do</span>            <span class="c-com"># 第 2 層：貝斯，第 17 拍進場</span>
+  <span class="c-fn">sleep</span> <span class="c-num">16</span>
+  <span class="c-fn">play</span> <span class="c-str">:f2</span>
+<span class="c-fn">end</span>
+<span class="c-fn">in_thread</span> <span class="c-fn">do</span>            <span class="c-com"># 第 3 層：鼓，第 33 拍進場</span>
+  <span class="c-fn">sleep</span> <span class="c-num">32</span>
+  <span class="c-fn">sample</span> <span class="c-str">:bd_haus</span>
+<span class="c-fn">end</span></pre></div><ul class="items"><li>這就是第六週練習四「聲部依序進場」，只是拉長成一整首曲子。</li></ul><div class="foot"><b>想一想</b>　你喜歡的歌手或樂團裡，有沒有哪一首也是「一層一層疊上去」的？</div></div><div class="folio">第<b>六</b>頁</div></article><article id="p8" data-folio="七" class="paper " style="--accent:#7A3E8E;--tint:#F1E4F5"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">精選作品　／　Remix</div><h1>04　Can You Feel My Heart</h1><div class="body"><div class="core" style="border-color:#7A3E8E"><b style="color:#7A3E8E">【Remix】</b>　這首是<b>音樂 Remix</b>：以既有的歌曲為來源改編。</div><table><tbody><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>類型</b></td><td style="white-space:normal">Remix：把 Bring Me The Horizon 的搖滾歌曲改成 Phonk 風格</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>作者</b></td><td style="white-space:normal">楊OO、鄧OO</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>速度</b></td><td style="white-space:normal">60 BPM，長度 1 分 24 秒（20 小節）</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>曲式</b></td><td style="white-space:normal">前奏（逐步加入鼓和低音）→ 漸強漸快的過門 → 副歌高潮 → 小聲結尾</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>聲部</b></td><td style="white-space:normal">主旋律、兩組低音伴奏、鼓</td></tr></tbody></table><div class="note" style="margin-top:6px"><h4>▶ 直接播放（1 分 24 秒）</h4><audio controls preload="none" style="width:100%;margin:4px 0" src="音樂/%E4%BD%9C%E5%93%8104_Remix_Can_You_Feel_My_Heart.mp3"></audio><p style="font-size:.82em;color:#536C80;margin:2px 0 0">音檔：音樂／作品04_Remix_Can_You_Feel_My_Heart.mp3</p></div><h2 class="topic">學長姐的創作構想</h2><ul class="items"><li>先介紹曲風：Phonk 源自 2010 年代初的網路文化，有強烈的復古感和陰鬱、粗糙的氛圍，近年常出現在社群影片配樂。</li><li>改編想法：用 reverb 和 distortion 讓旋律更有「磁性」和力量，讓節奏聽起來更強勁。</li><li>同一段旋律換三種音色呈現：前奏用 pluck、副歌用 prophet（加失真和殘響）、結尾用比較溫和的 fm。</li><li>副歌前做了一段「同一個音越彈越快、越彈越大聲」的過門，把聽眾帶進高潮。</li></ul><h2 class="topic">聽的時候注意</h2><ul class="items"><li>注意第 8 小節的過門：同一個音從八分音符、十六分音符到三十二分音符，越來越密。</li><li>副歌的旋律和前奏其實一樣，只是換了音色和效果，為什麼聽起來差這麼多？</li></ul><h2 class="topic">程式亮點</h2><div class="code" data-code="use_bpm 60
+mel = [71, 71, 71, 74, 72, 71, ...]          # 主旋律音高
+mel_dur = [0.5, 0.5, 0.33, 0.33, 0.34, ...]   # 0.33 是三連音
+# 副歌
+with_fx :reverb, mix: 1, room: 0.75 do
+  with_fx :distortion, distort: 0.5 do
+    use_synth :prophet
+    play_pattern_timed mel, mel_dur, amp: 2
+  end
+end"><div class="c-label">原作程式片段：旋律寫成清單，副歌加失真</div><button class="copy" type="button">複製</button><pre class="c-src"><span class="c-fn">use_bpm</span> <span class="c-num">60</span>
+mel = [<span class="c-num">71</span>, <span class="c-num">71</span>, <span class="c-num">71</span>, <span class="c-num">74</span>, <span class="c-num">72</span>, <span class="c-num">71</span>, ...]          <span class="c-com"># 主旋律音高</span>
+mel_dur = [<span class="c-num">0.5</span>, <span class="c-num">0.5</span>, <span class="c-num">0.33</span>, <span class="c-num">0.33</span>, <span class="c-num">0.34</span>, ...]   <span class="c-com"># 0.33 是三連音</span>
+<span class="c-com"># 副歌</span>
+<span class="c-fn">with_fx</span> <span class="c-str">:reverb</span>, mix: <span class="c-num">1</span>, room: <span class="c-num">0.75</span> <span class="c-fn">do</span>
+  <span class="c-fn">with_fx</span> <span class="c-str">:distortion</span>, distort: <span class="c-num">0.5</span> <span class="c-fn">do</span>
+    <span class="c-fn">use_synth</span> <span class="c-str">:prophet</span>
+    <span class="c-fn">play_pattern_timed</span> mel, mel_dur, amp: <span class="c-num">2</span>
+  <span class="c-fn">end</span>
+<span class="c-fn">end</span></pre></div><ul class="items"><li>同一組 mel、mel_dur 重複使用，只換音色和效果，這就是 Remix 最常見的手法。</li><li>拍值 0.33、0.33、0.34 是用數字寫三連音（加起來剛好 1 拍）。</li><li>原作用 if 判斷「現在第幾小節」來切換段落（沒學過）；我們可以把每段寫成函式，再依序呼叫。</li></ul><h2 class="topic">用我們學過的語法也能做到</h2><div class="code" data-code="define :hook do |inst|
+  use_synth inst
+  play_pattern_timed [71, 71, 71, 74, 72], [0.5, 0.5, 0.33, 0.33, 0.34]
+end
+hook :pluck                       # 前奏
+16.times do |i|                   # 過門：越來越大聲（第五週）
+  play 71, amp: 0.5 + i * 0.1
+  sleep 0.25
+end
+with_fx :distortion do            # 副歌：加失真（第九週）
+  hook :prophet
+end
+hook :fm                          # 結尾"><div class="c-label">我們的寫法：同一句旋律，三種穿法</div><button class="copy" type="button">複製</button><pre class="c-src"><span class="c-fn">define</span> <span class="c-str">:hook</span> <span class="c-fn">do</span> |inst|
+  <span class="c-fn">use_synth</span> inst
+  <span class="c-fn">play_pattern_timed</span> [<span class="c-num">71</span>, <span class="c-num">71</span>, <span class="c-num">71</span>, <span class="c-num">74</span>, <span class="c-num">72</span>], [<span class="c-num">0.5</span>, <span class="c-num">0.5</span>, <span class="c-num">0.33</span>, <span class="c-num">0.33</span>, <span class="c-num">0.34</span>]
+<span class="c-fn">end</span>
+hook <span class="c-str">:pluck</span>                       <span class="c-com"># 前奏</span>
+<span class="c-num">16.</span><span class="c-fn">times</span> <span class="c-fn">do</span> |i|                   <span class="c-com"># 過門：越來越大聲（第五週）</span>
+  <span class="c-fn">play</span> <span class="c-num">71</span>, amp: <span class="c-num">0.5</span> + i * <span class="c-num">0.1</span>
+  <span class="c-fn">sleep</span> <span class="c-num">0.25</span>
+<span class="c-fn">end</span>
+<span class="c-fn">with_fx</span> <span class="c-str">:distortion</span> <span class="c-fn">do</span>            <span class="c-com"># 副歌：加失真（第九週）</span>
+  hook <span class="c-str">:prophet</span>
+<span class="c-fn">end</span>
+hook <span class="c-str">:fm</span>                          <span class="c-com"># 結尾</span></pre></div><ul class="items"><li>第七週的函式＋參數，正好可以做「同一句旋律換不同音色」。</li></ul><div class="foot"><b>想一想</b>　如果你做 Remix，原曲的哪一句最適合當作「hook」反覆出現？你會讓它穿上哪幾種音色？</div></div><div class="folio">第<b>七</b>頁</div></article><article id="p9" data-folio="八" class="paper " style="--accent:#7A3E8E;--tint:#F1E4F5"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">精選作品　／　Remix</div><h1>05　群青</h1><div class="body"><div class="core" style="border-color:#7A3E8E"><b style="color:#7A3E8E">【Remix】</b>　這首是<b>音樂 Remix</b>：以既有的歌曲為來源改編。</div><table><tbody><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>類型</b></td><td style="white-space:normal">Remix：以 YOASOBI《群青》為基底，加上配樂伴奏</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>作者</b></td><td style="white-space:normal">陳OO、陳OO</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>速度</b></td><td style="white-space:normal">135 BPM（照原曲鋼琴版的速度），長度 43 秒</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>做法</b></td><td style="white-space:normal">先把鋼琴五線譜轉成音名，再寫進 Sonic Pi</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>聲部</b></td><td style="white-space:normal">鋼琴右手、鋼琴左手、鼓、hi-hat、貝斯</td></tr></tbody></table><div class="note" style="margin-top:6px"><h4>▶ 直接播放（43 秒）</h4><audio controls preload="none" style="width:100%;margin:4px 0" src="音樂/%E4%BD%9C%E5%93%8105_Remix_%E7%BE%A4%E9%9D%92.mp3"></audio><p style="font-size:.82em;color:#536C80;margin:2px 0 0">音檔：音樂／作品05_Remix_群青.mp3</p></div><h2 class="topic">學長姐的創作構想</h2><ul class="items"><li>一位同學負責把五線譜轉成音名（例如 g4、c5、d5），另一位同步把音名寫成程式碼。</li><li>鋼琴分成<b>高音（右手）</b>和<b>低音（左手）</b>兩個聲部，各寫一個迴圈同時演奏。</li><li>感受到 Sonic Pi 的聲音本身節奏輕快，就加上鼓、hi-hat、貝斯，讓作品更活潑；副歌換成更重的鼓點，凸顯和前面的差別。</li></ul><h2 class="topic">聽的時候注意</h2><ul class="items"><li>仔細聽左右手：左手是分解和弦，右手是旋律。</li><li>副歌的鼓和 hi-hat 是不是同時進來的？</li></ul><h2 class="topic">程式亮點</h2><div class="code" data-code="use_bpm 135
+live_loop :high do          # 右手
+  play :g4                  # 三個 play 中間沒有 sleep → 和弦
+  play :bb4
+  play :d5
+  sleep 1
+  play_pattern_timed [:r, :c5, :d5, :g5, :a5, :bb5], 0.5
+  ...
+end
+live_loop :low do           # 左手
+  play_pattern_timed [:eb3, :bb3, :eb4, :g4], [0.5, 0.5, 0.5, 2.5]
+  ...
+end"><div class="c-label">原作程式片段：左右手兩個聲部</div><button class="copy" type="button">複製</button><pre class="c-src"><span class="c-fn">use_bpm</span> <span class="c-num">135</span>
+<span class="c-fn">live_loop</span> <span class="c-str">:high</span> <span class="c-fn">do</span>          <span class="c-com"># 右手</span>
+  <span class="c-fn">play</span> <span class="c-str">:g4</span>                  <span class="c-com"># 三個 play 中間沒有 sleep → 和弦</span>
+  <span class="c-fn">play</span> <span class="c-str">:bb4</span>
+  <span class="c-fn">play</span> <span class="c-str">:d5</span>
+  <span class="c-fn">sleep</span> <span class="c-num">1</span>
+  <span class="c-fn">play_pattern_timed</span> [<span class="c-str">:r</span>, <span class="c-str">:c5</span>, <span class="c-str">:d5</span>, <span class="c-str">:g5</span>, <span class="c-str">:a5</span>, <span class="c-str">:bb5</span>], <span class="c-num">0.5</span>
+  ...
+<span class="c-fn">end</span>
+<span class="c-fn">live_loop</span> <span class="c-str">:low</span> <span class="c-fn">do</span>           <span class="c-com"># 左手</span>
+  <span class="c-fn">play_pattern_timed</span> [<span class="c-str">:eb3</span>, <span class="c-str">:bb3</span>, <span class="c-str">:eb4</span>, <span class="c-str">:g4</span>], [<span class="c-num">0.5</span>, <span class="c-num">0.5</span>, <span class="c-num">0.5</span>, <span class="c-num">2.5</span>]
+  ...
+<span class="c-fn">end</span></pre></div><ul class="items"><li>play 中間不 sleep 就同時響（第三週學過），用來寫鋼琴的和弦。</li><li>:r 是休止符，放在 play_pattern_timed 裡代表那一拍不出聲。</li><li>小觀察：原作裡有兩個 live_loop 都叫 :drums、兩個都叫 :hihat。第六週說過名字重複時，後面的會取代前面的。想想看這對前奏的鼓有什麼影響？</li></ul><h2 class="topic">用我們學過的語法也能做到</h2><div class="code" data-code="use_bpm 135
+use_synth :piano
+in_thread do                # 左手
+  play_pattern_timed [:eb3, :bb3, :eb4, :g4], [0.5, 0.5, 0.5, 2.5]
+end
+play chord(:g4, :minor)     # 右手：一次彈出和弦（第八週）
+sleep 1
+play_pattern_timed [:r, :c5, :d5, :g5, :a5, :bb5], 0.5"><div class="c-label">我們的寫法：左右手各一個 in_thread</div><button class="copy" type="button">複製</button><pre class="c-src"><span class="c-fn">use_bpm</span> <span class="c-num">135</span>
+<span class="c-fn">use_synth</span> <span class="c-str">:piano</span>
+<span class="c-fn">in_thread</span> <span class="c-fn">do</span>                <span class="c-com"># 左手</span>
+  <span class="c-fn">play_pattern_timed</span> [<span class="c-str">:eb3</span>, <span class="c-str">:bb3</span>, <span class="c-str">:eb4</span>, <span class="c-str">:g4</span>], [<span class="c-num">0.5</span>, <span class="c-num">0.5</span>, <span class="c-num">0.5</span>, <span class="c-num">2.5</span>]
+<span class="c-fn">end</span>
+<span class="c-fn">play</span> <span class="c-fn">chord</span>(<span class="c-str">:g4</span>, <span class="c-str">:minor</span>)     <span class="c-com"># 右手：一次彈出和弦（第八週）</span>
+<span class="c-fn">sleep</span> <span class="c-num">1</span>
+<span class="c-fn">play_pattern_timed</span> [<span class="c-str">:r</span>, <span class="c-str">:c5</span>, <span class="c-str">:d5</span>, <span class="c-str">:g5</span>, <span class="c-str">:a5</span>, <span class="c-str">:bb5</span>], <span class="c-num">0.5</span></pre></div><ul class="items"><li>音樂班最大的優勢：你們看得懂譜、扒得出譜。把譜轉成程式，就是一份很好的 Remix 起點。</li></ul><div class="foot"><b>想一想</b>　你有沒有一首會彈、或手上有譜的曲子？它的左右手可以怎麼拆成兩個聲部？</div></div><div class="folio">第<b>八</b>頁</div></article><article id="p10" data-folio="九" class="paper " style="--accent:#7A3E8E;--tint:#F1E4F5"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">精選作品　／　Remix</div><h1>06　粥店爛之歌 Mii Remixed</h1><div class="body"><div class="core" style="border-color:#7A3E8E"><b style="color:#7A3E8E">【Remix】</b>　這首是<b>音樂 Remix</b>：以既有的歌曲為來源改編。</div><table><tbody><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>類型</b></td><td style="white-space:normal">Remix：以任天堂 Wii 的 Mii 頻道待機音樂為原曲</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>作者</b></td><td style="white-space:normal">周OO、林OO</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>速度</b></td><td style="white-space:normal">114 BPM 起，越來越快；長度 2 分 58 秒</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>曲式</b></td><td style="white-space:normal">同一首曲子反覆很多遍，每一遍都改一點</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>聲部</b></td><td style="white-space:normal">右手、左手、鼓</td></tr></tbody></table><div class="note" style="margin-top:6px"><h4>▶ 直接播放（2 分 58 秒）</h4><audio controls preload="none" style="width:100%;margin:4px 0" src="音樂/%E4%BD%9C%E5%93%8106_Remix_%E7%B2%A5%E5%BA%97%E7%88%9B%E4%B9%8B%E6%AD%8C_Mii.mp3"></audio><p style="font-size:.82em;color:#536C80;margin:2px 0 0">音檔：音樂／作品06_Remix_粥店爛之歌_Mii.mp3</p></div><h2 class="topic">學長姐的創作構想</h2><ul class="items"><li>第一遍幾乎保持原曲，接下來每一遍逐步加入新元素：換音色、移調、加速，最後加入電音，越來越不像原曲。</li><li>最後一遍換成比較輕的音色做結尾，讓聽眾從電音回到平靜。</li><li>整首掛上 reverb，讓不同音色之間聽起來比較統一。</li></ul><h2 class="topic">聽的時候注意</h2><ul class="items"><li>邊聽邊數：第幾遍開始換音色？第幾遍開始變快？什麼時候電音進來？</li><li>這是「Remix 就是逐步變形」最清楚的例子。</li></ul><h2 class="topic">程式亮點</h2><div class="code" data-code="use_bpm 114
+part = 1                                   # 現在是第幾遍
+...
+if part &gt; 9                                # 第 10 遍以後：電音
+  use_synth :tech_saws
+  use_bpm 114 * (1 + (part - 7) * 0.1)     # 越來越快
+elsif part &gt; 3                             # 第 4～9 遍：移調＋加速
+  use_transpose ((part - 3) * 3) % 5
+  use_bpm 114 * (1 + (part - 3) * 0.1)
+end"><div class="c-label">原作程式片段：每一遍都改變速度和調</div><button class="copy" type="button">複製</button><pre class="c-src"><span class="c-fn">use_bpm</span> <span class="c-num">114</span>
+part = <span class="c-num">1</span>                                   <span class="c-com"># 現在是第幾遍</span>
+...
+if part &gt; <span class="c-num">9</span>                                <span class="c-com"># 第 10 遍以後：電音</span>
+  <span class="c-fn">use_synth</span> <span class="c-str">:tech_saws</span>
+  <span class="c-fn">use_bpm</span> <span class="c-num">114</span> * (<span class="c-num">1</span> + (part - <span class="c-num">7</span>) * <span class="c-num">0.1</span>)     <span class="c-com"># 越來越快</span>
+elsif part &gt; <span class="c-num">3</span>                             <span class="c-com"># 第 4～9 遍：移調＋加速</span>
+  use_transpose ((part - <span class="c-num">3</span>) * <span class="c-num">3</span>) % <span class="c-num">5</span>
+  <span class="c-fn">use_bpm</span> <span class="c-num">114</span> * (<span class="c-num">1</span> + (part - <span class="c-num">3</span>) * <span class="c-num">0.1</span>)
+<span class="c-fn">end</span></pre></div><ul class="items"><li>用一個變數 part 記錄「第幾遍」，再用 if 決定這一遍怎麼變（if 沒學過）。</li><li>速度寫成 114 × 1.1、114 × 1.2……，每一遍快一成。</li></ul><h2 class="topic">用我們學過的語法也能做到</h2><div class="code" data-code="define :theme do |root, inst|
+  use_synth inst
+  play_pattern_timed [root, root + 4, root + 7, root + 4], 0.5
+end
+use_bpm 114
+theme 60, :beep                  # 第 1 遍：原曲
+use_bpm 125
+theme 62, :organ_tonewheel       # 第 2 遍：升調、換音色、變快
+use_bpm 137
+with_fx :reverb do
+  theme 65, :tech_saws           # 第 3 遍：電音
+end"><div class="c-label">我們的寫法：每一遍呼叫一次主題，換參數</div><button class="copy" type="button">複製</button><pre class="c-src"><span class="c-fn">define</span> <span class="c-str">:theme</span> <span class="c-fn">do</span> |root, inst|
+  <span class="c-fn">use_synth</span> inst
+  <span class="c-fn">play_pattern_timed</span> [root, root + <span class="c-num">4</span>, root + <span class="c-num">7</span>, root + <span class="c-num">4</span>], <span class="c-num">0.5</span>
+<span class="c-fn">end</span>
+<span class="c-fn">use_bpm</span> <span class="c-num">114</span>
+theme <span class="c-num">60</span>, <span class="c-str">:beep</span>                  <span class="c-com"># 第 1 遍：原曲</span>
+<span class="c-fn">use_bpm</span> <span class="c-num">125</span>
+theme <span class="c-num">62</span>, <span class="c-str">:organ_tonewheel</span>       <span class="c-com"># 第 2 遍：升調、換音色、變快</span>
+<span class="c-fn">use_bpm</span> <span class="c-num">137</span>
+<span class="c-fn">with_fx</span> <span class="c-str">:reverb</span> <span class="c-fn">do</span>
+  theme <span class="c-num">65</span>, <span class="c-str">:tech_saws</span>           <span class="c-com"># 第 3 遍：電音</span>
+<span class="c-fn">end</span></pre></div><ul class="items"><li>第七週的函式加上參數（起始音、樂器），再配合 use_bpm，就能做到「每一遍改一點」。</li></ul><div class="foot"><b>想一想</b>　如果你的 Remix 也要反覆好幾遍，每一遍你打算改哪一個元素？</div></div><div class="folio">第<b>九</b>頁</div></article><article id="p11" data-folio="十" class="paper " style="--accent:#008451;--tint:#DCF2E5"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">延伸聆聽　／　風格仿作</div><h1>07　叢林深處的快樂回聲</h1><div class="body"><div class="core"><b style="color:#008451">【風格仿作】</b>　這首是<b>風格仿作</b>：模仿一種曲風，旋律自己創作。</div><table><tbody><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>作者</b></td><td style="white-space:normal">沈OO、黃OO</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>速度</b></td><td style="white-space:normal">100 BPM，長度 1 分 50 秒</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>曲式</b></td><td style="white-space:normal">前奏 → 熱鬧 → 安靜 → 最熱鬧的高潮（A–B–A′）→ 收尾</td></tr></tbody></table><div class="note" style="margin-top:6px"><h4>▶ 直接播放（1 分 50 秒）</h4><audio controls preload="none" style="width:100%;margin:4px 0" src="音樂/%E4%BD%9C%E5%93%8107_%E9%A2%A8%E6%A0%BC%E4%BB%BF%E4%BD%9C_%E5%8F%A2%E6%9E%97%E6%B7%B1%E8%99%95%E7%9A%84%E5%BF%AB%E6%A8%82%E5%9B%9E%E8%81%B2.mp3"></audio><p style="font-size:.82em;color:#536C80;margin:2px 0 0">音檔：音樂／作品07_風格仿作_叢林深處的快樂回聲.mp3</p></div><h2 class="topic">學長姐的創作構想</h2><ul class="items"><li>背景和弦用 G 大調常見的 I–V–vi–IV，貫穿整首；主旋律加入時把和弦音量從 0.5 降到 0.25，避免聲音太擠。</li><li>兩段相似的旋律刻意錯開進場時間疊在一起，讓旋律重複三遍也不死板。</li><li>中段刻意安靜、漸弱，讓聽眾在熱鬧之後喘口氣，再迎來最後的高潮。</li></ul><h2 class="topic">程式亮點</h2><div class="code" data-code="phrase_rhythm = [0.25, 0.25, 0.25, 0.5, 0.25, 0.5]
+define :p do |notes|
+  play_pattern_timed notes, phrase_rhythm, amp: 1.3
+end
+# A 段（主題）
+p [:g5, :g5, :a5, :b5, :a5, :g5]
+p [:d5, :d5, :a5, :b5, :a5, :g5]
+# B 段（熱鬧版）
+p [:g5, :b5, :d6, :e6, :d6, :b5]"><div class="c-label">原作程式片段：用 define 把同一個節奏型包起來，只換音高</div><button class="copy" type="button">複製</button><pre class="c-src">phrase_rhythm = [<span class="c-num">0.25</span>, <span class="c-num">0.25</span>, <span class="c-num">0.25</span>, <span class="c-num">0.5</span>, <span class="c-num">0.25</span>, <span class="c-num">0.5</span>]
+<span class="c-fn">define</span> <span class="c-str">:p</span> <span class="c-fn">do</span> |notes|
+  <span class="c-fn">play_pattern_timed</span> notes, phrase_rhythm, amp: <span class="c-num">1.3</span>
+<span class="c-fn">end</span>
+<span class="c-com"># A 段（主題）</span>
+p [<span class="c-str">:g5</span>, <span class="c-str">:g5</span>, <span class="c-str">:a5</span>, <span class="c-str">:b5</span>, <span class="c-str">:a5</span>, <span class="c-str">:g5</span>]
+p [<span class="c-str">:d5</span>, <span class="c-str">:d5</span>, <span class="c-str">:a5</span>, <span class="c-str">:b5</span>, <span class="c-str">:a5</span>, <span class="c-str">:g5</span>]
+<span class="c-com"># B 段（熱鬧版）</span>
+p [<span class="c-str">:g5</span>, <span class="c-str">:b5</span>, <span class="c-str">:d6</span>, <span class="c-str">:e6</span>, <span class="c-str">:d6</span>, <span class="c-str">:b5</span>]</pre></div><div class="foot"><b>可以借用的手法</b>　節奏型固定、只換音高，是寫一整段旋律最省力的方法（第七週函式＋參數）。另外注意「主旋律進來時，伴奏要讓位、降低音量」。</div></div><div class="folio">第<b>十</b>頁</div></article><article id="p12" data-folio="十一" class="paper " style="--accent:#008451;--tint:#DCF2E5"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">延伸聆聽　／　風格仿作</div><h1>08　Hardcore</h1><div class="body"><div class="core"><b style="color:#008451">【風格仿作】</b>　這首是<b>風格仿作</b>：模仿一種曲風，旋律自己創作。</div><table><tbody><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>作者</b></td><td style="white-space:normal">林OO、簡OO</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>速度</b></td><td style="white-space:normal">170 BPM，長度 50 秒</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>構想</b></td><td style="white-space:normal">原創；用強烈的鼓聲和節奏做出夜店神曲般的氛圍，打破學測期間緊張的心情</td></tr></tbody></table><div class="note" style="margin-top:6px"><h4>▶ 直接播放（50 秒）</h4><audio controls preload="none" style="width:100%;margin:4px 0" src="音樂/%E4%BD%9C%E5%93%8108_%E9%A2%A8%E6%A0%BC%E4%BB%BF%E4%BD%9C_Hardcore.mp3"></audio><p style="font-size:.82em;color:#536C80;margin:2px 0 0">音檔：音樂／作品08_風格仿作_Hardcore.mp3</p></div><h2 class="topic">學長姐的創作構想</h2><ul class="items"><li>前奏用「拱橋」設計：同一個動機長、中、短各出現一次，接著漸快、換音色進入主旋律。</li><li>結尾用迴圈讓音量每一圈都變小，做出漸慢漸弱的收尾。</li></ul><h2 class="topic">程式亮點</h2><div class="code" data-code="use_bpm 170
+i = 0.3
+3.times do
+  11.times do
+    use_synth :supersaw
+    play ..., release: 0.5, amp: i
+    sleep 0.5
+  end
+  i = i - 0.1        # 每跑完一圈，音量減 0.1
+end"><div class="c-label">原作程式片段：用變數讓每一圈越來越小聲</div><button class="copy" type="button">複製</button><pre class="c-src"><span class="c-fn">use_bpm</span> <span class="c-num">170</span>
+i = <span class="c-num">0.3</span>
+<span class="c-num">3.</span><span class="c-fn">times</span> <span class="c-fn">do</span>
+  <span class="c-num">11.</span><span class="c-fn">times</span> <span class="c-fn">do</span>
+    <span class="c-fn">use_synth</span> <span class="c-str">:supersaw</span>
+    <span class="c-fn">play</span> ..., release: <span class="c-num">0.5</span>, amp: i
+    <span class="c-fn">sleep</span> <span class="c-num">0.5</span>
+  <span class="c-fn">end</span>
+  i = i - <span class="c-num">0.1</span>        <span class="c-com"># 每跑完一圈，音量減 0.1</span>
+<span class="c-fn">end</span></pre></div><div class="foot"><b>可以借用的手法</b>　用變數控制音量、每圈減一點，就是程式版的 diminuendo。我們也可以寫成 <b>3.times do |i|</b> 加上 <b>amp: 0.3 - i * 0.1</b>（第五週）。</div></div><div class="folio">第<b>十一</b>頁</div></article><article id="p13" data-folio="十二" class="paper " style="--accent:#008451;--tint:#DCF2E5"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">延伸聆聽　／　風格仿作</div><h1>09　Kahoot 風電子樂</h1><div class="body"><div class="core"><b style="color:#008451">【風格仿作】</b>　這首是<b>風格仿作</b>：模仿一種曲風，旋律自己創作。</div><table><tbody><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>作者</b></td><td style="white-space:normal">葉OO</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>速度</b></td><td style="white-space:normal">80 BPM，長度 1 分 17 秒</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>構想</b></td><td style="white-space:normal">聽了 Kahoot 遊戲音樂後，想做出多種樂器同時演奏、循環不斷的活力感</td></tr></tbody></table><div class="note" style="margin-top:6px"><h4>▶ 直接播放（1 分 17 秒）</h4><audio controls preload="none" style="width:100%;margin:4px 0" src="音樂/%E4%BD%9C%E5%93%8109_%E9%A2%A8%E6%A0%BC%E4%BB%BF%E4%BD%9C_Kahoot%E9%A2%A8%E9%9B%BB%E5%AD%90%E6%A8%82.mp3"></audio><p style="font-size:.82em;color:#536C80;margin:2px 0 0">音檔：音樂／作品09_風格仿作_Kahoot風電子樂.mp3</p></div><h2 class="topic">學長姐的創作構想</h2><ul class="items"><li>開場是一聲加了回音的重低音鼓，再接小七和弦，打開音樂的篇章。</li><li>主要段落用了十組不同的樂器同時演奏、重複四次，營造電子樂循環的活潑感。</li><li>學長姐在心得裡寫：一開始對音樂和程式都很沒信心，但一步一步做，最後完成了屬於自己的作品。</li></ul><h2 class="topic">程式亮點</h2><div class="code" data-code="use_bpm 80
+with_fx :echo, phase: 0.75, mix: 0.4 do
+  sample :drum_heavy_kick, amp: 8
+  sleep 4
+end
+with_fx :reverb, mix: 0.8, room: 0.9 do
+  4.times do
+    play chord(:E4, :minor7), release: 2
+    sleep 2
+  end
+end"><div class="c-label">原作程式片段：開場的回音鼓＋小七和弦</div><button class="copy" type="button">複製</button><pre class="c-src"><span class="c-fn">use_bpm</span> <span class="c-num">80</span>
+<span class="c-fn">with_fx</span> <span class="c-str">:echo</span>, phase: <span class="c-num">0.75</span>, mix: <span class="c-num">0.4</span> <span class="c-fn">do</span>
+  <span class="c-fn">sample</span> <span class="c-str">:drum_heavy_kick</span>, amp: <span class="c-num">8</span>
+  <span class="c-fn">sleep</span> <span class="c-num">4</span>
+<span class="c-fn">end</span>
+<span class="c-fn">with_fx</span> <span class="c-str">:reverb</span>, mix: <span class="c-num">0.8</span>, room: <span class="c-num">0.9</span> <span class="c-fn">do</span>
+  <span class="c-num">4.</span><span class="c-fn">times</span> <span class="c-fn">do</span>
+    <span class="c-fn">play</span> <span class="c-fn">chord</span>(:E4, <span class="c-str">:minor7</span>), release: <span class="c-num">2</span>
+    <span class="c-fn">sleep</span> <span class="c-num">2</span>
+  <span class="c-fn">end</span>
+<span class="c-fn">end</span></pre></div><div class="foot"><b>可以借用的手法</b>　一聲加了 echo 的大鼓，就能做出很有氣勢的開場（第三、九週）。小七和弦（:minor7）讓聲音帶點都會感（第八週）。</div></div><div class="folio">第<b>十二</b>頁</div></article><article id="p14" data-folio="十三" class="paper " style="--accent:#7A3E8E;--tint:#F1E4F5"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">延伸聆聽　／　Remix</div><h1>10　前前前世 Remix</h1><div class="body"><div class="core" style="border-color:#7A3E8E"><b style="color:#7A3E8E">【Remix】</b>　這首是<b>音樂 Remix</b>：以既有的歌曲為來源改編。</div><table><tbody><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>作者</b></td><td style="white-space:normal">古OO、黎OO</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>速度</b></td><td style="white-space:normal">105 BPM，長度 48 秒</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400;width:6.5em"><b>曲式</b></td><td style="white-space:normal">陰暗的音效開場 → 漸快、大聲的打擊 → 前前前世旋律 → 重複、漸小的尾聲</td></tr></tbody></table><div class="note" style="margin-top:6px"><h4>▶ 直接播放（48 秒）</h4><audio controls preload="none" style="width:100%;margin:4px 0" src="音樂/%E4%BD%9C%E5%93%8110_Remix_%E5%89%8D%E5%89%8D%E5%89%8D%E4%B8%96.mp3"></audio><p style="font-size:.82em;color:#536C80;margin:2px 0 0">音檔：音樂／作品10_Remix_前前前世.mp3</p></div><h2 class="topic">學長姐的創作構想</h2><ul class="items"><li>先用一系列小聲的音效營造陰暗的氛圍，再用漸快、大聲的打擊銜接到熟悉的旋律，製造「反差」。</li><li>旋律部分用 attack、release、amp 做出連音和大小聲的對比。</li><li>整首程式幾乎只用 play、sleep、sample 和迴圈。</li></ul><h2 class="topic">程式亮點</h2><div class="code" data-code="use_bpm 105
+live_loop :right do
+  2.times do
+    sample :ambi_dark_woosh, amp: 0.5, release: 2
+    sleep 1.5
+    sample :ambi_choir, amp: 0.25
+    sleep 5
+  end
+  sleep 15
+  use_synth :piano
+  play 68
+  sleep 0.5
+  ..."><div class="c-label">原作程式片段：用環境音效開場</div><button class="copy" type="button">複製</button><pre class="c-src"><span class="c-fn">use_bpm</span> <span class="c-num">105</span>
+<span class="c-fn">live_loop</span> <span class="c-str">:right</span> <span class="c-fn">do</span>
+  <span class="c-num">2.</span><span class="c-fn">times</span> <span class="c-fn">do</span>
+    <span class="c-fn">sample</span> <span class="c-str">:ambi_dark_woosh</span>, amp: <span class="c-num">0.5</span>, release: <span class="c-num">2</span>
+    <span class="c-fn">sleep</span> <span class="c-num">1.5</span>
+    <span class="c-fn">sample</span> <span class="c-str">:ambi_choir</span>, amp: <span class="c-num">0.25</span>
+    <span class="c-fn">sleep</span> <span class="c-num">5</span>
+  <span class="c-fn">end</span>
+  <span class="c-fn">sleep</span> <span class="c-num">15</span>
+  <span class="c-fn">use_synth</span> <span class="c-str">:piano</span>
+  <span class="c-fn">play</span> <span class="c-num">68</span>
+  <span class="c-fn">sleep</span> <span class="c-num">0.5</span>
+  ...</pre></div><div class="foot"><b>可以借用的手法</b>　<b>只用最基礎的語法也能完成 Remix。</b>重點是想清楚「開場和原曲旋律要有反差」。ambi_ 開頭的環境音效（第三週）很適合做開場氛圍。</div></div><div class="folio">第<b>十三</b>頁</div></article><article id="p15" data-folio="十四" class="paper " style="--accent:#B87905;--tint:#FFF0CB"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">第二節</div><h1>從欣賞到你的專題</h1><div class="body"><p class="deck">學長姐的手法，用我們學過的語法都做得到。先挑一兩個你想借用的，再開始規劃。</p><table><thead><tr><th style="white-space:normal">手法</th><th style="white-space:normal">出自</th><th style="white-space:normal">我們的語法</th><th>學過</th></tr></thead><tbody><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400">先氛圍、後主題（電影感開場）</td><td style="white-space:normal">02 界間迴廊</td><td style="white-space:normal">in_thread＋開頭 sleep</td><td>第六週</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400">聲部一層一層疊上去</td><td style="white-space:normal">03 NewJeans can't back</td><td style="white-space:normal">in_thread＋不同的 sleep</td><td>第六週</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400">同一句旋律換不同音色、效果</td><td style="white-space:normal">04 Can You Feel My Heart</td><td style="white-space:normal">define＋參數、with_fx</td><td>第七、九週</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400">把譜轉成程式、左右手分聲部</td><td style="white-space:normal">05 群青</td><td style="white-space:normal">play_pattern_timed、chord</td><td>第二、八週</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400">每反覆一遍就改一點</td><td style="white-space:normal">06 Mii Remixed</td><td style="white-space:normal">define＋參數、use_bpm</td><td>第四、七週</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400">節奏型固定、只換音高</td><td style="white-space:normal">07 叢林深處的快樂回聲</td><td style="white-space:normal">define＋參數</td><td>第七週</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400">一圈比一圈小聲的收尾</td><td style="white-space:normal">08 Hardcore</td><td style="white-space:normal">x.times do |i|＋amp</td><td>第五週</td></tr><tr><td style="white-space:normal;font-family:var(--sans);color:var(--ink);font-weight:400">用特定音階營造民族風</td><td style="white-space:normal">01 埃及音樂仿作</td><td style="white-space:normal">scale</td><td>第八週</td></tr></tbody></table><h2 class="topic">填規劃單的四個步驟</h2><ol class="steps"><li><b>選類型</b>　風格仿作還是 Remix？想一想你手邊有沒有一首很想改編的歌，或一種很喜歡的曲風。</li><li><b>做功課</b>　風格仿作：找 1～2 首代表曲，聽出這個曲風的速度、節奏、音色特徵。Remix：找到原曲，決定要用哪一段。</li><li><b>排曲式</b>　先決定分成幾段、每段大約多長、想表達什麼，像學長姐「界間迴廊」那樣替每一段寫一個畫面。</li><li><b>想聲部</b>　每一段有哪幾層聲音？用什麼音色？</li></ol><div class="foot"><b>可以問 AI 的事</b>　「我在用 Sonic Pi，想做 reggae 風格的作品。這個曲風常見的速度、鼓的節奏型和常用樂器是什麼？」——查曲風特徵很適合問 AI，但音樂要你自己寫。</div></div><div class="folio">第<b>十四</b>頁</div></article><article id="p16" data-folio="十五" class="paper " style="--accent:#B87905;--tint:#FFF0CB"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">今天要交</div><h1>完成與繳交</h1><div class="body"><p>今天要交的只有一份：<b>期末專題規劃單</b>（電子檔，到 Classroom 填寫後繳交）。</p><ul class="notes-list"><li>規劃單每一格都有灰色的「例：」可以參考，請在下方寫你自己的內容。</li><li>還不確定也沒關係，先寫下目前的想法，並填好「備案」。下一次上課會把規劃變成詳細企劃和程式骨架。</li><li>規劃單裡不用寫程式，也不用交音樂檔。</li></ul><div class="foot">學長姐的作品僅供本課程欣賞與學習使用，請勿轉傳。</div></div><div class="folio">第<b>十五</b>頁</div></article></main><aside class="rail">
+  <button class="rail-btn" id="menu" aria-label="開啟大綱" title="大綱">☰</button>
+  <div class="pager">
+    <button id="prev" aria-label="上一頁" title="上一頁">▲</button>
+    <span class="pos" id="pos"></span>
+    <button id="next" aria-label="下一頁" title="下一頁">▼</button>
+  </div>
+  <button class="rail-btn" id="print" aria-label="列印" title="列印">⎙</button>
+</aside><script>
+const papers=[...document.querySelectorAll('.paper')];
+const tocItems=[...document.querySelectorAll('.toc li')];
+const pos=document.getElementById('pos');
+const prev=document.getElementById('prev'), next=document.getElementById('next');
+const toc=document.getElementById('toc'), scrim=document.getElementById('scrim');
+const HAN=papers.map(p=>p.dataset.folio), LAST=HAN[HAN.length-1];
+let i=0;
+function mark(n){
+  i=Math.max(0,Math.min(papers.length-1,n));
+  papers.forEach((p,k)=>p.classList.toggle('cur',k===i));
+  tocItems.forEach((t,k)=>t.classList.toggle('cur',k===i));
+  pos.innerHTML='<b>'+HAN[i]+'</b><s></s><i>'+LAST+'</i>';
+  prev.disabled=i===0; next.disabled=i===papers.length-1;
+}
+function go(n){
+  n=Math.max(0,Math.min(papers.length-1,n));
+  papers[n].scrollIntoView({behavior:'smooth',block:'start'});
+  history.replaceState(null,'','#p'+(n+1));
+  mark(n);
+}
+function openToc(o){toc.classList.toggle('on',o);scrim.classList.toggle('on',o);}
+prev.onclick=()=>go(i-1); next.onclick=()=>go(i+1);
+document.getElementById('menu').onclick=()=>openToc(true);
+document.getElementById('close').onclick=()=>openToc(false);
+scrim.onclick=()=>openToc(false);
+tocItems.forEach((t,k)=>{t.onclick=()=>{go(k);openToc(false);};
+  t.tabIndex=0;t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t.click();}};});
+document.getElementById('print').onclick=()=>window.print();
+addEventListener('keydown',e=>{
+  if(e.target.classList&&e.target.classList.contains('copy'))return;
+  if(e.key==='PageDown'){e.preventDefault();go(i+1);}
+  else if(e.key==='PageUp'){e.preventDefault();go(i-1);}
+  else if(e.key==='ArrowRight'){e.preventDefault();go(i+1);}
+  else if(e.key==='ArrowLeft'){e.preventDefault();go(i-1);}
+  else if(e.key==='Escape')openToc(false);
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(papers.length-1);}
+});
+// 捲動時更新目前頁
+let ticking=false;
+function onScroll(){
+  if(ticking)return; ticking=true;
+  requestAnimationFrame(()=>{
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-3){mark(papers.length-1);ticking=false;return;}
+    const mid=24;
+    let best=0,bd=Infinity;
+    papers.forEach((p,k)=>{
+      const r=p.getBoundingClientRect();
+      const d=Math.abs(r.top-mid);
+      if(r.bottom>0&&d<bd){bd=d;best=k;}
+    });
+    mark(best); ticking=false;
+  });
+}
+addEventListener('scroll',onScroll,{passive:true});
+const h=parseInt((location.hash||'').replace('#p',''),10);
+if(!isNaN(h)&&h>=1&&h<=papers.length){papers[h-1].scrollIntoView({block:'start'});mark(h-1);}else{mark(0);}
+
+document.querySelectorAll('.copy').forEach(b=>{b.onclick=async()=>{const text=b.closest('.code').dataset.code;try{await navigator.clipboard.writeText(text)}catch(e){const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok){b.textContent='請選取程式';return}}b.textContent='已複製';setTimeout(()=>b.textContent='複製',1200)}});
+</script></body></html>
