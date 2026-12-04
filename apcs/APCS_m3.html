@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APCS 中級 3｜課堂講義</title>
+<style>
+:root{
+  --paper:#FCFBF8;--field:#E7EDF0;--ink:#2B3945;--sub:#5E7686;--pale:#C4D6DE;
+  --soft:#E6EEF2;--rule:#D3DEE4;--akane:#B7282E;
+  --serif:"Noto Serif TC","Songti TC","Source Han Serif TC","Yu Mincho","MS Mincho",serif;
+  --sans:"Noto Sans TC","PingFang TC","Hiragino Sans","Microsoft JhengHei",sans-serif;
+  --mono:"JetBrains Mono","Cascadia Mono","Consolas","Menlo","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--field);color:var(--ink);font-family:var(--sans);
+  padding:2.2rem 0 4rem}
+.stage{--pw:min(92vw, 790px);display:flex;flex-direction:column;
+  align-items:center;gap:1.8rem}
+.paper{display:flex;flex-direction:column;position:relative;width:var(--pw);
+  min-height:22em;height:auto;background:var(--paper);
+  border:1px solid var(--rule);box-shadow:0 1px 2px rgba(43,57,69,.06),0 18px 44px rgba(43,57,69,.14);
+  font-size:clamp(12px, calc(var(--pw)/46), 17px);padding:2.9em 2.6em 3.4em;
+  scroll-margin-top:1.6rem;--accent:var(--sub);--tint:var(--soft)}
+.paper::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:var(--accent)}
+@media (max-width:640px){.stage{--pw:94vw}}
+
+.side{position:absolute;top:2.8em;right:.9em;display:flex;flex-direction:column;align-items:center;
+  font-family:var(--serif);font-size:.88em;color:var(--accent);opacity:.9}
+.side span{line-height:1.42;display:block}
+.side span.dot{font-size:.55em;line-height:2.2;opacity:.7}
+.side::after{content:"";display:block;margin-top:.5em;width:1px;height:3em;background:var(--accent);opacity:.4}
+.folio{position:absolute;bottom:1.1em;right:1.9em;font-family:var(--serif);color:var(--sub);
+  font-size:.74em;letter-spacing:.2em}
+.folio b{font-weight:400;font-size:1.6em;color:var(--ink);margin:0 .18em}
+
+.eyebrow{font-size:.82em;letter-spacing:.4em;color:var(--accent);font-weight:700;
+  padding-bottom:.65em;border-bottom:2px solid var(--accent);margin-right:2.2em}
+h1{font-family:var(--serif);font-size:2em;line-height:1.32;font-weight:700;
+  margin:.55em 1.8em .3em 0;letter-spacing:.03em}
+
+.body{display:flex;flex-direction:column;gap:1.15em}
+figure{margin:0;display:flex;align-items:center;justify-content:center}
+figure img{display:block;width:100%;height:auto}
+
+ul.items{list-style:none;margin:0;padding:0}
+ul.items li{position:relative;padding:.55em 0 .55em 1.5em;font-size:1.02em;line-height:1.75;
+  border-top:1px solid var(--rule)}
+ul.items li:last-child{border-bottom:1px solid var(--rule)}
+ul.items li::before{content:"";position:absolute;left:.1em;top:1.25em;width:.5em;height:.5em;background:var(--accent)}
+ul.items li b{color:var(--accent)}
+
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:.55em 0 .55em 2.2em;
+  font-size:1.02em;line-height:1.65;border-bottom:1px solid var(--rule)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:.62em;width:1.5em;height:1.5em;
+  line-height:1.5em;text-align:center;background:var(--accent);color:var(--paper);
+  font-family:var(--serif);font-size:.85em}
+ol.steps li b{color:var(--accent)}
+
+.foot{margin-top:.7em;background:var(--tint);border-left:5px solid var(--accent);
+  padding:.75em 1em;font-size:1em;line-height:1.65;flex:0 0 auto}
+.foot b{color:var(--accent)}
+.warn{background:var(--akane);color:var(--paper);font-family:var(--serif);font-weight:700;
+  font-size:1.05em;padding:.5em .85em;text-align:center;letter-spacing:.05em}
+
+table{border-collapse:collapse;width:100%;font-size:.98em}
+th,td{border:1px solid var(--rule);padding:.62em .75em;text-align:left;line-height:1.6}
+th{background:var(--tint);color:var(--accent);font-weight:700;font-size:.95em}
+td:first-child{font-family:var(--mono);font-weight:700;color:var(--accent);white-space:nowrap}
+tbody tr:nth-child(even){background:#FAFCFD}
+
+/* 程式碼 */
+.code{position:relative;background:#F6F8F6;border:1px solid #DDE4E2;border-left:4px solid var(--accent);
+  padding:.7em .95em .75em}
+.c-label{font-size:.82em;color:var(--sub);letter-spacing:.06em;margin-bottom:.35em;
+  font-family:var(--serif)}
+pre{margin:0;font-family:var(--mono);font-size:1.06em;line-height:1.75;white-space:pre-wrap;
+  word-break:break-word}
+.c-src{color:#2B3945}
+.c-kw{color:#B7282E;font-weight:700}
+.c-fn{color:#2E6F9E;font-weight:700}
+.c-str{color:#3F9A63}
+.c-num{color:#C8922A;font-weight:700}
+.c-com{color:#93A2AC;font-style:italic}
+.c-out{margin-top:.5em;padding-top:.45em;border-top:1px dashed #C9D5D2;color:#4C5B66;font-size:.94em}
+.c-out::before{content:"▸ 執行結果";display:block;font-family:var(--sans);font-size:.8em;
+  color:var(--sub);letter-spacing:.12em;margin-bottom:.25em}
+.c-out.err{color:#B7282E}
+.c-out.err::before{content:"▸ 錯誤訊息";color:#B7282E}
+.copy{position:absolute;top:.45em;right:.5em;font-family:var(--sans);font-size:.76em;
+  letter-spacing:.1em;color:var(--sub);background:var(--paper);border:1px solid var(--rule);
+  border-radius:3px;padding:.2em .55em;cursor:pointer}
+.copy:hover{background:var(--soft);color:var(--ink)}
+.copy.done{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+
+/* 圖 + 程式 對照 */
+.split{display:grid;grid-template-columns:38% 1fr;gap:1em;align-items:center}
+.split.narrow{grid-template-columns:31% 1fr}
+.split.narrow pre{font-size:.97em}
+.split.stack{grid-template-columns:1fr;gap:.6em}
+.split.big{grid-template-columns:1fr;gap:.7em}
+.split.big{grid-template-rows:auto auto auto}
+.split.big .fc img{width:auto;height:auto;max-width:100%;max-height:26em}
+.split.stack .fc img{max-height:12em;width:auto;margin:0 auto}
+.split .fc{border:1px dashed var(--pale);background:#FBFCFD;padding:.4em;display:flex;
+  align-items:center;justify-content:center}
+.split .fc img{width:100%;max-height:100%;display:block}
+.split .cap{grid-column:1/-1;font-size:.85em;color:var(--sub);font-family:var(--serif);
+  letter-spacing:.1em;margin-bottom:-.35em}
+
+/* 練習操作頁（drill） */
+.drill-time{display:flex;align-items:center;gap:.7em;background:var(--accent);
+  color:var(--paper);padding:.65em 1.1em;margin:.2em 0 .1em}
+.drill-time b{font-family:var(--serif);font-size:3.4em;line-height:.85;font-weight:700}
+.drill-time .u{font-size:1.15em;font-weight:700;letter-spacing:.08em}
+.drill-time .t{margin-left:auto;text-align:right;font-size:.95em;line-height:1.55;opacity:.95}
+.drill-time .t b{font-family:var(--sans);font-size:1em;font-weight:700;line-height:1.55}
+.dsec{margin-top:.2em}
+.dsec h4{font-family:var(--serif);font-size:1.05em;letter-spacing:.2em;margin:0 0 .45em;
+  color:var(--accent);padding-bottom:.3em;border-bottom:2px solid var(--accent)}
+.dsec ol.steps li{font-size:1.12em;padding:.6em 0 .6em 2.3em}
+.dsec ol.steps li::before{top:.72em;width:1.6em;height:1.6em;line-height:1.6em;font-size:.88em}
+.note{background:var(--tint);border-left:5px solid var(--accent);padding:.75em 1em}
+.note h4{font-family:var(--serif);font-size:1em;letter-spacing:.2em;margin:0 0 .35em;color:var(--accent)}
+.note ul{list-style:none;margin:0;padding:0}
+.note li{position:relative;padding:.3em 0 .3em 1.3em;font-size:1.02em;line-height:1.7}
+.note li::before{content:"";position:absolute;left:.1em;top:1.02em;width:.45em;height:.45em;
+  background:var(--accent)}
+.note li b{color:var(--accent)}
+.dex{border:1.6px dashed var(--accent);background:#FBFCFD;padding:.65em .9em}
+.dex h4{font-family:var(--serif);font-size:1em;letter-spacing:.2em;margin:0 0 .4em;color:var(--accent)}
+.dex .row{display:grid;grid-template-columns:auto 1fr;gap:.3em .9em;
+  font-size:1em;line-height:1.65}
+.dex .k{color:var(--accent);font-weight:700;white-space:nowrap}
+.dex .v b{color:var(--ink)}
+
+/* 練習頁 */
+.file{position:absolute;top:2.4em;right:2.9em;font-family:var(--serif);font-size:.86em;
+  font-weight:700;color:var(--accent);border:2px solid var(--accent);padding:.2em .6em;background:var(--paper)}
+.task{background:var(--tint);border:2px solid var(--accent);padding:.9em 1em;
+  font-size:1.15em;line-height:1.8}
+.task b{color:var(--accent)}
+.task .ex{display:block;margin-top:.4em;font-size:.85em;color:var(--sub)}
+.hint{margin-top:.6em;border-top:2px solid var(--accent);padding-top:.5em}
+.hint h4{font-family:var(--serif);font-size:.98em;margin:0 0 .3em;color:var(--accent);letter-spacing:.16em}
+.hint ol{list-style:none;margin:0;padding:0;counter-reset:h}
+.hint ol li{counter-increment:h;position:relative;padding:.28em 0 .28em 1.8em;font-size:.98em;line-height:1.6}
+.hint ol li::before{content:counter(h);position:absolute;left:0;top:.38em;width:1.25em;height:1.25em;
+  line-height:1.25em;text-align:center;background:var(--accent);color:var(--paper);
+  font-size:.78em;font-family:var(--serif)}
+.hint ol li b{color:var(--accent)}
+
+/* 封面 */
+.paper.cover{padding-top:4em}
+.cover .seal{position:absolute;top:2.6em;right:2.8em;width:3.1em;height:3.1em;
+  border:2.5px solid var(--akane);border-radius:3px;color:var(--akane);font-family:var(--serif);
+  font-size:1em;font-weight:700;display:flex;align-items:center;justify-content:center;
+  line-height:1.05;text-align:center;transform:rotate(-4deg)}
+.cover .mark{font-family:var(--serif);font-size:.85em;letter-spacing:.5em;color:var(--sub)}
+.cover h1{font-size:3em;line-height:1.24;margin:.6em 1.4em .3em 0}
+.cover .sub{font-family:var(--serif);font-size:1.15em;letter-spacing:.22em;color:var(--accent);font-weight:600}
+.cover .rule{height:2px;background:var(--accent);margin:1.1em 2em 1.1em 0;opacity:.5}
+.cover .lead{font-size:1.1em;line-height:1.9;background:var(--tint);border-left:6px solid var(--accent);
+  padding:.9em 1em;margin-right:1em}
+.cover .lead b{color:var(--accent)}
+
+@media (max-width:640px){.split{grid-template-columns:1fr}}
+
+.menu-btn{position:fixed;top:1.1rem;right:1.1rem;z-index:30;background:var(--paper);
+  border:1px solid var(--rule);border-radius:2px;color:var(--ink);font-family:var(--serif);
+  font-size:.9rem;letter-spacing:.24em;padding:.6rem 1rem;cursor:pointer;box-shadow:0 2px 10px rgba(43,57,69,.1)}
+.menu-btn:hover{background:var(--soft)}
+.menu-btn:focus-visible,.nav button:focus-visible,.toc li:focus-visible,.copy:focus-visible{outline:2px solid var(--sub);outline-offset:2px}
+.scrim{position:fixed;inset:0;background:rgba(43,57,69,.22);opacity:0;pointer-events:none;transition:opacity .25s;z-index:31}
+.scrim.on{opacity:1;pointer-events:auto}
+.toc{position:fixed;top:0;right:0;height:100%;width:min(23rem,88vw);z-index:32;background:var(--paper);
+  border-left:1px solid var(--rule);transform:translateX(101%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+  padding:2.5rem 1.4rem;overflow-y:auto}
+.toc.on{transform:none}
+.toc h2{font-family:var(--serif);font-size:1rem;letter-spacing:.5em;font-weight:600;color:var(--sub);
+  margin:0 0 1.1rem;padding-bottom:.8rem;border-bottom:1px solid var(--rule)}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{display:flex;gap:.7rem;align-items:baseline;cursor:pointer;padding:.55rem .5rem;
+  border-bottom:1px solid var(--rule);font-size:.9rem;border-left:5px solid var(--accent,var(--pale))}
+.toc li:hover{background:var(--soft)}
+.toc li.cur{background:var(--soft)}
+.paper.cur{box-shadow:0 1px 2px rgba(43,57,69,.06),0 18px 44px rgba(43,57,69,.14),
+  0 0 0 2px var(--accent)}
+.toc .n{font-family:var(--serif);color:var(--accent,var(--sub));min-width:2.4em;font-weight:700;font-size:.85rem}
+.toc .close{position:absolute;top:.9rem;right:1rem;background:none;border:0;font-size:1.3rem;color:var(--sub);cursor:pointer;line-height:1}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:1.1rem;z-index:25;display:flex;
+  align-items:center;gap:.5rem;background:var(--paper);border:1px solid var(--rule);border-radius:999px;
+  padding:.34rem .5rem;box-shadow:0 2px 12px rgba(43,57,69,.12)}
+.nav button{border:0;background:none;cursor:pointer;color:var(--ink);font-size:1rem;padding:.35rem .7rem;border-radius:999px}
+.nav button:hover:not(:disabled){background:var(--soft)}
+.nav button:disabled{color:var(--pale);cursor:default}
+.nav .pos{font-family:var(--serif);font-size:.88rem;color:var(--sub);letter-spacing:.1em;min-width:6.5rem;text-align:center}
+.print{position:fixed;left:1.1rem;bottom:1.1rem;z-index:25;background:none;border:1px solid var(--rule);
+  border-radius:2px;color:var(--sub);font-size:.8rem;letter-spacing:.2em;padding:.5rem .8rem;cursor:pointer;font-family:var(--serif)}
+.print:hover{background:var(--paper)}
+
+
+/* ---------- 右側控制列（大綱／翻頁／列印） ---------- */
+.menu-btn{display:none!important}
+.rail{position:fixed;right:.8rem;top:50%;transform:translateY(-50%);z-index:30;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.rail button{width:2.4rem;height:2.4rem;display:flex;align-items:center;justify-content:center;
+  background:var(--paper);border:1px solid var(--rule);border-radius:6px;color:var(--sub);
+  font-size:1rem;line-height:1;cursor:pointer;padding:0;font-family:var(--sans);
+  box-shadow:0 1px 6px rgba(43,57,69,.1)}
+.rail button:hover:not(:disabled){background:var(--soft);color:var(--ink)}
+.rail button:disabled{color:var(--pale);cursor:default}
+.rail button:focus-visible{outline:2px solid var(--sub);outline-offset:2px}
+.pager{display:flex;flex-direction:column;align-items:center;background:var(--paper);
+  border:1px solid var(--rule);border-radius:6px;overflow:hidden;
+  box-shadow:0 1px 6px rgba(43,57,69,.1)}
+.pager button{border:0;border-radius:0;box-shadow:none;height:2rem;font-size:.8rem}
+.pager .pos{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:100%;min-width:2.4rem;padding:.3rem 0;font-family:var(--serif);color:var(--sub);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);line-height:1.15}
+.pager .pos b{font-weight:600;font-size:.82rem;color:var(--ink)}
+.pager .pos i{font-style:normal;font-size:.66rem}
+.pager .pos s{display:block;width:1.05rem;height:1px;background:var(--rule);margin:.15rem 0;
+  text-decoration:none}
+@media (max-width:640px){.rail{right:.4rem;gap:.35rem}
+  .rail button{width:2.1rem;height:2.1rem}}
+@media print{.rail{display:none!important}}
+
+@media print{
+  @page{size:A4 portrait;margin:0}
+  body{background:#fff;display:block;overflow:visible}
+  .menu-btn,.toc,.scrim,.nav,.print,.copy{display:none!important}
+  .stage{--pw:210mm}
+  .stage{--pw:210mm;gap:0}
+  .paper{display:flex!important;flex-direction:column;width:210mm;min-height:0;height:auto;
+    font-size:11.5pt;border:0;box-shadow:none;page-break-after:always;
+    padding:16mm 15mm 14mm}
+  .paper.cur{box-shadow:none}
+  .paper:last-child{page-break-after:auto}
+}
+
+.body p.tx{margin:0;line-height:1.9;font-size:1.03em}
+.body p.tx b{color:var(--accent)}
+.tw{overflow-x:auto}
+figure.fig{display:block;margin:.2em 0;text-align:center}
+figure.fig svg{display:block;width:100%;height:auto;max-width:100%;margin:0 auto;
+  border:1px solid var(--rule);background:#FBFCFD;border-radius:6px}
+figure.fig figcaption{font-size:.86em;color:var(--sub);margin-top:.55em;line-height:1.65;
+  font-family:var(--serif);letter-spacing:.04em}
+.quiz{border:1.6px dashed var(--accent);padding:.7em 1em;background:#FBFCFD}
+.quiz h4{font-family:var(--serif);margin:0 0 .4em;color:var(--accent);letter-spacing:.2em}
+.quiz ol{margin:0;padding-left:1.4em}
+.quiz li{line-height:1.8;margin:.35em 0}
+.quiz details{display:inline-block;margin-left:.4em;font-size:.94em}
+.quiz summary{cursor:pointer;color:var(--accent);font-weight:700}
+.quiz details[open] summary{margin-bottom:.2em}
+.tbox{margin-top:.9em;border:1px solid var(--rule);border-left:5px solid #5E7686;
+  background:#F4F6F7;padding:.6em 1em;font-size:.93em}
+.tbox h4{margin:0 0 .3em;font-family:var(--serif);color:#5E7686;letter-spacing:.2em;font-size:.98em}
+.tbox ul{margin:0;padding-left:1.2em}.tbox li{line-height:1.7}
+.think{border:2px solid var(--accent);background:var(--tint);padding:.7em 1em}
+.think h4{font-family:var(--serif);margin:0 0 .4em;color:var(--accent);letter-spacing:.3em}
+.think ol{margin:0;padding-left:1.4em}.think li{line-height:1.85;margin:.25em 0}
+.wrongdemo{border-left-color:#B7282E!important}
+.wrongdemo .c-label{color:#B7282E;font-weight:700}
+.wrongdemo .why{margin-top:.45em;color:#B7282E;font-size:.93em;line-height:1.7}
+@media print{.quiz details{display:block}.quiz details>*{display:block}}
+</style>
+</head>
+<body>
+<div class="scrim" id="scrim"></div>
+<nav class="toc" id="toc" aria-label="頁面大綱">
+  <button class="close" id="close" aria-label="關閉大綱">×</button>
+  <h2>目次</h2>
+  <ul><li style="--accent:#2F8F76"><span class="n">扉</span><span class="t">APCS 中級 3｜課堂講義</span></li><li style="--accent:#C8922A"><span class="n">一</span><span class="t">導覽 · 3 分鐘｜這堂課怎麼走</span></li><li style="--accent:#2F8F76"><span class="n">二</span><span class="t">基礎 ① · 4 分鐘｜同時更新 vs 依序更新</span></li><li style="--accent:#2F8F76"><span class="n">三</span><span class="t">基礎 ② · 4 分鐘｜複製二維串列</span></li><li style="--accent:#2E6F9E"><span class="n">四</span><span class="t">例題 · 步驟 1 · 讀題｜f313 人口遷移：讀懂題目</span></li><li style="--accent:#2E6F9E"><span class="n">五</span><span class="t">例題 · 步驟 2 · 一個城市｜一個城市一天的變化</span></li><li style="--accent:#2E6F9E"><span class="n">六</span><span class="t">例題 · 步驟 3 · 鄰居｜哪些鄰居算數</span></li><li style="--accent:#2E6F9E"><span class="n">七</span><span class="t">例題 · 步驟 4 · 另一張表｜為什麼一定要用另一張表</span></li><li style="--accent:#2E6F9E"><span class="n">八</span><span class="t">例題 · 步驟 5 · 追蹤｜範例一天的完整變化</span></li><li style="--accent:#2E6F9E"><span class="n">九</span><span class="t">例題 · 示範程式 · 5 分鐘｜f313 示範：今天 → 明天</span></li><li style="--accent:#3F9A63"><span class="n">十</span><span class="t">例題 · 除錯 · 5 分鐘｜f313：每天結束印出整張表</span></li><li style="--accent:#2E6F9E"><span class="n">十一</span><span class="t">練習｜細菌擴散</span></li><li style="--accent:#3F9A63"><span class="n">十二</span><span class="t">總結 · 5 分鐘｜這堂課你會了什麼</span></li><li style="--accent:#7A5BA6"><span class="n">十三</span><span class="t">延伸教材 · 走到停｜下坡滑雪：依規則走到停</span></li><li style="--accent:#7A5BA6"><span class="n">十四</span><span class="t">延伸教材 · 自我挑戰｜更多二維模擬題</span></li></ul>
+</nav>
+<main class="stage">
+<article class="paper cover" data-folio="扉" style="--accent:#2F8F76;--tint:#E6EEF2"><div class="seal">中級<br>3</div><div class="side"><span>中級</span><span>3</span></div><div class="mark">APCS 程式設計　課堂講義</div><h1>APCS 中級 3：<br>同時更新與多個物件</h1><div class="sub">高二多元選修　APCS 程式設計　課堂講義</div><div class="rule"></div><div class="body"><div class="code" data-code="a, b, c = map(int, input().split())"><div class="c-label">第一個程式</div><button class="copy" type="button">複製</button><pre class="c-src">a, b, c = <span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())</pre></div></div><p class="lead">一題考古題：同時更新（f313）。</p><div class="folio" style="letter-spacing:.34em">扉頁</div></article>
+
+<article class="paper" data-folio="一" style="--accent:#C8922A;--tint:#F7EEDA"><div class="side"><span>流</span><span>程</span></div><div class="eyebrow">導覽 · 3 分鐘</div><h1>這堂課怎麼走</h1><div class="body"><p class="tx">很多模擬題都是「<b>所有格子同時變化</b>」。這堂課學怎麼用「今天的表」算出「明天的表」，避免一邊改、一邊讀到已經改過的值。</p><div class="tw"><table><tr><th>時間</th><th>內容</th><th>考古題</th><th>課堂練習</th></tr><tr><td>0～11 分</td><td>基礎：同時更新 vs 依序更新、複製二維串列</td><td>—</td><td>—</td></tr><tr><td>11～50 分</td><td>例題：同時更新（拆成 5 步）、除錯</td><td>f313 人口遷移</td><td>—</td></tr><tr><td>50～95 分</td><td>練習</td><td>—</td><td>① 細菌擴散</td></tr><tr><td>95～100 分</td><td>總結</td><td>—</td><td>—</td></tr></table></div><div class="note"><h4>解題流程</h4><ul><li>讀題找狀態 → 手算範例 → 拆成小動作 → 寫成程式 → 印出中間狀態對照。</li><li>這題的「狀態」：每個城市的人口（一整張表），每過一天換一張新表。</li></ul></div></div><div class="folio">第<b>一</b>頁</div></article>
+
+<article class="paper" data-folio="二" style="--accent:#2F8F76;--tint:#E2F0EB"><div class="side"><span>同</span><span>時</span></div><div class="eyebrow">基礎 ① · 4 分鐘</div><h1>同時更新 vs 依序更新</h1><div class="body"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 268" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#3F9A63"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#B7282E"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#2E6F9E"/></marker></defs><text x="380" y="22" class="b" font-size="14" fill="#2B3945" text-anchor="middle">規則：每個人都換成「左邊那個人原本的數字」（第一個人變成 0）</text><text x="80" y="64" class="b" font-size="13" fill="#5E7686" text-anchor="end">原本</text><rect x="100" y="44" width="56" height="40" rx="6" fill="#FFFFFF" stroke="#5E7686" stroke-width="2"/><text x="128.0" y="69.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">4</text><rect x="162" y="44" width="56" height="40" rx="6" fill="#FFFFFF" stroke="#5E7686" stroke-width="2"/><text x="190.0" y="69.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">2</text><rect x="224" y="44" width="56" height="40" rx="6" fill="#FFFFFF" stroke="#5E7686" stroke-width="2"/><text x="252.0" y="69.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">7</text><rect x="286" y="44" width="56" height="40" rx="6" fill="#FFFFFF" stroke="#5E7686" stroke-width="2"/><text x="314.0" y="69.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">3</text><text x="80" y="134" class="b" font-size="13" fill="#B7282E" text-anchor="end">依序改</text><rect x="100" y="114" width="56" height="40" rx="6" fill="#F7E6E6" stroke="#B7282E" stroke-width="2"/><text x="128.0" y="139.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">0</text><rect x="162" y="114" width="56" height="40" rx="6" fill="#F7E6E6" stroke="#B7282E" stroke-width="2"/><text x="190.0" y="139.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">0</text><rect x="224" y="114" width="56" height="40" rx="6" fill="#F7E6E6" stroke="#B7282E" stroke-width="2"/><text x="252.0" y="139.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">0</text><rect x="286" y="114" width="56" height="40" rx="6" fill="#F7E6E6" stroke="#B7282E" stroke-width="2"/><text x="314.0" y="139.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">0</text><text x="380" y="134" font-size="12.5" fill="#B7282E" text-anchor="start">← 由左往右直接改：後面的人拿到的是「已經改過」的數字</text><text x="80" y="204" class="b" font-size="13" fill="#3F9A63" text-anchor="end">同時改</text><rect x="100" y="184" width="56" height="40" rx="6" fill="#E9F3ED" stroke="#3F9A63" stroke-width="2"/><text x="128.0" y="209.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">0</text><rect x="162" y="184" width="56" height="40" rx="6" fill="#E9F3ED" stroke="#3F9A63" stroke-width="2"/><text x="190.0" y="209.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">4</text><rect x="224" y="184" width="56" height="40" rx="6" fill="#E9F3ED" stroke="#3F9A63" stroke-width="2"/><text x="252.0" y="209.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">2</text><rect x="286" y="184" width="56" height="40" rx="6" fill="#E9F3ED" stroke="#3F9A63" stroke-width="2"/><text x="314.0" y="209.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">7</text><text x="380" y="204" font-size="12.5" fill="#3F9A63" text-anchor="start">← 先寫到另一張表，全部算完再換</text><text x="380" y="254" class="b" font-size="13" fill="#2E6F9E" text-anchor="middle">題目說「同時」「每一天／每一回合所有人一起」時，就要用另一張表</text></svg><figcaption>同樣的規則，「依序改」和「同時改」的結果完全不同。</figcaption></figure><div class="code" data-code="a = [4, 2, 7, 3]
+seq = a[:]
+seq[0] = 0
+for i in range(1, len(seq)):
+    seq[i] = seq[i - 1]                # 直接改在原地：用到「已經改過」的數字
+sim = [0] * len(a)
+for i in range(1, len(a)):
+    sim[i] = a[i - 1]                  # 全部用「原本的」數字
+print(seq)
+print(sim)"><div class="c-label">兩種做法的結果</div><button class="copy" type="button">複製</button><pre class="c-src">a = [<span class="c-num">4</span>, <span class="c-num">2</span>, <span class="c-num">7</span>, <span class="c-num">3</span>]
+seq = a[:]
+seq[<span class="c-num">0</span>] = <span class="c-num">0</span>
+<span class="c-kw">for</span> i <span class="c-kw">in</span> <span class="c-fn">range</span>(<span class="c-num">1</span>, <span class="c-fn">len</span>(seq)):
+    seq[i] = seq[i - <span class="c-num">1</span>]                <span class="c-com"># 直接改在原地：用到「已經改過」的數字</span>
+sim = [<span class="c-num">0</span>] * <span class="c-fn">len</span>(a)
+<span class="c-kw">for</span> i <span class="c-kw">in</span> <span class="c-fn">range</span>(<span class="c-num">1</span>, <span class="c-fn">len</span>(a)):
+    sim[i] = a[i - <span class="c-num">1</span>]                  <span class="c-com"># 全部用「原本的」數字</span>
+<span class="c-fn">print</span>(seq)
+<span class="c-fn">print</span>(sim)</pre><pre class="c-out">[0, 0, 0, 0]
+[0, 4, 2, 7]</pre></div></div><div class="foot">讀題時圈出「<b>同時</b>」「<b>每一天</b>」「<b>每一回合</b>」這些字。</div><div class="folio">第<b>二</b>頁</div></article>
+
+<article class="paper" data-folio="三" style="--accent:#2F8F76;--tint:#E2F0EB"><div class="side"><span>同</span><span>時</span></div><div class="eyebrow">基礎 ② · 4 分鐘</div><h1>複製二維串列</h1><div class="body"><div class="code wrongdemo" data-code="g = [[1, 2], [3, 4]]
+nxt = g
+nxt[0][0] = 9
+print(g)"><div class="c-label">✗ 錯誤示範：用等號「複製」</div><button class="copy" type="button">複製</button><pre class="c-src">g = [[<span class="c-num">1</span>, <span class="c-num">2</span>], [<span class="c-num">3</span>, <span class="c-num">4</span>]]
+nxt = g
+nxt[<span class="c-num">0</span>][<span class="c-num">0</span>] = <span class="c-num">9</span>
+<span class="c-fn">print</span>(g)</pre><pre class="c-out">[[9, 2], [3, 4]]</pre><div class="why">nxt = g 只是多一個名字，指向同一張表；改 nxt 就是改 g。</div></div><div class="code" data-code="g = [[1, 2], [3, 4]]
+nxt = []
+for row in g:
+    nxt.append(row[:])                 # 每一列都複製一份新的
+nxt[0][0] = 9
+print(g)
+print(nxt)"><div class="c-label">正確的複製：每一列都複製一份</div><button class="copy" type="button">複製</button><pre class="c-src">g = [[<span class="c-num">1</span>, <span class="c-num">2</span>], [<span class="c-num">3</span>, <span class="c-num">4</span>]]
+nxt = []
+<span class="c-kw">for</span> row <span class="c-kw">in</span> g:
+    nxt.append(row[:])                 <span class="c-com"># 每一列都複製一份新的</span>
+nxt[<span class="c-num">0</span>][<span class="c-num">0</span>] = <span class="c-num">9</span>
+<span class="c-fn">print</span>(g)
+<span class="c-fn">print</span>(nxt)</pre><pre class="c-out">[[1, 2], [3, 4]]
+[[9, 2], [3, 4]]</pre></div><ul class="items"><li><code>row[:]</code> 複製一列；外面用 for 迴圈，把每一列的複製品 <code>append</code> 進新的串列。</li><li><code>g.copy()</code> 只複製外層，裡面的列還是同一個，二維時不夠。</li></ul></div><div class="foot">同時更新的固定寫法：<b>nxt = []，每一列 nxt.append(row[:])</b> → 算完 → <b>g = nxt</b>。</div><div class="folio">第<b>三</b>頁</div></article>
+
+<article class="paper" data-folio="四" style="--accent:#2E6F9E;--tint:#E4EDF4"><div class="side"><span>同</span><span>時</span></div><div class="eyebrow">例題 · 步驟 1 · 讀題</div><h1>f313 人口遷移：讀懂題目</h1><div class="body"><p class="tx"><b>題意</b>：r × c 的地圖中，有些格子是城市（人口 ≥ 0），−1 表示不是城市。每一天，每個城市把人口的 <b>1/k（取整數）</b>送給<b>每一個</b>上下左右相鄰的城市。所有城市<b>同時</b>遷移。m 天後，輸出人口最少與最多的城市人數。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 174" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#3F9A63"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#B7282E"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#2E6F9E"/></marker></defs><text x="380" y="22" class="b" font-size="15" fill="#2B3945" text-anchor="middle">輸入：大小、k、天數，以及地圖；輸出兩行</text><text x="130" y="52" class="b" font-size="13" fill="#5E7686" text-anchor="middle">輸入</text><text x="470" y="52" class="b" font-size="13" fill="#5E7686" text-anchor="middle">輸出</text><rect x="60" y="62" width="140" height="26" rx="4" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="1.3"/><text x="130" y="80" class="m" font-size="13.5" fill="#2B3945" text-anchor="middle">2 3 4 1</text><rect x="60" y="94" width="140" height="26" rx="4" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="1.3"/><text x="130" y="112" class="m" font-size="13.5" fill="#2B3945" text-anchor="middle">10 2 -1</text><rect x="60" y="126" width="140" height="26" rx="4" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="1.3"/><text x="130" y="144" class="m" font-size="13.5" fill="#2B3945" text-anchor="middle">2 2 2</text><path d="M212 110 L392 110" stroke="#5E7686" stroke-width="2" fill="none" marker-end="url(#as)"/><rect x="400" y="62" width="140" height="26" rx="4" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="1.3"/><text x="470" y="80" class="m" font-size="13.5" fill="#2B3945" text-anchor="middle">2</text><rect x="400" y="94" width="140" height="26" rx="4" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="1.3"/><text x="470" y="112" class="m" font-size="13.5" fill="#2B3945" text-anchor="middle">6</text><text x="570" y="78" class="b" font-size="12.5" fill="#2E6F9E" text-anchor="start">第一行：r c k m</text><text x="570" y="102" font-size="12.5" fill="#5E7686" text-anchor="start">−1：不是城市</text><text x="570" y="126" font-size="12.5" fill="#5E7686" text-anchor="start">輸出：最少、最多</text></svg><figcaption>範例的輸入與輸出：先看懂「給什麼、要什麼」。</figcaption></figure><div class="tw"><table><tr><th>三步驟</th><th>f313 的答案</th></tr><tr><td>① 輸入</td><td>第一行 r、c、k、m；接下來 r 行</td></tr><tr><td>② 變數</td><td>今天的人口 p、明天的人口 nxt</td></tr><tr><td>③ 輸出</td><td>兩行：城市人口的最小值、最大值</td></tr></table></div></div><div class="foot">圈出關鍵字：「<b>每一天</b>」「<b>同時</b>」→ 需要另一張表。</div><div class="folio">第<b>四</b>頁</div></article>
+
+<article class="paper" data-folio="五" style="--accent:#2E6F9E;--tint:#E4EDF4"><div class="side"><span>同</span><span>時</span></div><div class="eyebrow">例題 · 步驟 2 · 一個城市</div><h1>一個城市一天的變化</h1><div class="body"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 266" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#3F9A63"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#B7282E"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#2E6F9E"/></marker></defs><text x="380" y="22" class="b" font-size="15" fill="#2B3945" text-anchor="middle">一個城市一天的變化（k = 4）：送出去、再收進來</text><rect x="120" y="46" width="80" height="54" rx="6" fill="#E6E6E6" stroke="#C4D6DE" stroke-width="2"/><text x="160.0" y="79.12" class="b m" font-size="17" fill="#999" text-anchor="middle">X</text><rect x="210" y="46" width="80" height="54" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="250.0" y="79.12" class="b m" font-size="17" fill="#2B3945" text-anchor="middle">8</text><rect x="300" y="46" width="80" height="54" rx="6" fill="#E6E6E6" stroke="#C4D6DE" stroke-width="2"/><text x="340.0" y="79.12" class="b m" font-size="17" fill="#999" text-anchor="middle">X</text><rect x="120" y="110" width="80" height="54" rx="6" fill="#E6E6E6" stroke="#C4D6DE" stroke-width="2"/><text x="160.0" y="143.12" class="b m" font-size="17" fill="#999" text-anchor="middle">X</text><rect x="210" y="110" width="80" height="54" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="250.0" y="143.12" class="b m" font-size="17" fill="#2B3945" text-anchor="middle">12</text><rect x="300" y="110" width="80" height="54" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="340.0" y="143.12" class="b m" font-size="17" fill="#2B3945" text-anchor="middle">20</text><rect x="120" y="174" width="80" height="54" rx="6" fill="#E6E6E6" stroke="#C4D6DE" stroke-width="2"/><text x="160.0" y="207.12" class="b m" font-size="17" fill="#999" text-anchor="middle">X</text><rect x="210" y="174" width="80" height="54" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="250.0" y="207.12" class="b m" font-size="17" fill="#2B3945" text-anchor="middle">4</text><rect x="300" y="174" width="80" height="54" rx="6" fill="#E6E6E6" stroke="#C4D6DE" stroke-width="2"/><text x="340.0" y="207.12" class="b m" font-size="17" fill="#999" text-anchor="middle">X</text><text x="500" y="70" class="b" font-size="13" fill="#2B3945" text-anchor="start">中間的城市有 12 人：</text><text x="500" y="96" font-size="12.5" fill="#B7282E" text-anchor="start">送出：12 // 4 = 3，給 3 個鄰居城市</text><text x="500" y="120" class="b" font-size="12.5" fill="#B7282E" text-anchor="start">　　　共 −9</text><text x="500" y="150" font-size="12.5" fill="#3F9A63" text-anchor="start">收進：8//4 + 20//4 + 4//4</text><text x="500" y="174" class="b" font-size="12.5" fill="#3F9A63" text-anchor="start">　　　= 2 + 5 + 1 = +8</text><text x="500" y="206" class="b m" font-size="13.5" fill="#2E6F9E" text-anchor="start">明天：12 − 9 + 8 = 11</text><text x="255" y="252" font-size="12.5" fill="#5E7686" text-anchor="middle">X 不是城市：不送也不收</text></svg><figcaption>送出去的人數，用「今天」的人口算；收進來的，也用鄰居「今天」的人口算。</figcaption></figure><div class="quiz"><h4>小試身手</h4><ol><li>一個城市有 7 人、k = 4、有 3 個鄰居城市，總共送出幾人？<details><summary>看答案</summary>7 // 4 = 1，送給 3 個鄰居，共 3 人</details></li></ol></div></div><div class="foot">先把「一個城市」的變化算對，再處理整張地圖。</div><div class="folio">第<b>五</b>頁</div></article>
+
+<article class="paper" data-folio="六" style="--accent:#2E6F9E;--tint:#E4EDF4"><div class="side"><span>同</span><span>時</span></div><div class="eyebrow">例題 · 步驟 3 · 鄰居</div><h1>哪些鄰居算數</h1><div class="body"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#3F9A63"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#B7282E"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#2E6F9E"/></marker></defs><text x="380" y="22" class="b" font-size="15" fill="#2B3945" text-anchor="middle">哪些鄰居算數？要在範圍內、而且是城市（不是 −1）</text><rect x="150" y="52" width="88" height="64" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="194.0" y="90.48" class="b m" font-size="18" fill="#2B3945" text-anchor="middle">10</text><circle cx="228" cy="62" r="11" fill="#3F9A63"/><text x="228" y="67" class="b" font-size="12.5" fill="#fff" text-anchor="middle">2</text><rect x="250" y="52" width="88" height="64" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="294.0" y="90.48" class="b m" font-size="18" fill="#2B3945" text-anchor="middle">2</text><circle cx="328" cy="62" r="11" fill="#3F9A63"/><text x="328" y="67" class="b" font-size="12.5" fill="#fff" text-anchor="middle">2</text><rect x="350" y="52" width="88" height="64" rx="6" fill="#E6E6E6" stroke="#C4D6DE" stroke-width="2"/><text x="394.0" y="90.48" class="b m" font-size="18" fill="#999" text-anchor="middle">X</text><rect x="150" y="132" width="88" height="64" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="194.0" y="170.48" class="b m" font-size="18" fill="#2B3945" text-anchor="middle">2</text><circle cx="228" cy="142" r="11" fill="#3F9A63"/><text x="228" y="147" class="b" font-size="12.5" fill="#fff" text-anchor="middle">2</text><rect x="250" y="132" width="88" height="64" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="294.0" y="170.48" class="b m" font-size="18" fill="#2B3945" text-anchor="middle">2</text><circle cx="328" cy="142" r="11" fill="#3F9A63"/><text x="328" y="147" class="b" font-size="12.5" fill="#fff" text-anchor="middle">3</text><rect x="350" y="132" width="88" height="64" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="394.0" y="170.48" class="b m" font-size="18" fill="#2B3945" text-anchor="middle">2</text><circle cx="428" cy="142" r="11" fill="#3F9A63"/><text x="428" y="147" class="b" font-size="12.5" fill="#fff" text-anchor="middle">1</text><text x="560" y="80" class="b" font-size="13" fill="#3F9A63" text-anchor="start">綠色數字：</text><text x="560" y="104" font-size="12.5" fill="#2B3945" text-anchor="start">這個城市有幾個</text><text x="560" y="126" font-size="12.5" fill="#2B3945" text-anchor="start">「鄰居城市」</text><text x="380" y="236" class="b" font-size="13" fill="#2E6F9E" text-anchor="middle">範例的第一天：10 有 2 個鄰居城市，送出 10 // 4 = 2 給每一個</text></svg><figcaption>邊界外、以及 −1 的格子，都不送也不收。</figcaption></figure><ul class="items"><li>用方向陣列走四個鄰居，條件：<code>0 &lt;= ni &lt; r and 0 &lt;= nj &lt; c and p[ni][nj] &gt;= 0</code>。</li><li>自己是 −1 的格子直接跳過（<code>continue</code>）。</li></ul></div><div class="foot">「在範圍內」＋「是城市」兩個條件都要成立。</div><div class="folio">第<b>六</b>頁</div></article>
+
+<article class="paper" data-folio="七" style="--accent:#2E6F9E;--tint:#E4EDF4"><div class="side"><span>同</span><span>時</span></div><div class="eyebrow">例題 · 步驟 4 · 另一張表</div><h1>為什麼一定要用另一張表</h1><div class="body"><div class="code wrongdemo" data-code="p = [12, 0, 4]          # 三個城市排成一列，k = 2
+k = 2
+for i in range(3):
+    out = p[i] // k
+    for j in (i - 1, i + 1):
+        if 0 &lt;= j &lt; 3:
+            p[i] += p[j] // k - out
+print(p, sum(p))"><div class="c-label">✗ 錯誤示範：直接改在原地</div><button class="copy" type="button">複製</button><pre class="c-src">p = [<span class="c-num">12</span>, <span class="c-num">0</span>, <span class="c-num">4</span>]          <span class="c-com"># 三個城市排成一列，k = 2</span>
+k = <span class="c-num">2</span>
+<span class="c-kw">for</span> i <span class="c-kw">in</span> <span class="c-fn">range</span>(<span class="c-num">3</span>):
+    out = p[i] // k
+    <span class="c-kw">for</span> j <span class="c-kw">in</span> (i - <span class="c-num">1</span>, i + <span class="c-num">1</span>):
+        <span class="c-kw">if</span> <span class="c-num">0</span> &lt;= j &lt; <span class="c-num">3</span>:
+            p[i] += p[j] // k - out
+<span class="c-fn">print</span>(p, <span class="c-fn">sum</span>(p))</pre><pre class="c-out">[6, 5, 4] 15</pre><div class="why">原本總共 16 人，算完只剩 15 人——第二個城市用到了第一個城市「已經改過」的人口，人憑空消失了。</div></div><div class="code" data-code="p = [12, 0, 4]
+k = 2
+nxt = p[:]
+for i in range(3):
+    out = p[i] // k
+    for j in (i - 1, i + 1):
+        if 0 &lt;= j &lt; 3:
+            nxt[i] += p[j] // k - out
+print(nxt, sum(nxt))"><div class="c-label">寫進 nxt：總數不變</div><button class="copy" type="button">複製</button><pre class="c-src">p = [<span class="c-num">12</span>, <span class="c-num">0</span>, <span class="c-num">4</span>]
+k = <span class="c-num">2</span>
+nxt = p[:]
+<span class="c-kw">for</span> i <span class="c-kw">in</span> <span class="c-fn">range</span>(<span class="c-num">3</span>):
+    out = p[i] // k
+    <span class="c-kw">for</span> j <span class="c-kw">in</span> (i - <span class="c-num">1</span>, i + <span class="c-num">1</span>):
+        <span class="c-kw">if</span> <span class="c-num">0</span> &lt;= j &lt; <span class="c-num">3</span>:
+            nxt[i] += p[j] // k - out
+<span class="c-fn">print</span>(nxt, <span class="c-fn">sum</span>(nxt))</pre><pre class="c-out">[6, 8, 2] 16</pre></div></div><div class="foot">檢查小技巧：人口遷移的<b>總人數不會變</b>，算完可以印出總和檢查。</div><div class="folio">第<b>七</b>頁</div></article>
+
+<article class="paper" data-folio="八" style="--accent:#2E6F9E;--tint:#E4EDF4"><div class="side"><span>同</span><span>時</span></div><div class="eyebrow">例題 · 步驟 5 · 追蹤</div><h1>範例一天的完整變化</h1><div class="body"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 224" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#3F9A63"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#B7282E"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#2E6F9E"/></marker></defs><text x="380" y="22" class="b" font-size="15" fill="#2B3945" text-anchor="middle">範例一天的完整變化（k = 4）</text><text x="153" y="50" class="b" font-size="13" fill="#5E7686" text-anchor="middle">今天 p</text><rect x="60" y="60" width="58" height="48" rx="6" fill="#FFFFFF" stroke="#5E7686" stroke-width="2"/><text x="89.0" y="90.12" class="b m" font-size="17" fill="#2B3945" text-anchor="middle">10</text><rect x="124" y="60" width="58" height="48" rx="6" fill="#FFFFFF" stroke="#5E7686" stroke-width="2"/><text x="153.0" y="90.12" class="b m" font-size="17" fill="#2B3945" text-anchor="middle">2</text><rect x="188" y="60" width="58" height="48" rx="6" fill="#E6E6E6" stroke="#C4D6DE" stroke-width="2"/><text x="217.0" y="90.12" class="b m" font-size="17" fill="#999" text-anchor="middle">X</text><rect x="60" y="116" width="58" height="48" rx="6" fill="#FFFFFF" stroke="#5E7686" stroke-width="2"/><text x="89.0" y="146.12" class="b m" font-size="17" fill="#2B3945" text-anchor="middle">2</text><rect x="124" y="116" width="58" height="48" rx="6" fill="#FFFFFF" stroke="#5E7686" stroke-width="2"/><text x="153.0" y="146.12" class="b m" font-size="17" fill="#2B3945" text-anchor="middle">2</text><rect x="188" y="116" width="58" height="48" rx="6" fill="#FFFFFF" stroke="#5E7686" stroke-width="2"/><text x="217.0" y="146.12" class="b m" font-size="17" fill="#2B3945" text-anchor="middle">2</text><path d="M270 115 L340 115" stroke="#5E7686" stroke-width="2" fill="none" marker-end="url(#as)"/><text x="453" y="50" class="b" font-size="13" fill="#3F9A63" text-anchor="middle">明天 nxt</text><rect x="360" y="60" width="58" height="48" rx="6" fill="#E9F3ED" stroke="#3F9A63" stroke-width="2"/><text x="389.0" y="90.12" class="b m" font-size="17" fill="#2B3945" text-anchor="middle">6</text><rect x="424" y="60" width="58" height="48" rx="6" fill="#E9F3ED" stroke="#3F9A63" stroke-width="2"/><text x="453.0" y="90.12" class="b m" font-size="17" fill="#2B3945" text-anchor="middle">4</text><rect x="488" y="60" width="58" height="48" rx="6" fill="#E6E6E6" stroke="#C4D6DE" stroke-width="2"/><text x="517.0" y="90.12" class="b m" font-size="17" fill="#999" text-anchor="middle">X</text><rect x="360" y="116" width="58" height="48" rx="6" fill="#E9F3ED" stroke="#3F9A63" stroke-width="2"/><text x="389.0" y="146.12" class="b m" font-size="17" fill="#2B3945" text-anchor="middle">4</text><rect x="424" y="116" width="58" height="48" rx="6" fill="#E9F3ED" stroke="#3F9A63" stroke-width="2"/><text x="453.0" y="146.12" class="b m" font-size="17" fill="#2B3945" text-anchor="middle">2</text><rect x="488" y="116" width="58" height="48" rx="6" fill="#E9F3ED" stroke="#3F9A63" stroke-width="2"/><text x="517.0" y="146.12" class="b m" font-size="17" fill="#2B3945" text-anchor="middle">2</text><text x="575" y="76" class="m" font-size="12.5" fill="#2B3945" text-anchor="start">10：10 − 2 − 2 = 6</text><text x="575" y="100" font-size="12.5" fill="#2B3945" text-anchor="start">上中的 2：2 + 2 = 4</text><text x="575" y="124" font-size="12.5" fill="#2B3945" text-anchor="start">左下的 2：2 + 2 = 4</text><text x="575" y="148" font-size="12" fill="#5E7686" text-anchor="start">（2 // 4 = 0，送不出去）</text><text x="380" y="210" class="b" font-size="13" fill="#3F9A63" text-anchor="middle">總人口：今天 18、明天 18——人只是搬家，總數不會變</text></svg><figcaption>每個城市都用「今天」的數字算出「明天」。</figcaption></figure></div><div class="foot">m 天就重複 m 次：每天開始時複製、結束時換成明天。</div><div class="folio">第<b>八</b>頁</div></article>
+
+<article class="paper" data-folio="九" style="--accent:#2E6F9E;--tint:#E4EDF4"><div class="side"><span>同</span><span>時</span></div><div class="eyebrow">例題 · 示範程式 · 5 分鐘</div><h1>f313 示範：今天 → 明天</h1><div class="body"><div class="code" data-code="r, c, k, m = map(int, input().split())
+p = []
+for _ in range(r):
+    p.append(list(map(int, input().split())))  # -1 表示不是城市
+DIRS = ((-1, 0), (1, 0), (0, -1), (0, 1))
+for _ in range(m):
+    nxt = []                                    # 明天的人口：先複製一份，變化都寫在 nxt
+    for row in p:
+        nxt.append(row[:])
+    for i in range(r):
+        for j in range(c):
+            if p[i][j] &lt; 0:
+                continue
+            for di, dj in DIRS:
+                ni, nj = i + di, j + dj
+                if 0 &lt;= ni &lt; r and 0 &lt;= nj &lt; c and p[ni][nj] &gt;= 0:   # 鄰居也是城市
+                    nxt[i][j] -= p[i][j] // k                         # 送出去（用今天的人口算）
+                    nxt[i][j] += p[ni][nj] // k                       # 收進來
+    p = nxt                                     # 一整天算完才換成明天
+cities = []
+for row in p:
+    for v in row:
+        if v &gt;= 0:                              # 只看城市
+            cities.append(v)
+print(min(cities))
+print(max(cities))"><div class="c-label">f313 完整解</div><button class="copy" type="button">複製</button><pre class="c-src">r, c, k, m = <span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())
+p = []
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(r):
+    p.append(<span class="c-fn">list</span>(<span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())))  <span class="c-com"># -1 表示不是城市</span>
+DIRS = ((-<span class="c-num">1</span>, <span class="c-num">0</span>), (<span class="c-num">1</span>, <span class="c-num">0</span>), (<span class="c-num">0</span>, -<span class="c-num">1</span>), (<span class="c-num">0</span>, <span class="c-num">1</span>))
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(m):
+    nxt = []                                    <span class="c-com"># 明天的人口：先複製一份，變化都寫在 nxt</span>
+    <span class="c-kw">for</span> row <span class="c-kw">in</span> p:
+        nxt.append(row[:])
+    <span class="c-kw">for</span> i <span class="c-kw">in</span> <span class="c-fn">range</span>(r):
+        <span class="c-kw">for</span> j <span class="c-kw">in</span> <span class="c-fn">range</span>(c):
+            <span class="c-kw">if</span> p[i][j] &lt; <span class="c-num">0</span>:
+                <span class="c-kw">continue</span>
+            <span class="c-kw">for</span> di, dj <span class="c-kw">in</span> DIRS:
+                ni, nj = i + di, j + dj
+                <span class="c-kw">if</span> <span class="c-num">0</span> &lt;= ni &lt; r <span class="c-kw">and</span> <span class="c-num">0</span> &lt;= nj &lt; c <span class="c-kw">and</span> p[ni][nj] &gt;= <span class="c-num">0</span>:   <span class="c-com"># 鄰居也是城市</span>
+                    nxt[i][j] -= p[i][j] // k                         <span class="c-com"># 送出去（用今天的人口算）</span>
+                    nxt[i][j] += p[ni][nj] // k                       <span class="c-com"># 收進來</span>
+    p = nxt                                     <span class="c-com"># 一整天算完才換成明天</span>
+cities = []
+<span class="c-kw">for</span> row <span class="c-kw">in</span> p:
+    <span class="c-kw">for</span> v <span class="c-kw">in</span> row:
+        <span class="c-kw">if</span> v &gt;= <span class="c-num">0</span>:                              <span class="c-com"># 只看城市</span>
+            cities.append(v)
+<span class="c-fn">print</span>(<span class="c-fn">min</span>(cities))
+<span class="c-fn">print</span>(<span class="c-fn">max</span>(cities))</pre><pre class="c-out">輸入：2 3 4 1
+10 2 -1
+2 2 2
+輸出：
+2
+6</pre></div><ul class="items"><li>PDF 的寫法用 <code>temp, p = p, temp</code> 交換兩張表，不必每天重新複製，速度更快。</li></ul><div class="note"><h4>自己試試看</h4><ul><li>Moodle：本題的 VPL 測資 <b>f313</b>（課堂示範用）。</li><li>ZeroJudge：搜尋題號 <b>f313</b>，送出同一份程式。</li></ul></div></div><div class="foot">同時更新的骨架：複製 → 用舊的算、寫進新的 → 換掉。</div><div class="folio">第<b>九</b>頁</div></article>
+
+<article class="paper" data-folio="十" style="--accent:#3F9A63;--tint:#E2F0EB"><div class="side"><span>除</span><span>錯</span></div><div class="eyebrow">例題 · 除錯 · 5 分鐘</div><h1>f313：每天結束印出整張表</h1><div class="body"><p class="tx">同時更新的題目，最好在「一整天算完」之後印出整張表。這樣可以一次看出是不是有格子算錯，也能確認有沒有讀到已經改過的值。</p><div class="code" data-code="r, c, k, m = map(int, input().split())
+p = []
+for _ in range(r):
+    p.append(list(map(int, input().split())))
+DIRS = ((-1, 0), (1, 0), (0, -1), (0, 1))
+for day in range(m):
+    nxt = []
+    for row in p:
+        nxt.append(row[:])
+    for i in range(r):
+        for j in range(c):
+            if p[i][j] &lt; 0:
+                continue
+            for di, dj in DIRS:
+                ni, nj = i + di, j + dj
+                if 0 &lt;= ni &lt; r and 0 &lt;= nj &lt; c and p[ni][nj] &gt;= 0:
+                    nxt[i][j] -= p[i][j] // k
+                    nxt[i][j] += p[ni][nj] // k
+    p = nxt
+    print(&#x27;除錯：第&#x27;, day + 1, &#x27;天結束&#x27;)
+    for row in p:
+        print(&#x27;   &#x27;, row)"><div class="c-label">加上除錯輸出（交卷前刪掉）</div><button class="copy" type="button">複製</button><pre class="c-src">r, c, k, m = <span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())
+p = []
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(r):
+    p.append(<span class="c-fn">list</span>(<span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())))
+DIRS = ((-<span class="c-num">1</span>, <span class="c-num">0</span>), (<span class="c-num">1</span>, <span class="c-num">0</span>), (<span class="c-num">0</span>, -<span class="c-num">1</span>), (<span class="c-num">0</span>, <span class="c-num">1</span>))
+<span class="c-kw">for</span> day <span class="c-kw">in</span> <span class="c-fn">range</span>(m):
+    nxt = []
+    <span class="c-kw">for</span> row <span class="c-kw">in</span> p:
+        nxt.append(row[:])
+    <span class="c-kw">for</span> i <span class="c-kw">in</span> <span class="c-fn">range</span>(r):
+        <span class="c-kw">for</span> j <span class="c-kw">in</span> <span class="c-fn">range</span>(c):
+            <span class="c-kw">if</span> p[i][j] &lt; <span class="c-num">0</span>:
+                <span class="c-kw">continue</span>
+            <span class="c-kw">for</span> di, dj <span class="c-kw">in</span> DIRS:
+                ni, nj = i + di, j + dj
+                <span class="c-kw">if</span> <span class="c-num">0</span> &lt;= ni &lt; r <span class="c-kw">and</span> <span class="c-num">0</span> &lt;= nj &lt; c <span class="c-kw">and</span> p[ni][nj] &gt;= <span class="c-num">0</span>:
+                    nxt[i][j] -= p[i][j] // k
+                    nxt[i][j] += p[ni][nj] // k
+    p = nxt
+    <span class="c-fn">print</span>(<span class="c-str">'除錯：第'</span>, day + <span class="c-num">1</span>, <span class="c-str">'天結束'</span>)
+    <span class="c-kw">for</span> row <span class="c-kw">in</span> p:
+        <span class="c-fn">print</span>(<span class="c-str">'   '</span>, row)</pre><pre class="c-out">輸入：3 3 2 2
+9 -1 4
+6 8 -1
+-1 3 7
+輸出：
+除錯：第 1 天結束
+    [8, -1, 4]
+    [8, 4, -1]
+    [-1, 8, 5]
+除錯：第 2 天結束
+    [8, -1, 4]
+    [6, 8, -1]
+    [-1, 4, 7]</pre></div><div class="note"><h4>對照手算</h4><ul><li>先手算第 1 天的表，再和印出的第 1 天比對；一樣了再看第 2 天。</li><li>如果某一格不一樣，檢查那一格的鄰居是不是用了 nxt（明天）的值，而不是 p（今天）。</li></ul></div></div><div class="foot">除錯用的 print 交卷前一定要刪掉或改成註解，否則輸出會多出內容而答錯。</div><div class="folio">第<b>十</b>頁</div></article>
+
+<article class="paper" data-folio="十一" style="--accent:#2E6F9E;--tint:#E4EDF4"><div class="side"><span>練</span><span>①</span></div><div class="eyebrow">練習</div><h1>細菌擴散</h1><div class="drill-time"><b>40</b><span class="u">分鐘</span><span class="t"><b>練習①</b><br>對應作業：apcs_m3_01.html</span></div><div class="body"><div class="dsec"><h4>要做什麼</h4><ol class="steps"><li>打開 <b>apcs_m3_01.html</b>，讀入培養皿與回合數 k。</li><li>每一回合，上下左右至少有 2 個細菌的空格長出細菌（所有格子同時變化）。</li><li>輸出 k 回合後的細菌數，送 VPL 評測。</li></ol></div><div class="code" data-code="r, c, k = map(int, input().split())
+g = []
+for _ in range(r):
+    g.append(list(input().strip()))
+# 想想：判斷每一格時，要看「這一回合開始時」的樣子，還是已經改過的樣子？"><div class="c-label">起手式（接下去自己寫）</div><button class="copy" type="button">複製</button><pre class="c-src">r, c, k = <span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())
+g = []
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(r):
+    g.append(<span class="c-fn">list</span>(<span class="c-fn">input</span>().strip()))
+<span class="c-com"># 想想：判斷每一格時，要看「這一回合開始時」的樣子，還是已經改過的樣子？</span></pre></div><div class="dex"><h4>子題</h4><div class="row"><span class="k">子題 1</span><span class="v">k = 0</span><span class="k">子題 2</span><span class="v">一般情況</span></div></div></div><div class="note"><h4>注意</h4><ul><li>和 f313 一樣是「同時更新」：判斷時看舊的、改的寫進新的。</li><li>子題 1 根本不用更新，直接數就好。</li></ul></div><div class="foot">課後延伸：到 ZeroJudge 練習 <b>f313</b>。</div><div class="folio">第<b>十一</b>頁</div></article>
+
+<article class="paper" data-folio="十二" style="--accent:#3F9A63;--tint:#E2F0EB"><div class="side"><span>總</span><span>結</span></div><div class="eyebrow">總結 · 5 分鐘</div><h1>這堂課你會了什麼</h1><div class="body"><div class="tw"><table><tr><th>能力</th><th>一句話記住</th><th>考古題</th></tr><tr><td>同時更新</td><td>讀今天的表 p、寫明天的表 nxt，一整天算完才 p = nxt</td><td>f313</td></tr><tr><td>複製二維串列</td><td>迴圈逐列 <code>nxt.append(row[:])</code>，不能直接 <code>nxt = p</code></td><td>f313</td></tr><tr><td>除錯</td><td>每一天結束印出整張表</td><td>每一題</td></tr></table></div><div class="note"><h4>課後怎麼練</h4><ul><li>完成課堂練習 apcs_m3_01。</li><li>想多學：<b>「APCS 中級延伸」</b>延伸三（g276 多個物件一起移動），以及本講義的延伸教材「下坡滑雪」。</li><li>下一堂（APCS 中級 4）：字串與一維模擬、中級總複習。</li></ul></div></div><div class="foot">VPL <b>只有課堂能評測</b>；回家用 IDLE 練習，或直接到 ZeroJudge 送出考古題。</div><div class="folio">第<b>十二</b>頁</div></article>
+
+<article class="paper" data-folio="十三" style="--accent:#7A5BA6;--tint:#EEE8F5"><div class="side"><span>延</span><span>伸</span></div><div class="eyebrow">延伸教材 · 走到停</div><h1>下坡滑雪：依規則走到停</h1><div class="body"><p class="tx">從最高的格子出發，每次走到上下左右中「最低、而且比目前低」的格子，四周都不比目前低就停。和中級 2 的 e287 很像，但這題不需要記錄走過的格子——因為高度一直變低，不可能走回去。</p><div class="code" data-code="n, m = map(int, input().split())
+h = []
+for _ in range(n):
+    h.append(list(map(int, input().split())))
+x, y = 0, 0
+for i in range(n):                                # 找最高點（同高取最上、最左）
+    for j in range(m):
+        if h[i][j] &gt; h[x][y]:
+            x, y = i, j
+total, steps = h[x][y], 0
+while True:
+    bx, by = -1, -1
+    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):    # 上、下、左、右
+        nx, ny = x + dx, y + dy
+        if 0 &lt;= nx &lt; n and 0 &lt;= ny &lt; m and h[nx][ny] &lt; h[x][y]:
+            if bx == -1 or h[nx][ny] &lt; h[bx][by]:
+                bx, by = nx, ny
+    if bx == -1:                                  # 四周都不比較低：停
+        break
+    x, y = bx, by
+    total += h[x][y]
+    steps += 1
+print(steps, total)"><div class="c-label">下坡滑雪</div><button class="copy" type="button">複製</button><pre class="c-src">n, m = <span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())
+h = []
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(n):
+    h.append(<span class="c-fn">list</span>(<span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())))
+x, y = <span class="c-num">0</span>, <span class="c-num">0</span>
+<span class="c-kw">for</span> i <span class="c-kw">in</span> <span class="c-fn">range</span>(n):                                <span class="c-com"># 找最高點（同高取最上、最左）</span>
+    <span class="c-kw">for</span> j <span class="c-kw">in</span> <span class="c-fn">range</span>(m):
+        <span class="c-kw">if</span> h[i][j] &gt; h[x][y]:
+            x, y = i, j
+total, steps = h[x][y], <span class="c-num">0</span>
+<span class="c-kw">while</span> <span class="c-kw">True</span>:
+    bx, by = -<span class="c-num">1</span>, -<span class="c-num">1</span>
+    <span class="c-kw">for</span> dx, dy <span class="c-kw">in</span> ((-<span class="c-num">1</span>, <span class="c-num">0</span>), (<span class="c-num">1</span>, <span class="c-num">0</span>), (<span class="c-num">0</span>, -<span class="c-num">1</span>), (<span class="c-num">0</span>, <span class="c-num">1</span>)):    <span class="c-com"># 上、下、左、右</span>
+        nx, ny = x + dx, y + dy
+        <span class="c-kw">if</span> <span class="c-num">0</span> &lt;= nx &lt; n <span class="c-kw">and</span> <span class="c-num">0</span> &lt;= ny &lt; m <span class="c-kw">and</span> h[nx][ny] &lt; h[x][y]:
+            <span class="c-kw">if</span> bx == -<span class="c-num">1</span> <span class="c-kw">or</span> h[nx][ny] &lt; h[bx][by]:
+                bx, by = nx, ny
+    <span class="c-kw">if</span> bx == -<span class="c-num">1</span>:                                  <span class="c-com"># 四周都不比較低：停</span>
+        <span class="c-kw">break</span>
+    x, y = bx, by
+    total += h[x][y]
+    steps += <span class="c-num">1</span>
+<span class="c-fn">print</span>(steps, total)</pre><pre class="c-out">輸入：3 3
+5 3 4
+6 9 1
+8 7 2
+輸出：
+1 10</pre></div></div><div class="foot">想一想：什麼時候需要記錄「走過」，什麼時候不需要？</div><div class="folio">第<b>十三</b>頁</div></article>
+
+<article class="paper" data-folio="十四" style="--accent:#7A5BA6;--tint:#EEE8F5"><div class="side"><span>延</span><span>伸</span></div><div class="eyebrow">延伸教材 · 自我挑戰</div><h1>更多二維模擬題</h1><div class="body"><div class="tw"><table><tr><th>題號</th><th>題目</th><th>用到的能力</th></tr><tr><td>m371</td><td>卡牌遊戲（APCS 202310-2）</td><td>依規則消除、重複到不能再做</td></tr><tr><td>o077</td><td>電子畫布（APCS 202406-2）</td><td>範圍更新</td></tr><tr><td>j123</td><td>運貨站（APCS 202210-2）</td><td>放置判斷</td></tr><tr><td>m932</td><td>蜜蜂觀察（APCS 202401-2）</td><td>六方向移動</td></tr></table></div><div class="note"><h4>怎麼練</h4><ul><li>到 ZeroJudge 用題號搜尋。</li><li>先用範例手算一次，寫出「每一回合要做的事」，再寫程式。</li></ul></div></div><div class="foot">寫完一題，記下它用到的能力。</div><div class="folio">第<b>十四</b>頁</div></article></main>
+<aside class="rail">
+  <button class="rail-btn" id="menu" aria-label="開啟大綱" title="大綱">☰</button>
+  <div class="pager">
+    <button id="prev" aria-label="上一頁" title="上一頁">▲</button>
+    <span class="pos" id="pos"></span>
+    <button id="next" aria-label="下一頁" title="下一頁">▼</button>
+  </div>
+  <button class="rail-btn" id="print" aria-label="列印" title="列印">⎙</button>
+</aside>
+<script>
+const papers=[...document.querySelectorAll('.paper')];
+const tocItems=[...document.querySelectorAll('.toc li')];
+const pos=document.getElementById('pos');
+const prev=document.getElementById('prev'), next=document.getElementById('next');
+const toc=document.getElementById('toc'), scrim=document.getElementById('scrim');
+const HAN=papers.map(p=>p.dataset.folio), LAST=HAN[HAN.length-1];
+let i=0;
+function mark(n){
+  i=Math.max(0,Math.min(papers.length-1,n));
+  papers.forEach((p,k)=>p.classList.toggle('cur',k===i));
+  tocItems.forEach((t,k)=>t.classList.toggle('cur',k===i));
+  pos.innerHTML='<b>'+HAN[i]+'</b><s></s><i>'+LAST+'</i>';
+  prev.disabled=i===0; next.disabled=i===papers.length-1;
+}
+function go(n){
+  n=Math.max(0,Math.min(papers.length-1,n));
+  papers[n].scrollIntoView({behavior:'smooth',block:'start'});
+  history.replaceState(null,'','#p'+(n+1));
+  mark(n);
+}
+function openToc(o){toc.classList.toggle('on',o);scrim.classList.toggle('on',o);}
+prev.onclick=()=>go(i-1); next.onclick=()=>go(i+1);
+document.getElementById('menu').onclick=()=>openToc(true);
+document.getElementById('close').onclick=()=>openToc(false);
+scrim.onclick=()=>openToc(false);
+tocItems.forEach((t,k)=>{t.onclick=()=>{go(k);openToc(false);};
+  t.tabIndex=0;t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t.click();}};});
+document.getElementById('print').onclick=()=>window.print();
+addEventListener('keydown',e=>{
+  if(e.target.classList&&e.target.classList.contains('copy'))return;
+  if(e.key==='PageDown'){e.preventDefault();go(i+1);}
+  else if(e.key==='PageUp'){e.preventDefault();go(i-1);}
+  else if(e.key==='ArrowRight'){e.preventDefault();go(i+1);}
+  else if(e.key==='ArrowLeft'){e.preventDefault();go(i-1);}
+  else if(e.key==='Escape')openToc(false);
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(papers.length-1);}
+});
+// 捲動時更新目前頁
+let ticking=false;
+function onScroll(){
+  if(ticking)return; ticking=true;
+  requestAnimationFrame(()=>{
+    const mid=innerHeight*0.35;
+    let best=0,bd=Infinity;
+    papers.forEach((p,k)=>{
+      const r=p.getBoundingClientRect();
+      const d=Math.abs(r.top-mid);
+      if(r.bottom>0&&d<bd){bd=d;best=k;}
+    });
+    mark(best); ticking=false;
+  });
+}
+addEventListener('scroll',onScroll,{passive:true});
+const h=parseInt((location.hash||'').replace('#p',''),10);
+if(!isNaN(h)&&h>=1){papers[h-1].scrollIntoView({block:'start'});mark(h-1);}else{mark(0);}
+</script>
+<script id="copyfix">
+(function(){
+  function fallback(text){
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    ta.remove();return ok;
+  }
+  function done(btn,ok){var t=btn.dataset.label||btn.textContent;btn.dataset.label=t;
+    btn.textContent=ok?'已複製':'請手動選取';setTimeout(function(){btn.textContent=t;},1500);}
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest&&e.target.closest('.copy');if(!btn)return;
+    var box=btn.closest('[data-code]');var pre=btn.parentElement.querySelector('pre');
+    var text=box?box.dataset.code:(pre?pre.innerText:'');
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){done(btn,true);},function(){done(btn,fallback(text));});
+    }else{done(btn,fallback(text));}
+  });
+})();
+</script></body>
+</html>

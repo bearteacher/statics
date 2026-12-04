@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APCS 中級 1｜課堂講義</title>
+<style>
+:root{
+  --paper:#FCFBF8;--field:#E7EDF0;--ink:#2B3945;--sub:#5E7686;--pale:#C4D6DE;
+  --soft:#E6EEF2;--rule:#D3DEE4;--akane:#B7282E;
+  --serif:"Noto Serif TC","Songti TC","Source Han Serif TC","Yu Mincho","MS Mincho",serif;
+  --sans:"Noto Sans TC","PingFang TC","Hiragino Sans","Microsoft JhengHei",sans-serif;
+  --mono:"JetBrains Mono","Cascadia Mono","Consolas","Menlo","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--field);color:var(--ink);font-family:var(--sans);
+  padding:2.2rem 0 4rem}
+.stage{--pw:min(92vw, 790px);display:flex;flex-direction:column;
+  align-items:center;gap:1.8rem}
+.paper{display:flex;flex-direction:column;position:relative;width:var(--pw);
+  min-height:22em;height:auto;background:var(--paper);
+  border:1px solid var(--rule);box-shadow:0 1px 2px rgba(43,57,69,.06),0 18px 44px rgba(43,57,69,.14);
+  font-size:clamp(12px, calc(var(--pw)/46), 17px);padding:2.9em 2.6em 3.4em;
+  scroll-margin-top:1.6rem;--accent:var(--sub);--tint:var(--soft)}
+.paper::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:var(--accent)}
+@media (max-width:640px){.stage{--pw:94vw}}
+
+.side{position:absolute;top:2.8em;right:.9em;display:flex;flex-direction:column;align-items:center;
+  font-family:var(--serif);font-size:.88em;color:var(--accent);opacity:.9}
+.side span{line-height:1.42;display:block}
+.side span.dot{font-size:.55em;line-height:2.2;opacity:.7}
+.side::after{content:"";display:block;margin-top:.5em;width:1px;height:3em;background:var(--accent);opacity:.4}
+.folio{position:absolute;bottom:1.1em;right:1.9em;font-family:var(--serif);color:var(--sub);
+  font-size:.74em;letter-spacing:.2em}
+.folio b{font-weight:400;font-size:1.6em;color:var(--ink);margin:0 .18em}
+
+.eyebrow{font-size:.82em;letter-spacing:.4em;color:var(--accent);font-weight:700;
+  padding-bottom:.65em;border-bottom:2px solid var(--accent);margin-right:2.2em}
+h1{font-family:var(--serif);font-size:2em;line-height:1.32;font-weight:700;
+  margin:.55em 1.8em .3em 0;letter-spacing:.03em}
+
+.body{display:flex;flex-direction:column;gap:1.15em}
+figure{margin:0;display:flex;align-items:center;justify-content:center}
+figure img{display:block;width:100%;height:auto}
+
+ul.items{list-style:none;margin:0;padding:0}
+ul.items li{position:relative;padding:.55em 0 .55em 1.5em;font-size:1.02em;line-height:1.75;
+  border-top:1px solid var(--rule)}
+ul.items li:last-child{border-bottom:1px solid var(--rule)}
+ul.items li::before{content:"";position:absolute;left:.1em;top:1.25em;width:.5em;height:.5em;background:var(--accent)}
+ul.items li b{color:var(--accent)}
+
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:.55em 0 .55em 2.2em;
+  font-size:1.02em;line-height:1.65;border-bottom:1px solid var(--rule)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:.62em;width:1.5em;height:1.5em;
+  line-height:1.5em;text-align:center;background:var(--accent);color:var(--paper);
+  font-family:var(--serif);font-size:.85em}
+ol.steps li b{color:var(--accent)}
+
+.foot{margin-top:.7em;background:var(--tint);border-left:5px solid var(--accent);
+  padding:.75em 1em;font-size:1em;line-height:1.65;flex:0 0 auto}
+.foot b{color:var(--accent)}
+.warn{background:var(--akane);color:var(--paper);font-family:var(--serif);font-weight:700;
+  font-size:1.05em;padding:.5em .85em;text-align:center;letter-spacing:.05em}
+
+table{border-collapse:collapse;width:100%;font-size:.98em}
+th,td{border:1px solid var(--rule);padding:.62em .75em;text-align:left;line-height:1.6}
+th{background:var(--tint);color:var(--accent);font-weight:700;font-size:.95em}
+td:first-child{font-family:var(--mono);font-weight:700;color:var(--accent);white-space:nowrap}
+tbody tr:nth-child(even){background:#FAFCFD}
+
+/* 程式碼 */
+.code{position:relative;background:#F6F8F6;border:1px solid #DDE4E2;border-left:4px solid var(--accent);
+  padding:.7em .95em .75em}
+.c-label{font-size:.82em;color:var(--sub);letter-spacing:.06em;margin-bottom:.35em;
+  font-family:var(--serif)}
+pre{margin:0;font-family:var(--mono);font-size:1.06em;line-height:1.75;white-space:pre-wrap;
+  word-break:break-word}
+.c-src{color:#2B3945}
+.c-kw{color:#B7282E;font-weight:700}
+.c-fn{color:#2E6F9E;font-weight:700}
+.c-str{color:#3F9A63}
+.c-num{color:#C8922A;font-weight:700}
+.c-com{color:#93A2AC;font-style:italic}
+.c-out{margin-top:.5em;padding-top:.45em;border-top:1px dashed #C9D5D2;color:#4C5B66;font-size:.94em}
+.c-out::before{content:"▸ 執行結果";display:block;font-family:var(--sans);font-size:.8em;
+  color:var(--sub);letter-spacing:.12em;margin-bottom:.25em}
+.c-out.err{color:#B7282E}
+.c-out.err::before{content:"▸ 錯誤訊息";color:#B7282E}
+.copy{position:absolute;top:.45em;right:.5em;font-family:var(--sans);font-size:.76em;
+  letter-spacing:.1em;color:var(--sub);background:var(--paper);border:1px solid var(--rule);
+  border-radius:3px;padding:.2em .55em;cursor:pointer}
+.copy:hover{background:var(--soft);color:var(--ink)}
+.copy.done{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+
+/* 圖 + 程式 對照 */
+.split{display:grid;grid-template-columns:38% 1fr;gap:1em;align-items:center}
+.split.narrow{grid-template-columns:31% 1fr}
+.split.narrow pre{font-size:.97em}
+.split.stack{grid-template-columns:1fr;gap:.6em}
+.split.big{grid-template-columns:1fr;gap:.7em}
+.split.big{grid-template-rows:auto auto auto}
+.split.big .fc img{width:auto;height:auto;max-width:100%;max-height:26em}
+.split.stack .fc img{max-height:12em;width:auto;margin:0 auto}
+.split .fc{border:1px dashed var(--pale);background:#FBFCFD;padding:.4em;display:flex;
+  align-items:center;justify-content:center}
+.split .fc img{width:100%;max-height:100%;display:block}
+.split .cap{grid-column:1/-1;font-size:.85em;color:var(--sub);font-family:var(--serif);
+  letter-spacing:.1em;margin-bottom:-.35em}
+
+/* 練習操作頁（drill） */
+.drill-time{display:flex;align-items:center;gap:.7em;background:var(--accent);
+  color:var(--paper);padding:.65em 1.1em;margin:.2em 0 .1em}
+.drill-time b{font-family:var(--serif);font-size:3.4em;line-height:.85;font-weight:700}
+.drill-time .u{font-size:1.15em;font-weight:700;letter-spacing:.08em}
+.drill-time .t{margin-left:auto;text-align:right;font-size:.95em;line-height:1.55;opacity:.95}
+.drill-time .t b{font-family:var(--sans);font-size:1em;font-weight:700;line-height:1.55}
+.dsec{margin-top:.2em}
+.dsec h4{font-family:var(--serif);font-size:1.05em;letter-spacing:.2em;margin:0 0 .45em;
+  color:var(--accent);padding-bottom:.3em;border-bottom:2px solid var(--accent)}
+.dsec ol.steps li{font-size:1.12em;padding:.6em 0 .6em 2.3em}
+.dsec ol.steps li::before{top:.72em;width:1.6em;height:1.6em;line-height:1.6em;font-size:.88em}
+.note{background:var(--tint);border-left:5px solid var(--accent);padding:.75em 1em}
+.note h4{font-family:var(--serif);font-size:1em;letter-spacing:.2em;margin:0 0 .35em;color:var(--accent)}
+.note ul{list-style:none;margin:0;padding:0}
+.note li{position:relative;padding:.3em 0 .3em 1.3em;font-size:1.02em;line-height:1.7}
+.note li::before{content:"";position:absolute;left:.1em;top:1.02em;width:.45em;height:.45em;
+  background:var(--accent)}
+.note li b{color:var(--accent)}
+.dex{border:1.6px dashed var(--accent);background:#FBFCFD;padding:.65em .9em}
+.dex h4{font-family:var(--serif);font-size:1em;letter-spacing:.2em;margin:0 0 .4em;color:var(--accent)}
+.dex .row{display:grid;grid-template-columns:auto 1fr;gap:.3em .9em;
+  font-size:1em;line-height:1.65}
+.dex .k{color:var(--accent);font-weight:700;white-space:nowrap}
+.dex .v b{color:var(--ink)}
+
+/* 練習頁 */
+.file{position:absolute;top:2.4em;right:2.9em;font-family:var(--serif);font-size:.86em;
+  font-weight:700;color:var(--accent);border:2px solid var(--accent);padding:.2em .6em;background:var(--paper)}
+.task{background:var(--tint);border:2px solid var(--accent);padding:.9em 1em;
+  font-size:1.15em;line-height:1.8}
+.task b{color:var(--accent)}
+.task .ex{display:block;margin-top:.4em;font-size:.85em;color:var(--sub)}
+.hint{margin-top:.6em;border-top:2px solid var(--accent);padding-top:.5em}
+.hint h4{font-family:var(--serif);font-size:.98em;margin:0 0 .3em;color:var(--accent);letter-spacing:.16em}
+.hint ol{list-style:none;margin:0;padding:0;counter-reset:h}
+.hint ol li{counter-increment:h;position:relative;padding:.28em 0 .28em 1.8em;font-size:.98em;line-height:1.6}
+.hint ol li::before{content:counter(h);position:absolute;left:0;top:.38em;width:1.25em;height:1.25em;
+  line-height:1.25em;text-align:center;background:var(--accent);color:var(--paper);
+  font-size:.78em;font-family:var(--serif)}
+.hint ol li b{color:var(--accent)}
+
+/* 封面 */
+.paper.cover{padding-top:4em}
+.cover .seal{position:absolute;top:2.6em;right:2.8em;width:3.1em;height:3.1em;
+  border:2.5px solid var(--akane);border-radius:3px;color:var(--akane);font-family:var(--serif);
+  font-size:1em;font-weight:700;display:flex;align-items:center;justify-content:center;
+  line-height:1.05;text-align:center;transform:rotate(-4deg)}
+.cover .mark{font-family:var(--serif);font-size:.85em;letter-spacing:.5em;color:var(--sub)}
+.cover h1{font-size:3em;line-height:1.24;margin:.6em 1.4em .3em 0}
+.cover .sub{font-family:var(--serif);font-size:1.15em;letter-spacing:.22em;color:var(--accent);font-weight:600}
+.cover .rule{height:2px;background:var(--accent);margin:1.1em 2em 1.1em 0;opacity:.5}
+.cover .lead{font-size:1.1em;line-height:1.9;background:var(--tint);border-left:6px solid var(--accent);
+  padding:.9em 1em;margin-right:1em}
+.cover .lead b{color:var(--accent)}
+
+@media (max-width:640px){.split{grid-template-columns:1fr}}
+
+.menu-btn{position:fixed;top:1.1rem;right:1.1rem;z-index:30;background:var(--paper);
+  border:1px solid var(--rule);border-radius:2px;color:var(--ink);font-family:var(--serif);
+  font-size:.9rem;letter-spacing:.24em;padding:.6rem 1rem;cursor:pointer;box-shadow:0 2px 10px rgba(43,57,69,.1)}
+.menu-btn:hover{background:var(--soft)}
+.menu-btn:focus-visible,.nav button:focus-visible,.toc li:focus-visible,.copy:focus-visible{outline:2px solid var(--sub);outline-offset:2px}
+.scrim{position:fixed;inset:0;background:rgba(43,57,69,.22);opacity:0;pointer-events:none;transition:opacity .25s;z-index:31}
+.scrim.on{opacity:1;pointer-events:auto}
+.toc{position:fixed;top:0;right:0;height:100%;width:min(23rem,88vw);z-index:32;background:var(--paper);
+  border-left:1px solid var(--rule);transform:translateX(101%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+  padding:2.5rem 1.4rem;overflow-y:auto}
+.toc.on{transform:none}
+.toc h2{font-family:var(--serif);font-size:1rem;letter-spacing:.5em;font-weight:600;color:var(--sub);
+  margin:0 0 1.1rem;padding-bottom:.8rem;border-bottom:1px solid var(--rule)}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{display:flex;gap:.7rem;align-items:baseline;cursor:pointer;padding:.55rem .5rem;
+  border-bottom:1px solid var(--rule);font-size:.9rem;border-left:5px solid var(--accent,var(--pale))}
+.toc li:hover{background:var(--soft)}
+.toc li.cur{background:var(--soft)}
+.paper.cur{box-shadow:0 1px 2px rgba(43,57,69,.06),0 18px 44px rgba(43,57,69,.14),
+  0 0 0 2px var(--accent)}
+.toc .n{font-family:var(--serif);color:var(--accent,var(--sub));min-width:2.4em;font-weight:700;font-size:.85rem}
+.toc .close{position:absolute;top:.9rem;right:1rem;background:none;border:0;font-size:1.3rem;color:var(--sub);cursor:pointer;line-height:1}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:1.1rem;z-index:25;display:flex;
+  align-items:center;gap:.5rem;background:var(--paper);border:1px solid var(--rule);border-radius:999px;
+  padding:.34rem .5rem;box-shadow:0 2px 12px rgba(43,57,69,.12)}
+.nav button{border:0;background:none;cursor:pointer;color:var(--ink);font-size:1rem;padding:.35rem .7rem;border-radius:999px}
+.nav button:hover:not(:disabled){background:var(--soft)}
+.nav button:disabled{color:var(--pale);cursor:default}
+.nav .pos{font-family:var(--serif);font-size:.88rem;color:var(--sub);letter-spacing:.1em;min-width:6.5rem;text-align:center}
+.print{position:fixed;left:1.1rem;bottom:1.1rem;z-index:25;background:none;border:1px solid var(--rule);
+  border-radius:2px;color:var(--sub);font-size:.8rem;letter-spacing:.2em;padding:.5rem .8rem;cursor:pointer;font-family:var(--serif)}
+.print:hover{background:var(--paper)}
+
+
+/* ---------- 右側控制列（大綱／翻頁／列印） ---------- */
+.menu-btn{display:none!important}
+.rail{position:fixed;right:.8rem;top:50%;transform:translateY(-50%);z-index:30;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.rail button{width:2.4rem;height:2.4rem;display:flex;align-items:center;justify-content:center;
+  background:var(--paper);border:1px solid var(--rule);border-radius:6px;color:var(--sub);
+  font-size:1rem;line-height:1;cursor:pointer;padding:0;font-family:var(--sans);
+  box-shadow:0 1px 6px rgba(43,57,69,.1)}
+.rail button:hover:not(:disabled){background:var(--soft);color:var(--ink)}
+.rail button:disabled{color:var(--pale);cursor:default}
+.rail button:focus-visible{outline:2px solid var(--sub);outline-offset:2px}
+.pager{display:flex;flex-direction:column;align-items:center;background:var(--paper);
+  border:1px solid var(--rule);border-radius:6px;overflow:hidden;
+  box-shadow:0 1px 6px rgba(43,57,69,.1)}
+.pager button{border:0;border-radius:0;box-shadow:none;height:2rem;font-size:.8rem}
+.pager .pos{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:100%;min-width:2.4rem;padding:.3rem 0;font-family:var(--serif);color:var(--sub);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);line-height:1.15}
+.pager .pos b{font-weight:600;font-size:.82rem;color:var(--ink)}
+.pager .pos i{font-style:normal;font-size:.66rem}
+.pager .pos s{display:block;width:1.05rem;height:1px;background:var(--rule);margin:.15rem 0;
+  text-decoration:none}
+@media (max-width:640px){.rail{right:.4rem;gap:.35rem}
+  .rail button{width:2.1rem;height:2.1rem}}
+@media print{.rail{display:none!important}}
+
+@media print{
+  @page{size:A4 portrait;margin:0}
+  body{background:#fff;display:block;overflow:visible}
+  .menu-btn,.toc,.scrim,.nav,.print,.copy{display:none!important}
+  .stage{--pw:210mm}
+  .stage{--pw:210mm;gap:0}
+  .paper{display:flex!important;flex-direction:column;width:210mm;min-height:0;height:auto;
+    font-size:11.5pt;border:0;box-shadow:none;page-break-after:always;
+    padding:16mm 15mm 14mm}
+  .paper.cur{box-shadow:none}
+  .paper:last-child{page-break-after:auto}
+}
+
+.body p.tx{margin:0;line-height:1.9;font-size:1.03em}
+.body p.tx b{color:var(--accent)}
+.tw{overflow-x:auto}
+figure.fig{display:block;margin:.2em 0;text-align:center}
+figure.fig svg{display:block;width:100%;height:auto;max-width:100%;margin:0 auto;
+  border:1px solid var(--rule);background:#FBFCFD;border-radius:6px}
+figure.fig figcaption{font-size:.86em;color:var(--sub);margin-top:.55em;line-height:1.65;
+  font-family:var(--serif);letter-spacing:.04em}
+.quiz{border:1.6px dashed var(--accent);padding:.7em 1em;background:#FBFCFD}
+.quiz h4{font-family:var(--serif);margin:0 0 .4em;color:var(--accent);letter-spacing:.2em}
+.quiz ol{margin:0;padding-left:1.4em}
+.quiz li{line-height:1.8;margin:.35em 0}
+.quiz details{display:inline-block;margin-left:.4em;font-size:.94em}
+.quiz summary{cursor:pointer;color:var(--accent);font-weight:700}
+.quiz details[open] summary{margin-bottom:.2em}
+.tbox{margin-top:.9em;border:1px solid var(--rule);border-left:5px solid #5E7686;
+  background:#F4F6F7;padding:.6em 1em;font-size:.93em}
+.tbox h4{margin:0 0 .3em;font-family:var(--serif);color:#5E7686;letter-spacing:.2em;font-size:.98em}
+.tbox ul{margin:0;padding-left:1.2em}.tbox li{line-height:1.7}
+.think{border:2px solid var(--accent);background:var(--tint);padding:.7em 1em}
+.think h4{font-family:var(--serif);margin:0 0 .4em;color:var(--accent);letter-spacing:.3em}
+.think ol{margin:0;padding-left:1.4em}.think li{line-height:1.85;margin:.25em 0}
+.wrongdemo{border-left-color:#B7282E!important}
+.wrongdemo .c-label{color:#B7282E;font-weight:700}
+.wrongdemo .why{margin-top:.45em;color:#B7282E;font-size:.93em;line-height:1.7}
+@media print{.quiz details{display:block}.quiz details>*{display:block}}
+</style>
+</head>
+<body>
+<div class="scrim" id="scrim"></div>
+<nav class="toc" id="toc" aria-label="頁面大綱">
+  <button class="close" id="close" aria-label="關閉大綱">×</button>
+  <h2>目次</h2>
+  <ul><li style="--accent:#2F8F76"><span class="n">扉</span><span class="t">APCS 中級 1｜課堂講義</span></li><li style="--accent:#C8922A"><span class="n">一</span><span class="t">導覽 · 3 分鐘｜這堂課怎麼走</span></li><li style="--accent:#3F9A63"><span class="n">二</span><span class="t">銜接 ① · 7 分鐘｜一維串列快速複習</span></li><li style="--accent:#3F9A63"><span class="n">三</span><span class="t">銜接 ② · 8 分鐘｜從一維串列到二維串列</span></li><li style="--accent:#2F8F76"><span class="n">四</span><span class="t">基礎 ① · 3 分鐘｜輸入怎麼變成二維串列</span></li><li style="--accent:#2F8F76"><span class="n">五</span><span class="t">基礎 · 5 分鐘｜二維串列：列與行</span></li><li style="--accent:#2F8F76"><span class="n">六</span><span class="t">基礎 ③ · 2 分鐘｜逐列走訪、逐行走訪</span></li><li style="--accent:#2E6F9E"><span class="n">七</span><span class="t">例題 · 步驟 1 · 讀題｜c295 最大和：讀懂題目</span></li><li style="--accent:#2E6F9E"><span class="n">八</span><span class="t">例題 · 步驟 2 · 想法｜每一群要挑哪一個？</span></li><li style="--accent:#2E6F9E"><span class="n">九</span><span class="t">例題 · 步驟 3 · 逐列處理｜每讀一列，就存下最大值</span></li><li style="--accent:#2E6F9E"><span class="n">十</span><span class="t">例題 · 步驟 4 · 整除｜能整除 S 的數，依序留下</span></li><li style="--accent:#2E6F9E"><span class="n">十一</span><span class="t">例題 · 示範程式 · 10 分鐘｜c295 示範：存下每一列的結果</span></li><li style="--accent:#C8922A"><span class="n">十二</span><span class="t">例題 · 方法 · 5 分鐘｜中級題怎麼寫：照題目模擬</span></li><li style="--accent:#3F9A63"><span class="n">十三</span><span class="t">例題 · 除錯 · 5 分鐘｜c295：印出每一列的結果</span></li><li style="--accent:#2E6F9E"><span class="n">十四</span><span class="t">練習｜成績總表</span></li><li style="--accent:#3F9A63"><span class="n">十五</span><span class="t">總結 · 5 分鐘｜這堂課你會了什麼</span></li><li style="--accent:#7A5BA6"><span class="n">十六</span><span class="t">延伸教材 · 表格計算｜f606 流量</span></li><li style="--accent:#7A5BA6"><span class="n">十七</span><span class="t">延伸教材 · 自我挑戰｜更多二維陣列題</span></li></ul>
+</nav>
+<main class="stage">
+<article class="paper cover" data-folio="扉" style="--accent:#2F8F76;--tint:#E6EEF2"><div class="seal">中級<br>1</div><div class="side"><span>中級</span><span>1</span></div><div class="mark">APCS 程式設計　課堂講義</div><h1>APCS 中級 1：<br>二維陣列基礎</h1><div class="sub">高二多元選修　APCS 程式設計　課堂講義</div><div class="rule"></div><div class="body"><div class="code" data-code="a, b, c = map(int, input().split())"><div class="c-label">第一個程式</div><button class="copy" type="button">複製</button><pre class="c-src">a, b, c = <span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())</pre></div></div><p class="lead">一題考古題：逐列處理（c295）。<br>先把一維串列接到二維串列。</p><div class="folio" style="letter-spacing:.34em">扉頁</div></article>
+
+<article class="paper" data-folio="一" style="--accent:#C8922A;--tint:#F7EEDA"><div class="side"><span>流</span><span>程</span></div><div class="eyebrow">導覽 · 3 分鐘</div><h1>這堂課怎麼走</h1><div class="body"><p class="tx">APCS 中級有很多<b>二維串列</b>的題目。這堂課先把初級學過的<b>一維串列</b>接到二維，再用一題考古題練習「逐列處理」，最後自己寫一題練習。</p><div class="tw"><table><tr><th>時間</th><th>內容</th><th>考古題</th><th>課堂練習</th></tr><tr><td>0～5 分</td><td>導覽</td><td>—</td><td>—</td></tr><tr><td>5～20 分</td><td>銜接：一維串列 → 二維串列</td><td>—</td><td>—</td></tr><tr><td>20～28 分</td><td>基礎：讀入、列與行、走訪</td><td>—</td><td>—</td></tr><tr><td>28～58 分</td><td>例題：逐列處理（拆成 4 步）、解題流程、除錯</td><td>c295 最大和</td><td>—</td></tr><tr><td>58～95 分</td><td>練習</td><td>—</td><td>① 成績總表</td></tr><tr><td>95～100 分</td><td>總結</td><td>—</td><td>—</td></tr></table></div><div class="note"><h4>中級題的特色</h4><ul><li>題目比較長：先花時間<b>讀懂題意</b>，用範例手算一次。</li><li>資料範圍不大，不用想加速：<b>照題目描述一步一步模擬</b>就能寫出來。</li></ul></div></div><div class="folio">第<b>一</b>頁</div></article>
+
+<article class="paper" data-folio="二" style="--accent:#3F9A63;--tint:#E2F0EB"><div class="side"><span>銜</span><span>接</span></div><div class="eyebrow">銜接 ① · 7 分鐘</div><h1>一維串列快速複習</h1><div class="body"><p class="tx">初級用過的串列，就是<b>一排格子</b>：用 <code>a[i]</code> 取出第 i 格，索引從 0 開始。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 144" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker></defs><text x="380" y="22" class="b" font-size="15" fill="#2B3945" text-anchor="middle">a = [3, 8, 5, 2, 6]：一排格子，用「索引」找到每一格</text><rect x="200" y="44" width="64" height="44" rx="6" fill="#E2F0EB" stroke="#3F9A63" stroke-width="2"/><text x="232" y="73" class="b m" font-size="18" fill="#2B3945" text-anchor="middle">3</text><text x="232" y="108" class="m" font-size="13" fill="#5E7686" text-anchor="middle">a[0]</text><rect x="272" y="44" width="64" height="44" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="304" y="73" class="b m" font-size="18" fill="#2B3945" text-anchor="middle">8</text><text x="304" y="108" class="m" font-size="13" fill="#5E7686" text-anchor="middle">a[1]</text><rect x="344" y="44" width="64" height="44" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="376" y="73" class="b m" font-size="18" fill="#2B3945" text-anchor="middle">5</text><text x="376" y="108" class="m" font-size="13" fill="#5E7686" text-anchor="middle">a[2]</text><rect x="416" y="44" width="64" height="44" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="448" y="73" class="b m" font-size="18" fill="#2B3945" text-anchor="middle">2</text><text x="448" y="108" class="m" font-size="13" fill="#5E7686" text-anchor="middle">a[3]</text><rect x="488" y="44" width="64" height="44" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="520" y="73" class="b m" font-size="18" fill="#2B3945" text-anchor="middle">6</text><text x="520" y="108" class="m" font-size="13" fill="#5E7686" text-anchor="middle">a[4]</text><text x="564" y="128" class="m" font-size="13" fill="#B7282E" text-anchor="middle">a[-1]</text><text x="232" y="128" class="m" font-size="13" fill="#3F9A63" text-anchor="middle">a[0]</text><text x="130" y="72" font-size="13" fill="#5E7686" text-anchor="end">索引 →</text></svg><figcaption>索引從 0 開始；a[-1] 是最後一格。</figcaption></figure><div class="code" data-code="a = list(map(int, input().split()))
+print(a)
+print(a[0], a[-1], len(a))      # 第一個、最後一個、個數
+print(sum(a), max(a))
+b = []
+for x in a:
+    if x % 2 == 0:
+        b.append(x)             # 符合條件的放進新串列
+print(b)"><div class="c-label">一維串列常用的動作</div><button class="copy" type="button">複製</button><pre class="c-src">a = <span class="c-fn">list</span>(<span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split()))
+<span class="c-fn">print</span>(a)
+<span class="c-fn">print</span>(a[<span class="c-num">0</span>], a[-<span class="c-num">1</span>], <span class="c-fn">len</span>(a))      <span class="c-com"># 第一個、最後一個、個數</span>
+<span class="c-fn">print</span>(<span class="c-fn">sum</span>(a), <span class="c-fn">max</span>(a))
+b = []
+<span class="c-kw">for</span> x <span class="c-kw">in</span> a:
+    <span class="c-kw">if</span> x % <span class="c-num">2</span> == <span class="c-num">0</span>:
+        b.append(x)             <span class="c-com"># 符合條件的放進新串列</span>
+<span class="c-fn">print</span>(b)</pre><pre class="c-out">輸入：3 8 5 2 6
+輸出：
+[3, 8, 5, 2, 6]
+3 6 5
+24 8
+[8, 2, 6]</pre></div><div class="quiz"><h4>小試身手</h4><ol><li><code>a = [3, 8, 5, 2, 6]</code>，<code>a[2]</code> 是多少？<details><summary>看答案</summary>5（索引 0、1、2 → 第三格）</details></li><li><code>len(a)</code> 是多少？最後一格的索引是多少？<details><summary>看答案</summary>len(a) = 5；最後一格的索引是 4（也就是 a[-1]）</details></li></ol></div></div><div class="folio">第<b>二</b>頁</div></article>
+
+<article class="paper" data-folio="三" style="--accent:#3F9A63;--tint:#E2F0EB"><div class="side"><span>銜</span><span>接</span></div><div class="eyebrow">銜接 ② · 8 分鐘</div><h1>從一維串列到二維串列</h1><div class="body"><p class="tx">把好幾個一維串列<b>排成一疊</b>，就是二維串列。讀入的方法也一樣：每讀一行，就把這一行變成一維串列，再 <code>append</code> 進去。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 222" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker></defs><text x="380" y="22" class="b" font-size="15" fill="#2B3945" text-anchor="middle">二維串列 = 「串列的串列」：每一列都是一個一維串列</text><text x="150" y="75" class="m" font-size="14" fill="#5E7686" text-anchor="end">g[0] →</text><rect x="164" y="46" width="54" height="40" rx="6" fill="#F4F6F7" stroke="#C4D6DE" stroke-width="1.5"/><text x="191" y="73" class="m" font-size="17" fill="#2B3945" text-anchor="middle">3</text><rect x="224" y="46" width="54" height="40" rx="6" fill="#F4F6F7" stroke="#C4D6DE" stroke-width="1.5"/><text x="251" y="73" class="m" font-size="17" fill="#2B3945" text-anchor="middle">1</text><rect x="284" y="46" width="54" height="40" rx="6" fill="#F4F6F7" stroke="#C4D6DE" stroke-width="1.5"/><text x="311" y="73" class="m" font-size="17" fill="#2B3945" text-anchor="middle">2</text><text x="150" y="125" class="m" font-size="14" fill="#5E7686" text-anchor="end">g[1] →</text><rect x="164" y="96" width="54" height="40" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="1.5"/><text x="191" y="123" class="m" font-size="17" fill="#2B3945" text-anchor="middle">2</text><rect x="224" y="96" width="54" height="40" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="1.5"/><text x="251" y="123" class="m" font-size="17" fill="#2B3945" text-anchor="middle">5</text><rect x="284" y="96" width="54" height="40" rx="6" fill="#F7EEDA" stroke="#C8922A" stroke-width="2.5"/><text x="311" y="123" class="b m" font-size="17" fill="#2B3945" text-anchor="middle">4</text><text x="150" y="175" class="m" font-size="14" fill="#5E7686" text-anchor="end">g[2] →</text><rect x="164" y="146" width="54" height="40" rx="6" fill="#F4F6F7" stroke="#C4D6DE" stroke-width="1.5"/><text x="191" y="173" class="m" font-size="17" fill="#2B3945" text-anchor="middle">7</text><rect x="224" y="146" width="54" height="40" rx="6" fill="#F4F6F7" stroke="#C4D6DE" stroke-width="1.5"/><text x="251" y="173" class="m" font-size="17" fill="#2B3945" text-anchor="middle">6</text><rect x="284" y="146" width="54" height="40" rx="6" fill="#F4F6F7" stroke="#C4D6DE" stroke-width="1.5"/><text x="311" y="173" class="m" font-size="17" fill="#2B3945" text-anchor="middle">1</text><text x="191" y="210" class="m" font-size="12" fill="#5E7686" text-anchor="middle">[0]</text><text x="251" y="210" class="m" font-size="12" fill="#5E7686" text-anchor="middle">[1]</text><text x="311" y="210" class="m" font-size="12" fill="#5E7686" text-anchor="middle">[2]</text><text x="560" y="84" class="b" font-size="14" fill="#2E6F9E" text-anchor="middle">g[1] 是一整列：</text><text x="560" y="106" class="m" font-size="14" fill="#2E6F9E" text-anchor="middle">[2, 5, 4]</text><text x="560" y="146" class="b" font-size="14" fill="#C8922A" text-anchor="middle">g[1][2] 是一格：</text><text x="560" y="168" font-size="14" fill="#C8922A" text-anchor="middle">先找列、再找行 → 4</text></svg><figcaption>g[i] 取出第 i 列；g[i][j] 再從這一列取出第 j 個。</figcaption></figure><div class="code" data-code="n = int(input())
+g = []
+for _ in range(n):
+    row = list(map(int, input().split()))   # 一行 → 一維
+    g.append(row)                           # 整列放進 g
+print(g)
+print(g[1])        # 第 1 列（一整個一維串列）
+print(g[1][2])     # 第 1 列的第 2 個"><div class="c-label">一行一行讀入，組成二維串列</div><button class="copy" type="button">複製</button><pre class="c-src">n = <span class="c-fn">int</span>(<span class="c-fn">input</span>())
+g = []
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(n):
+    row = <span class="c-fn">list</span>(<span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split()))   <span class="c-com"># 一行 → 一維</span>
+    g.append(row)                           <span class="c-com"># 整列放進 g</span>
+<span class="c-fn">print</span>(g)
+<span class="c-fn">print</span>(g[<span class="c-num">1</span>])        <span class="c-com"># 第 1 列（一整個一維串列）</span>
+<span class="c-fn">print</span>(g[<span class="c-num">1</span>][<span class="c-num">2</span>])     <span class="c-com"># 第 1 列的第 2 個</span></pre><pre class="c-out">輸入：3
+3 1 2
+2 5 4
+7 6 1
+輸出：
+[[3, 1, 2], [2, 5, 4], [7, 6, 1]]
+[2, 5, 4]
+4</pre></div><div class="tw"><table><tr><th>想做的事</th><th>一維串列 a</th><th>二維串列 g</th></tr><tr><td>取一個值</td><td><code>a[i]</code></td><td><code>g[i][j]</code>（先列後行）</td></tr><tr><td>個數</td><td><code>len(a)</code></td><td>列數 <code>len(g)</code>、行數 <code>len(g[0])</code></td></tr><tr><td>走過每一個</td><td><code>for x in a</code></td><td><code>for row in g</code> → <code>for x in row</code></td></tr><tr><td>讀入</td><td>一行 split</td><td>每行 split，再 append</td></tr></table></div><div class="quiz"><h4>小試身手</h4><ol><li>上圖中 <code>g[2][0]</code> 是多少？<details><summary>看答案</summary>7（第 2 列 [7, 6, 1] 的第 0 個）</details></li><li><code>max(g[0])</code> 是多少？<details><summary>看答案</summary>3（第 0 列 [3, 1, 2] 的最大值）</details></li></ol></div></div><div class="tbox"><h4>教師提示</h4><ul><li>讓學生先口頭說出 g[1]、g[1][2] 的答案再執行；這兩個分清楚，後面的題目就容易了。</li></ul></div><div class="folio">第<b>三</b>頁</div></article>
+
+<article class="paper" data-folio="四" style="--accent:#2F8F76;--tint:#E2F0EB"><div class="side"><span>二</span><span>維</span></div><div class="eyebrow">基礎 ① · 3 分鐘</div><h1>輸入怎麼變成二維串列</h1><div class="body"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 264" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#3F9A63"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#B7282E"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#2E6F9E"/></marker></defs><text x="380" y="22" class="b" font-size="15" fill="#2B3945" text-anchor="middle">輸入的每一行，讀進來後變成串列裡的一個「列」</text><rect x="40" y="50" width="120" height="28" rx="3" fill="#F4F6F7" stroke="#C4D6DE" stroke-width="1.2"/><text x="100" y="70" class="m" font-size="14" fill="#5E7686" text-anchor="middle">4 3</text><rect x="40" y="86" width="120" height="28" rx="3" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1.2"/><text x="100" y="106" class="m" font-size="14" fill="#2B3945" text-anchor="middle">3 1 2</text><path d="M164 100 L250 74" stroke="#C4D6DE" stroke-width="1.4" fill="none" marker-end="url(#as)"/><rect x="40" y="122" width="120" height="28" rx="3" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1.2"/><text x="100" y="142" class="m" font-size="14" fill="#2B3945" text-anchor="middle">2 5 4</text><path d="M164 136 L250 120" stroke="#C4D6DE" stroke-width="1.4" fill="none" marker-end="url(#as)"/><rect x="40" y="158" width="120" height="28" rx="3" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1.2"/><text x="100" y="178" class="m" font-size="14" fill="#2B3945" text-anchor="middle">7 6 1</text><path d="M164 172 L250 166" stroke="#C4D6DE" stroke-width="1.4" fill="none" marker-end="url(#as)"/><rect x="40" y="194" width="120" height="28" rx="3" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1.2"/><text x="100" y="214" class="m" font-size="14" fill="#2B3945" text-anchor="middle">2 2 5</text><path d="M164 208 L250 212" stroke="#C4D6DE" stroke-width="1.4" fill="none" marker-end="url(#as)"/><text x="100" y="238" class="b" font-size="12.5" fill="#5E7686" text-anchor="middle">輸入（文字）</text><text x="298" y="80" class="b m" font-size="13" fill="#2E6F9E" text-anchor="end">g[0]</text><rect x="310" y="56" width="48" height="36" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="334.0" y="79.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">3</text><rect x="364" y="56" width="48" height="36" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="388.0" y="79.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">1</text><rect x="418" y="56" width="48" height="36" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="442.0" y="79.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">2</text><text x="298" y="126" class="b m" font-size="13" fill="#2E6F9E" text-anchor="end">g[1]</text><rect x="310" y="102" width="48" height="36" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="334.0" y="125.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">2</text><rect x="364" y="102" width="48" height="36" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="388.0" y="125.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">5</text><rect x="418" y="102" width="48" height="36" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="442.0" y="125.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">4</text><text x="298" y="172" class="b m" font-size="13" fill="#2E6F9E" text-anchor="end">g[2]</text><rect x="310" y="148" width="48" height="36" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="334.0" y="171.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">7</text><rect x="364" y="148" width="48" height="36" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="388.0" y="171.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">6</text><rect x="418" y="148" width="48" height="36" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="442.0" y="171.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">1</text><text x="298" y="218" class="b m" font-size="13" fill="#2E6F9E" text-anchor="end">g[3]</text><rect x="310" y="194" width="48" height="36" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="334.0" y="217.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">2</text><rect x="364" y="194" width="48" height="36" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="388.0" y="217.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">2</text><rect x="418" y="194" width="48" height="36" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="442.0" y="217.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">5</text><text x="390" y="252" class="b" font-size="12.5" fill="#2E6F9E" text-anchor="middle">g（串列的串列）</text><text x="520" y="90" class="m" font-size="13" fill="#2B3945" text-anchor="start">n, m = 4, 3</text><text x="520" y="120" class="m" font-size="12.5" fill="#2B3945" text-anchor="start">for _ in range(n): g.append(row)</text><text x="520" y="160" font-size="12.5" fill="#5E7686" text-anchor="start">每讀一行就是一個串列</text><text x="520" y="184" font-size="12.5" fill="#5E7686" text-anchor="start">放進 g，成為 g 的一列</text></svg><figcaption>每讀一行，就得到一個串列，放進 g 成為一列。</figcaption></figure><div class="code" data-code="n, m = map(int, input().split())
+g = []
+for _ in range(n):              # 讀 n 行
+    row = list(map(int, input().split()))
+    g.append(row)               # 每一行變成 g 的一列
+print(g)
+print(g[1], g[1][2])"><div class="c-label">讀入二維表格</div><button class="copy" type="button">複製</button><pre class="c-src">n, m = <span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())
+g = []
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(n):              <span class="c-com"># 讀 n 行</span>
+    row = <span class="c-fn">list</span>(<span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split()))
+    g.append(row)               <span class="c-com"># 每一行變成 g 的一列</span>
+<span class="c-fn">print</span>(g)
+<span class="c-fn">print</span>(g[<span class="c-num">1</span>], g[<span class="c-num">1</span>][<span class="c-num">2</span>])</pre><pre class="c-out">輸入：4 3
+3 1 2
+2 5 4
+7 6 1
+2 2 5
+輸出：
+[[3, 1, 2], [2, 5, 4], [7, 6, 1], [2, 2, 5]]
+[2, 5, 4] 4</pre></div><ul class="items"><li><code>for _ in range(n)</code>：讀 n 行。</li><li><code>list(map(int, input().split()))</code>：把一行切開、轉成整數，變成一個一維串列。</li><li><code>g.append(row)</code>：把這一列放進 g。</li></ul></div><div class="foot">這一行讀入的寫法，中級題幾乎每題都會用到。</div><div class="folio">第<b>四</b>頁</div></article>
+
+<article class="paper" data-folio="五" style="--accent:#2F8F76;--tint:#E2F0EB"><div class="side"><span>二</span><span>維</span></div><div class="eyebrow">基礎 · 5 分鐘</div><h1>二維串列：列與行</h1><div class="body"><p class="tx">二維串列就是「串列裡面放串列」：<b>g[i]</b> 是第 i 列（一整排），<b>g[i][j]</b> 是第 i 列第 j 行的那一格。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 222" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#3F9A63"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#B7282E"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#2E6F9E"/></marker></defs><text x="380" y="22" class="b" font-size="15" fill="#2B3945" text-anchor="middle">g[i][j]：先列（橫的）、後行（直的），都從 0 起算</text><text x="118" y="74" class="b m" font-size="13" fill="#2E6F9E" text-anchor="end">i = 0</text><rect x="130" y="52" width="78" height="40" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="169.0" y="76.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle">g[0][0]</text><rect x="214" y="52" width="78" height="40" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="253.0" y="76.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle">g[0][1]</text><rect x="298" y="52" width="78" height="40" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="337.0" y="76.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle">g[0][2]</text><rect x="382" y="52" width="78" height="40" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="421.0" y="76.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle">g[0][3]</text><text x="118" y="122" class="b m" font-size="13" fill="#2E6F9E" text-anchor="end">i = 1</text><rect x="130" y="100" width="78" height="40" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="169.0" y="124.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle">g[1][0]</text><rect x="214" y="100" width="78" height="40" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="253.0" y="124.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle">g[1][1]</text><rect x="298" y="100" width="78" height="40" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="337.0" y="124.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle">g[1][2]</text><rect x="382" y="100" width="78" height="40" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="421.0" y="124.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle">g[1][3]</text><text x="118" y="170" class="b m" font-size="13" fill="#2E6F9E" text-anchor="end">i = 2</text><rect x="130" y="148" width="78" height="40" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="169.0" y="172.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle">g[2][0]</text><rect x="214" y="148" width="78" height="40" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="253.0" y="172.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle">g[2][1]</text><rect x="298" y="148" width="78" height="40" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="337.0" y="172.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle">g[2][2]</text><rect x="382" y="148" width="78" height="40" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="421.0" y="172.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle">g[2][3]</text><text x="169" y="46" class="b m" font-size="13" fill="#3F9A63" text-anchor="middle">j = 0</text><text x="253" y="46" class="b m" font-size="13" fill="#3F9A63" text-anchor="middle">j = 1</text><text x="337" y="46" class="b m" font-size="13" fill="#3F9A63" text-anchor="middle">j = 2</text><text x="421" y="46" class="b m" font-size="13" fill="#3F9A63" text-anchor="middle">j = 3</text><rect x="126" y="96" width="344" height="48" rx="6" fill="none" stroke="#2E6F9E" stroke-width="2.5"/><text x="560" y="116" class="b" font-size="13" fill="#2E6F9E" text-anchor="start">g[1] 是一整列</text><text x="560" y="138" font-size="12.5" fill="#5E7686" text-anchor="start">（一個串列）</text><rect x="295" y="48" width="84" height="146" rx="6" fill="none" stroke="#3F9A63" stroke-width="2.5" stroke-dasharray="6 4"/><text x="560" y="182" class="b" font-size="13" fill="#3F9A63" text-anchor="start">一行要用迴圈取：</text><text x="560" y="204" class="m" font-size="12.5" fill="#3F9A63" text-anchor="start">for i in range(r): 取 g[i][2]</text></svg><figcaption>取一列很簡單（g[i]）；取一行要用迴圈。</figcaption></figure><div class="code" data-code="g = []
+for _ in range(2):
+    g.append(list(map(int, input().split())))
+print(g[1])                 # 第 1 列
+col = []
+for i in range(2):          # 第 2 行：固定 j = 2，i 從 0 走到 1
+    col.append(g[i][2])
+print(col)
+print(len(g), len(g[0]))    # 列數、行數"><div class="c-label">讀入兩列，取出一列和一行</div><button class="copy" type="button">複製</button><pre class="c-src">g = []
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(<span class="c-num">2</span>):
+    g.append(<span class="c-fn">list</span>(<span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())))
+<span class="c-fn">print</span>(g[<span class="c-num">1</span>])                 <span class="c-com"># 第 1 列</span>
+col = []
+<span class="c-kw">for</span> i <span class="c-kw">in</span> <span class="c-fn">range</span>(<span class="c-num">2</span>):          <span class="c-com"># 第 2 行：固定 j = 2，i 從 0 走到 1</span>
+    col.append(g[i][<span class="c-num">2</span>])
+<span class="c-fn">print</span>(col)
+<span class="c-fn">print</span>(<span class="c-fn">len</span>(g), <span class="c-fn">len</span>(g[<span class="c-num">0</span>]))    <span class="c-com"># 列數、行數</span></pre><pre class="c-out">輸入：1 2 3
+4 5 6
+輸出：
+[4, 5, 6]
+[3, 6]
+2 3</pre></div><div class="code wrongdemo" data-code="g = [[0] * 3] * 2
+g[0][1] = 5
+print(g)"><div class="c-label">✗ 錯誤示範：用 * 複製出二維串列</div><button class="copy" type="button">複製</button><pre class="c-src">g = [[<span class="c-num">0</span>] * <span class="c-num">3</span>] * <span class="c-num">2</span>
+g[<span class="c-num">0</span>][<span class="c-num">1</span>] = <span class="c-num">5</span>
+<span class="c-fn">print</span>(g)</pre><pre class="c-out">[[0, 5, 0], [0, 5, 0]]</pre><div class="why">兩列都被改了！[[0] * 3] * 2 的兩列其實是<b>同一個串列</b>；要用迴圈一列一列放進去：<code>g = []</code>，再 <code>for _ in range(2): g.append([0] * 3)</code>，每一列才是各自獨立的串列。</div></div></div><div class="foot">讀入二維表格：迴圈 n 次，每次 <code>g.append(list(map(int, input().split())))</code>。</div><div class="folio">第<b>五</b>頁</div></article>
+
+<article class="paper" data-folio="六" style="--accent:#2F8F76;--tint:#E2F0EB"><div class="side"><span>二</span><span>維</span></div><div class="eyebrow">基礎 ③ · 2 分鐘</div><h1>逐列走訪、逐行走訪</h1><div class="body"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 254" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#3F9A63"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#B7282E"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#2E6F9E"/></marker></defs><text x="380" y="22" class="b" font-size="15" fill="#2B3945" text-anchor="middle">兩種走訪方向：逐列（橫著走）、逐行（直著走）</text><text x="151" y="50" class="b" font-size="14" fill="#2E6F9E" text-anchor="middle">逐列：for row in g</text><path d="M60 84 L246 84" stroke="#2E6F9E" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#as)"/><path d="M60 134 L246 134" stroke="#2E6F9E" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#as)"/><path d="M60 184 L246 184" stroke="#2E6F9E" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#as)"/><rect x="70" y="62" width="50" height="44" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="95.0" y="89.4" class="b m" font-size="15" fill="#2E6F9E" text-anchor="middle">1</text><rect x="126" y="62" width="50" height="44" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="151.0" y="89.4" class="b m" font-size="15" fill="#2E6F9E" text-anchor="middle">2</text><rect x="182" y="62" width="50" height="44" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="207.0" y="89.4" class="b m" font-size="15" fill="#2E6F9E" text-anchor="middle">3</text><rect x="70" y="112" width="50" height="44" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="95.0" y="139.4" class="b m" font-size="15" fill="#2E6F9E" text-anchor="middle">4</text><rect x="126" y="112" width="50" height="44" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="151.0" y="139.4" class="b m" font-size="15" fill="#2E6F9E" text-anchor="middle">5</text><rect x="182" y="112" width="50" height="44" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="207.0" y="139.4" class="b m" font-size="15" fill="#2E6F9E" text-anchor="middle">6</text><rect x="70" y="162" width="50" height="44" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="95.0" y="189.4" class="b m" font-size="15" fill="#2E6F9E" text-anchor="middle">7</text><rect x="126" y="162" width="50" height="44" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="151.0" y="189.4" class="b m" font-size="15" fill="#2E6F9E" text-anchor="middle">8</text><rect x="182" y="162" width="50" height="44" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="207.0" y="189.4" class="b m" font-size="15" fill="#2E6F9E" text-anchor="middle">9</text><text x="551" y="50" class="b" font-size="14" fill="#3F9A63" text-anchor="middle">逐行：固定 j，i 往下走</text><path d="M495 54 L495 220" stroke="#3F9A63" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#as)"/><path d="M551 54 L551 220" stroke="#3F9A63" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#as)"/><path d="M607 54 L607 220" stroke="#3F9A63" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#as)"/><rect x="470" y="62" width="50" height="44" rx="6" fill="#FFFFFF" stroke="#3F9A63" stroke-width="2"/><text x="495.0" y="89.4" class="b m" font-size="15" fill="#3F9A63" text-anchor="middle">1</text><rect x="526" y="62" width="50" height="44" rx="6" fill="#FFFFFF" stroke="#3F9A63" stroke-width="2"/><text x="551.0" y="89.4" class="b m" font-size="15" fill="#3F9A63" text-anchor="middle">4</text><rect x="582" y="62" width="50" height="44" rx="6" fill="#FFFFFF" stroke="#3F9A63" stroke-width="2"/><text x="607.0" y="89.4" class="b m" font-size="15" fill="#3F9A63" text-anchor="middle">7</text><rect x="470" y="112" width="50" height="44" rx="6" fill="#FFFFFF" stroke="#3F9A63" stroke-width="2"/><text x="495.0" y="139.4" class="b m" font-size="15" fill="#3F9A63" text-anchor="middle">2</text><rect x="526" y="112" width="50" height="44" rx="6" fill="#FFFFFF" stroke="#3F9A63" stroke-width="2"/><text x="551.0" y="139.4" class="b m" font-size="15" fill="#3F9A63" text-anchor="middle">5</text><rect x="582" y="112" width="50" height="44" rx="6" fill="#FFFFFF" stroke="#3F9A63" stroke-width="2"/><text x="607.0" y="139.4" class="b m" font-size="15" fill="#3F9A63" text-anchor="middle">8</text><rect x="470" y="162" width="50" height="44" rx="6" fill="#FFFFFF" stroke="#3F9A63" stroke-width="2"/><text x="495.0" y="189.4" class="b m" font-size="15" fill="#3F9A63" text-anchor="middle">3</text><rect x="526" y="162" width="50" height="44" rx="6" fill="#FFFFFF" stroke="#3F9A63" stroke-width="2"/><text x="551.0" y="189.4" class="b m" font-size="15" fill="#3F9A63" text-anchor="middle">6</text><rect x="582" y="162" width="50" height="44" rx="6" fill="#FFFFFF" stroke="#3F9A63" stroke-width="2"/><text x="607.0" y="189.4" class="b m" font-size="15" fill="#3F9A63" text-anchor="middle">9</text><text x="150" y="240" font-size="12.5" fill="#5E7686" text-anchor="middle">格子裡的數字＝走到的順序</text><text x="550" y="240" class="m" font-size="12.5" fill="#3F9A63" text-anchor="middle">for i in range(n): 取 g[i][j]</text></svg><figcaption>題目要「每一群、每一個人」通常是逐列；要「每一科、每一欄」通常是逐行。</figcaption></figure><div class="quiz"><h4>小試身手</h4><ol><li>成績表「每一列是一位同學」，要算「每一科的平均」，是逐列還是逐行？<details><summary>看答案</summary>逐行：每一科是一行</details></li></ol></div></div><div class="foot">讀題時先問：題目要我處理的是<b>列</b>還是<b>行</b>？</div><div class="folio">第<b>六</b>頁</div></article>
+
+<article class="paper" data-folio="七" style="--accent:#2E6F9E;--tint:#E4EDF4"><div class="side"><span>逐</span><span>列</span></div><div class="eyebrow">例題 · 步驟 1 · 讀題</div><h1>c295 最大和：讀懂題目</h1><div class="body"><p class="tx"><b>題意</b>：有 N 群數字（N 列，每列 M 個）。從每一群挑一個數，使總和 S 最大，輸出 S；再依序輸出所挑的數中<b>能整除 S</b> 的數，一個都沒有就輸出 -1。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 268" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#3F9A63"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#B7282E"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#2E6F9E"/></marker></defs><text x="380" y="22" class="b" font-size="15" fill="#2B3945" text-anchor="middle">c295 的輸入：N 群，每群 M 個數字（一群就是一列）</text><rect x="60" y="44" width="150" height="30" rx="4" fill="#F4F6F7" stroke="#C4D6DE" stroke-width="1.2"/><text x="135" y="64" class="m" font-size="15" fill="#2B3945" text-anchor="middle">4 3</text><text x="230" y="64" class="b" font-size="13" fill="#5E7686" text-anchor="start">← N = 4 群，每群 M = 3 個</text><rect x="60" y="88" width="150" height="32" rx="4" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="1.5"/><text x="135" y="110" class="m" font-size="15" fill="#2B3945" text-anchor="middle">3 1 2</text><text x="230" y="110" class="b" font-size="13" fill="#2E6F9E" text-anchor="start">← 第 1 群</text><rect x="60" y="130" width="150" height="32" rx="4" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="1.5"/><text x="135" y="152" class="m" font-size="15" fill="#2B3945" text-anchor="middle">2 5 4</text><text x="230" y="152" class="b" font-size="13" fill="#2E6F9E" text-anchor="start">← 第 2 群</text><rect x="60" y="172" width="150" height="32" rx="4" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="1.5"/><text x="135" y="194" class="m" font-size="15" fill="#2B3945" text-anchor="middle">7 6 1</text><text x="230" y="194" class="b" font-size="13" fill="#2E6F9E" text-anchor="start">← 第 3 群</text><rect x="60" y="214" width="150" height="32" rx="4" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="1.5"/><text x="135" y="236" class="m" font-size="15" fill="#2B3945" text-anchor="middle">2 2 5</text><text x="230" y="236" class="b" font-size="13" fill="#2E6F9E" text-anchor="start">← 第 4 群</text><text x="560" y="120" class="b" font-size="14" fill="#2B3945" text-anchor="start">要做兩件事：</text><text x="560" y="150" font-size="13" fill="#2B3945" text-anchor="start">① 每群挑一個數，</text><text x="560" y="172" font-size="13" fill="#2B3945" text-anchor="start">　 讓總和 S 最大</text><text x="560" y="202" font-size="13" fill="#2B3945" text-anchor="start">② 挑出的數中，</text><text x="560" y="224" font-size="13" fill="#2B3945" text-anchor="start">　 哪些能整除 S？</text></svg><figcaption>先把輸入格式和「要做的兩件事」標出來。</figcaption></figure><div class="tw"><table><tr><th>三步驟</th><th>c295 的答案</th></tr><tr><td>① 輸入</td><td>第一行 N、M；接下來 N 行，每行 M 個整數</td></tr><tr><td>② 變數</td><td>每一群挑出的數（串列 best）、總和 S</td></tr><tr><td>③ 輸出</td><td>兩行：S；能整除 S 的數（或 -1）</td></tr></table></div></div><div class="tbox"><h4>教師提示</h4><ul><li>請學生先用自己的話說出「要做哪兩件事」。</li></ul></div><div class="foot">中級題很長：讀題時，把「要做的事」一條一條寫下來。</div><div class="folio">第<b>七</b>頁</div></article>
+
+<article class="paper" data-folio="八" style="--accent:#2E6F9E;--tint:#E4EDF4"><div class="side"><span>逐</span><span>列</span></div><div class="eyebrow">例題 · 步驟 2 · 想法</div><h1>每一群要挑哪一個？</h1><div class="body"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 276" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#3F9A63"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#B7282E"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#2E6F9E"/></marker></defs><text x="380" y="22" class="b" font-size="15" fill="#2B3945" text-anchor="middle">每一群挑哪一個？比較兩種挑法</text><text x="180" y="52" class="b" font-size="14" fill="#5E7686" text-anchor="middle">隨便挑</text><rect x="60" y="64" width="44" height="34" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="82.0" y="86.04" class="b m" font-size="14" fill="#2B3945" text-anchor="middle">3</text><rect x="110" y="64" width="44" height="34" rx="6" fill="#5E7686" stroke="#5E7686" stroke-width="2"/><text x="132.0" y="86.04" class="b m" font-size="14" fill="#fff" text-anchor="middle">1</text><rect x="160" y="64" width="44" height="34" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="182.0" y="86.04" class="b m" font-size="14" fill="#2B3945" text-anchor="middle">2</text><rect x="60" y="104" width="44" height="34" rx="6" fill="#5E7686" stroke="#5E7686" stroke-width="2"/><text x="82.0" y="126.04" class="b m" font-size="14" fill="#fff" text-anchor="middle">2</text><rect x="110" y="104" width="44" height="34" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="132.0" y="126.04" class="b m" font-size="14" fill="#2B3945" text-anchor="middle">5</text><rect x="160" y="104" width="44" height="34" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="182.0" y="126.04" class="b m" font-size="14" fill="#2B3945" text-anchor="middle">4</text><rect x="60" y="144" width="44" height="34" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="82.0" y="166.04" class="b m" font-size="14" fill="#2B3945" text-anchor="middle">7</text><rect x="110" y="144" width="44" height="34" rx="6" fill="#5E7686" stroke="#5E7686" stroke-width="2"/><text x="132.0" y="166.04" class="b m" font-size="14" fill="#fff" text-anchor="middle">6</text><rect x="160" y="144" width="44" height="34" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="182.0" y="166.04" class="b m" font-size="14" fill="#2B3945" text-anchor="middle">1</text><rect x="60" y="184" width="44" height="34" rx="6" fill="#5E7686" stroke="#5E7686" stroke-width="2"/><text x="82.0" y="206.04" class="b m" font-size="14" fill="#fff" text-anchor="middle">2</text><rect x="110" y="184" width="44" height="34" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="132.0" y="206.04" class="b m" font-size="14" fill="#2B3945" text-anchor="middle">2</text><rect x="160" y="184" width="44" height="34" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="182.0" y="206.04" class="b m" font-size="14" fill="#2B3945" text-anchor="middle">5</text><text x="280" y="230" class="b m" font-size="14" fill="#5E7686" text-anchor="middle">S = 1 + 2 + 6 + 2 = 11</text><text x="540" y="52" class="b" font-size="14" fill="#2E6F9E" text-anchor="middle">每群都挑最大</text><rect x="420" y="64" width="44" height="34" rx="6" fill="#2E6F9E" stroke="#2E6F9E" stroke-width="2"/><text x="442.0" y="86.04" class="b m" font-size="14" fill="#fff" text-anchor="middle">3</text><rect x="470" y="64" width="44" height="34" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="492.0" y="86.04" class="b m" font-size="14" fill="#2B3945" text-anchor="middle">1</text><rect x="520" y="64" width="44" height="34" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="542.0" y="86.04" class="b m" font-size="14" fill="#2B3945" text-anchor="middle">2</text><rect x="420" y="104" width="44" height="34" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="442.0" y="126.04" class="b m" font-size="14" fill="#2B3945" text-anchor="middle">2</text><rect x="470" y="104" width="44" height="34" rx="6" fill="#2E6F9E" stroke="#2E6F9E" stroke-width="2"/><text x="492.0" y="126.04" class="b m" font-size="14" fill="#fff" text-anchor="middle">5</text><rect x="520" y="104" width="44" height="34" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="542.0" y="126.04" class="b m" font-size="14" fill="#2B3945" text-anchor="middle">4</text><rect x="420" y="144" width="44" height="34" rx="6" fill="#2E6F9E" stroke="#2E6F9E" stroke-width="2"/><text x="442.0" y="166.04" class="b m" font-size="14" fill="#fff" text-anchor="middle">7</text><rect x="470" y="144" width="44" height="34" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="492.0" y="166.04" class="b m" font-size="14" fill="#2B3945" text-anchor="middle">6</text><rect x="520" y="144" width="44" height="34" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="542.0" y="166.04" class="b m" font-size="14" fill="#2B3945" text-anchor="middle">1</text><rect x="420" y="184" width="44" height="34" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="442.0" y="206.04" class="b m" font-size="14" fill="#2B3945" text-anchor="middle">2</text><rect x="470" y="184" width="44" height="34" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="492.0" y="206.04" class="b m" font-size="14" fill="#2B3945" text-anchor="middle">2</text><rect x="520" y="184" width="44" height="34" rx="6" fill="#2E6F9E" stroke="#2E6F9E" stroke-width="2"/><text x="542.0" y="206.04" class="b m" font-size="14" fill="#fff" text-anchor="middle">5</text><text x="640" y="230" class="b m" font-size="14" fill="#2E6F9E" text-anchor="middle">S = 3 + 5 + 7 + 5 = 20</text><text x="380" y="262" class="b" font-size="13" fill="#2E6F9E" text-anchor="middle">各群是分開挑的，每一群挑最大的，加起來才會最大</text></svg><figcaption>同樣的四群，挑法不同，S 就不同。</figcaption></figure><ul class="items"><li>每一群是<b>分開挑</b>的，彼此不影響。</li><li>所以每一群都挑<b>最大值</b>，加起來的 S 就是最大的。</li><li>挑完之後，那一群的其他數字就<b>不需要了</b>——不必把整個表格存起來。</li></ul></div><div class="foot">先想清楚「怎麼挑」，程式就只剩下「每一列取 max」。</div><div class="folio">第<b>八</b>頁</div></article>
+
+<article class="paper" data-folio="九" style="--accent:#2E6F9E;--tint:#E4EDF4"><div class="side"><span>逐</span><span>列</span></div><div class="eyebrow">例題 · 步驟 3 · 逐列處理</div><h1>每讀一列，就存下最大值</h1><div class="body"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 252" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#3F9A63"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#B7282E"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#2E6F9E"/></marker></defs><text x="380" y="22" class="b" font-size="15" fill="#2B3945" text-anchor="middle">逐列處理：每讀一列，就把那一列的最大值加進 best</text><rect x="70" y="40" width="100" height="36" rx="0" fill="#E4EDF4" stroke="#C4D6DE" stroke-width="1"/><text x="120.0" y="63.760000000000005" class="b" font-size="14" fill="#2E6F9E" text-anchor="middle">第幾圈</text><rect x="170" y="40" width="170" height="36" rx="0" fill="#E4EDF4" stroke="#C4D6DE" stroke-width="1"/><text x="255.0" y="63.760000000000005" class="b" font-size="14" fill="#2E6F9E" text-anchor="middle">讀進的 row</text><rect x="340" y="40" width="120" height="36" rx="0" fill="#E4EDF4" stroke="#C4D6DE" stroke-width="1"/><text x="400.0" y="63.760000000000005" class="b" font-size="14" fill="#2E6F9E" text-anchor="middle">max(row)</text><rect x="460" y="40" width="220" height="36" rx="0" fill="#E4EDF4" stroke="#C4D6DE" stroke-width="1"/><text x="570.0" y="63.760000000000005" class="b" font-size="14" fill="#2E6F9E" text-anchor="middle">best 變成</text><rect x="70" y="76" width="100" height="36" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="120.0" y="99.76" class="m" font-size="14" fill="#2B3945" text-anchor="middle">1</text><rect x="170" y="76" width="170" height="36" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="255.0" y="99.76" class="m" font-size="14" fill="#2B3945" text-anchor="middle">[3, 1, 2]</text><rect x="340" y="76" width="120" height="36" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="400.0" y="99.76" class="m" font-size="14" fill="#2B3945" text-anchor="middle">3</text><rect x="460" y="76" width="220" height="36" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="570.0" y="99.76" class="m" font-size="14" fill="#2B3945" text-anchor="middle">[3]</text><rect x="70" y="112" width="100" height="36" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="120.0" y="135.76" class="m" font-size="14" fill="#2B3945" text-anchor="middle">2</text><rect x="170" y="112" width="170" height="36" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="255.0" y="135.76" class="m" font-size="14" fill="#2B3945" text-anchor="middle">[2, 5, 4]</text><rect x="340" y="112" width="120" height="36" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="400.0" y="135.76" class="m" font-size="14" fill="#2B3945" text-anchor="middle">5</text><rect x="460" y="112" width="220" height="36" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="570.0" y="135.76" class="m" font-size="14" fill="#2B3945" text-anchor="middle">[3, 5]</text><rect x="70" y="148" width="100" height="36" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="120.0" y="171.76" class="m" font-size="14" fill="#2B3945" text-anchor="middle">3</text><rect x="170" y="148" width="170" height="36" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="255.0" y="171.76" class="m" font-size="14" fill="#2B3945" text-anchor="middle">[7, 6, 1]</text><rect x="340" y="148" width="120" height="36" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="400.0" y="171.76" class="m" font-size="14" fill="#2B3945" text-anchor="middle">7</text><rect x="460" y="148" width="220" height="36" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="570.0" y="171.76" class="m" font-size="14" fill="#2B3945" text-anchor="middle">[3, 5, 7]</text><rect x="70" y="184" width="100" height="36" rx="0" fill="#E9F3ED" stroke="#C4D6DE" stroke-width="1"/><text x="120.0" y="207.76" class="b m" font-size="14" fill="#2B3945" text-anchor="middle">4</text><rect x="170" y="184" width="170" height="36" rx="0" fill="#E9F3ED" stroke="#C4D6DE" stroke-width="1"/><text x="255.0" y="207.76" class="b m" font-size="14" fill="#2B3945" text-anchor="middle">[2, 2, 5]</text><rect x="340" y="184" width="120" height="36" rx="0" fill="#E9F3ED" stroke="#C4D6DE" stroke-width="1"/><text x="400.0" y="207.76" class="b m" font-size="14" fill="#2B3945" text-anchor="middle">5</text><rect x="460" y="184" width="220" height="36" rx="0" fill="#E9F3ED" stroke="#C4D6DE" stroke-width="1"/><text x="570.0" y="207.76" class="b m" font-size="14" fill="#2B3945" text-anchor="middle">[3, 5, 7, 5]</text><text x="380" y="238" class="b m" font-size="14" fill="#2E6F9E" text-anchor="middle">迴圈結束後：S = sum(best) = 20</text></svg><figcaption>best 一圈一圈長大，四圈之後就有四個最大值。</figcaption></figure><div class="code" data-code="best = []
+for row in [[3, 1, 2], [2, 5, 4], [7, 6, 1], [2, 2, 5]]:
+    best.append(max(row))
+    print(row, &quot;→ best =&quot;, best)
+print(&quot;S =&quot;, sum(best))"><div class="c-label">把每一圈印出來看看</div><button class="copy" type="button">複製</button><pre class="c-src">best = []
+<span class="c-kw">for</span> row <span class="c-kw">in</span> [[<span class="c-num">3</span>, <span class="c-num">1</span>, <span class="c-num">2</span>], [<span class="c-num">2</span>, <span class="c-num">5</span>, <span class="c-num">4</span>], [<span class="c-num">7</span>, <span class="c-num">6</span>, <span class="c-num">1</span>], [<span class="c-num">2</span>, <span class="c-num">2</span>, <span class="c-num">5</span>]]:
+    best.append(<span class="c-fn">max</span>(row))
+    <span class="c-fn">print</span>(row, <span class="c-str">&quot;→ best =&quot;</span>, best)
+<span class="c-fn">print</span>(<span class="c-str">&quot;S =&quot;</span>, <span class="c-fn">sum</span>(best))</pre><pre class="c-out">[3, 1, 2] → best = [3]
+[2, 5, 4] → best = [3, 5]
+[7, 6, 1] → best = [3, 5, 7]
+[2, 2, 5] → best = [3, 5, 7, 5]
+S = 20</pre></div><div class="quiz"><h4>小試身手</h4><ol><li>如果只想要 S，需要 best 這個串列嗎？<details><summary>看答案</summary>只要 S 的話不用，可以直接加總；但第二件事要用到每一群挑的數，所以要存起來</details></li></ol></div></div><div class="foot">逐列處理：<b>讀一列 → 處理一列 → 存下需要的結果</b>。</div><div class="folio">第<b>九</b>頁</div></article>
+
+<article class="paper" data-folio="十" style="--accent:#2E6F9E;--tint:#E4EDF4"><div class="side"><span>逐</span><span>列</span></div><div class="eyebrow">例題 · 步驟 4 · 整除</div><h1>能整除 S 的數，依序留下</h1><div class="body"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 222" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#3F9A63"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#B7282E"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#2E6F9E"/></marker></defs><text x="380" y="22" class="b" font-size="15" fill="#2B3945" text-anchor="middle">第二件事：依序檢查 best 中每個數，能整除 S 的留下</text><rect x="90" y="50" width="70" height="42" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="125.0" y="77.12" class="b m" font-size="17" fill="#2B3945" text-anchor="middle">3</text><text x="125" y="118" class="m" font-size="12.5" fill="#5E7686" text-anchor="middle">20 % 3 = 2</text><text x="125" y="146" class="b" font-size="15" fill="#B7282E" text-anchor="middle">✗</text><rect x="200" y="50" width="70" height="42" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="235.0" y="77.12" class="b m" font-size="17" fill="#2B3945" text-anchor="middle">5</text><text x="235" y="118" class="b m" font-size="12.5" fill="#3F9A63" text-anchor="middle">20 % 5 = 0</text><path d="M235 128 L235 160" stroke="#3F9A63" stroke-width="2" fill="none" marker-end="url(#ag)"/><rect x="310" y="50" width="70" height="42" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="345.0" y="77.12" class="b m" font-size="17" fill="#2B3945" text-anchor="middle">7</text><text x="345" y="118" class="m" font-size="12.5" fill="#5E7686" text-anchor="middle">20 % 7 = 6</text><text x="345" y="146" class="b" font-size="15" fill="#B7282E" text-anchor="middle">✗</text><rect x="420" y="50" width="70" height="42" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="455.0" y="77.12" class="b m" font-size="17" fill="#2B3945" text-anchor="middle">5</text><text x="455" y="118" class="b m" font-size="12.5" fill="#3F9A63" text-anchor="middle">20 % 5 = 0</text><path d="M455 128 L455 160" stroke="#3F9A63" stroke-width="2" fill="none" marker-end="url(#ag)"/><text x="560" y="70" class="b m" font-size="15" fill="#2B3945" text-anchor="start">S = 20</text><rect x="90" y="164" width="400" height="42" rx="6" fill="#E9F3ED" stroke="#3F9A63" stroke-width="2"/><text x="110" y="191" class="b m" font-size="14" fill="#3F9A63" text-anchor="start">out = [5, 5]  → 輸出「5 5」</text><rect x="520" y="140" width="210" height="68" rx="6" fill="#F7E6E6" stroke="#B7282E" stroke-width="1.5"/><text x="625" y="166" class="b" font-size="13" fill="#B7282E" text-anchor="middle">如果 out 是空的</text><text x="625" y="190" class="b m" font-size="13" fill="#B7282E" text-anchor="middle">→ 輸出 -1</text></svg><figcaption>「能整除」：S 除以 x 的餘數是 0。</figcaption></figure><div class="code" data-code="best = [3, 5, 7, 5]
+S = sum(best)
+out = []
+for x in best:
+    if S % x == 0:          # 能整除 S 的才留下
+        out.append(x)
+print(out)
+if out:
+    print(*out)
+else:
+    print(-1)"><div class="c-label">篩選並輸出</div><button class="copy" type="button">複製</button><pre class="c-src">best = [<span class="c-num">3</span>, <span class="c-num">5</span>, <span class="c-num">7</span>, <span class="c-num">5</span>]
+S = <span class="c-fn">sum</span>(best)
+out = []
+<span class="c-kw">for</span> x <span class="c-kw">in</span> best:
+    <span class="c-kw">if</span> S % x == <span class="c-num">0</span>:          <span class="c-com"># 能整除 S 的才留下</span>
+        out.append(x)
+<span class="c-fn">print</span>(out)
+<span class="c-kw">if</span> out:
+    <span class="c-fn">print</span>(*out)
+<span class="c-kw">else</span>:
+    <span class="c-fn">print</span>(-<span class="c-num">1</span>)</pre><pre class="c-out">[5, 5]
+5 5</pre></div><ul class="items"><li>先準備空串列 <code>out = []</code>，用迴圈逐一檢查，符合條件的才 <code>append</code>：<b>順序不變</b>。</li><li>要先算出 S 才能判斷，所以這一步一定在迴圈結束之後。</li></ul></div><div class="foot">別忘了「一個都沒有」的情況：輸出 -1。</div><div class="folio">第<b>十</b>頁</div></article>
+
+<article class="paper" data-folio="十一" style="--accent:#2E6F9E;--tint:#E4EDF4"><div class="side"><span>逐</span><span>列</span></div><div class="eyebrow">例題 · 示範程式 · 10 分鐘</div><h1>c295 示範：存下每一列的結果</h1><div class="body"><div class="code" data-code="n, m = map(int, input().split())
+best = []                                   # 每一群的最大值
+for _ in range(n):
+    row = list(map(int, input().split()))
+    best.append(max(row))                   # 逐列處理：每一列取最大
+s = sum(best)
+print(s)
+out = []
+for x in best:                              # 能整除 S 的，依原本順序
+    if s % x == 0:
+        out.append(x)
+if out:
+    print(*out)
+else:
+    print(-1)"><div class="c-label">c295 完整解</div><button class="copy" type="button">複製</button><pre class="c-src">n, m = <span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())
+best = []                                   <span class="c-com"># 每一群的最大值</span>
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(n):
+    row = <span class="c-fn">list</span>(<span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split()))
+    best.append(<span class="c-fn">max</span>(row))                   <span class="c-com"># 逐列處理：每一列取最大</span>
+s = <span class="c-fn">sum</span>(best)
+<span class="c-fn">print</span>(s)
+out = []
+<span class="c-kw">for</span> x <span class="c-kw">in</span> best:                              <span class="c-com"># 能整除 S 的，依原本順序</span>
+    <span class="c-kw">if</span> s % x == <span class="c-num">0</span>:
+        out.append(x)
+<span class="c-kw">if</span> out:
+    <span class="c-fn">print</span>(*out)
+<span class="c-kw">else</span>:
+    <span class="c-fn">print</span>(-<span class="c-num">1</span>)</pre><pre class="c-out">輸入：4 3
+3 1 2
+2 5 4
+7 6 1
+2 2 5
+輸出：
+20
+5 5</pre></div><ul class="items"><li>用迴圈逐一檢查 best，能整除 s 的才 <code>append</code> 到 out：順序不變。</li><li>串列是空的時候（一個都沒有）要輸出 -1，用 <code>if out:</code> 判斷。</li></ul><div class="note"><h4>自己試試看</h4><ul><li>Moodle：本題的 VPL 測資 <b>c295</b>（課堂示範用）。</li><li>ZeroJudge：搜尋題號 <b>c295</b>，送出同一份程式。</li></ul></div></div><div class="foot">「逐列處理」不一定要把整個表格存起來：只存需要的結果就好。</div><div class="folio">第<b>十一</b>頁</div></article>
+
+<article class="paper" data-folio="十二" style="--accent:#C8922A;--tint:#F7EEDA"><div class="side"><span>方</span><span>法</span></div><div class="eyebrow">例題 · 方法 · 5 分鐘</div><h1>中級題怎麼寫：照題目模擬</h1><div class="body"><p class="tx">中級題考的不是效率，而是<b>看懂題目</b>，再把題目描述的過程<b>一步一步寫成程式</b>。資料範圍都在適當的大小，照著題意做就夠了。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 176" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker></defs><text x="380" y="22" class="b" font-size="15" fill="#2B3945" text-anchor="middle">中級題的解題流程：把題目的模擬過程，忠實地寫成程式</text><rect x="20" y="40" width="124" height="44" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="82" y="68" class="b" font-size="15" fill="#2B3945" text-anchor="middle">1. 讀題</text><text x="82" y="108" font-size="13" fill="#5E7686" text-anchor="middle">找出「狀態」</text><text x="82" y="128" font-size="13" fill="#5E7686" text-anchor="middle">要記錄哪些東西</text><line x1="146" y1="62" x2="166" y2="62" stroke="#5E7686" stroke-width="2" marker-end="url(#as)"/><rect x="168" y="40" width="124" height="44" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="230" y="68" class="b" font-size="15" fill="#2B3945" text-anchor="middle">2. 手算</text><text x="230" y="108" font-size="13" fill="#5E7686" text-anchor="middle">用範例走一次</text><text x="230" y="128" font-size="13" fill="#5E7686" text-anchor="middle">畫表格或圖</text><line x1="294" y1="62" x2="314" y2="62" stroke="#5E7686" stroke-width="2" marker-end="url(#as)"/><rect x="316" y="40" width="124" height="44" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="378" y="68" class="b" font-size="15" fill="#2B3945" text-anchor="middle">3. 拆動作</text><text x="378" y="108" font-size="13" fill="#5E7686" text-anchor="middle">每一回合</text><text x="378" y="128" font-size="13" fill="#5E7686" text-anchor="middle">做哪幾件事、順序</text><line x1="442" y1="62" x2="462" y2="62" stroke="#5E7686" stroke-width="2" marker-end="url(#as)"/><rect x="464" y="40" width="124" height="44" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="526" y="68" class="b" font-size="15" fill="#2B3945" text-anchor="middle">4. 寫程式</text><text x="526" y="108" font-size="13" fill="#5E7686" text-anchor="middle">一個動作</text><text x="526" y="128" font-size="13" fill="#5E7686" text-anchor="middle">對應一段程式</text><line x1="590" y1="62" x2="610" y2="62" stroke="#5E7686" stroke-width="2" marker-end="url(#as)"/><rect x="612" y="40" width="124" height="44" rx="6" fill="#E2F0EB" stroke="#3F9A63" stroke-width="2"/><text x="674" y="68" class="b" font-size="15" fill="#2B3945" text-anchor="middle">5. 對照</text><text x="674" y="108" font-size="13" fill="#5E7686" text-anchor="middle">印出中間狀態</text><text x="674" y="128" font-size="13" fill="#5E7686" text-anchor="middle">和手算比較</text><text x="380" y="162" class="b" font-size="13" fill="#C8922A" text-anchor="middle">資料範圍都不大：不用想加速，照題目一步一步做就能拿滿分</text></svg><figcaption>每一題都照這五步走；卡住的時候，回到第 2 步「手算」。</figcaption></figure><div class="note"><h4>三個習慣</h4><ul><li><b>先手算再寫程式</b>：手算時發現的細節（順序、邊界、同時發生）就是程式要處理的地方。</li><li><b>變數名稱跟著題目走</b>：題目叫「骰子」「城市」，程式也用 dice、city，對照起來比較不會錯。</li><li><b>邊寫邊印</b>：每寫完一個動作就印出狀態，和手算比對；確定對了再往下寫。</li></ul></div></div><div class="tbox"><h4>教師提示</h4><ul><li>之後每一題的步驟頁都對應這五步，可以在講解時指出「現在在第幾步」。</li></ul></div><div class="folio">第<b>十二</b>頁</div></article>
+
+<article class="paper" data-folio="十三" style="--accent:#3F9A63;--tint:#E2F0EB"><div class="side"><span>除</span><span>錯</span></div><div class="eyebrow">例題 · 除錯 · 5 分鐘</div><h1>c295：印出每一列的結果</h1><div class="body"><p class="tx">寫到一半時，在迴圈裡印出「這一列」與「目前的 best」，就能確認每一步都和手算一樣。</p><div class="code" data-code="n, m = map(int, input().split())
+best = []
+for _ in range(n):
+    row = list(map(int, input().split()))
+    best.append(max(row))
+    print(&#x27;除錯：&#x27;, row, &#x27;→ best =&#x27;, best)
+s = sum(best)
+print(&#x27;除錯：S =&#x27;, s)"><div class="c-label">加上除錯輸出（交卷前刪掉）</div><button class="copy" type="button">複製</button><pre class="c-src">n, m = <span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())
+best = []
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(n):
+    row = <span class="c-fn">list</span>(<span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split()))
+    best.append(<span class="c-fn">max</span>(row))
+    <span class="c-fn">print</span>(<span class="c-str">'除錯：'</span>, row, <span class="c-str">'→ best ='</span>, best)
+s = <span class="c-fn">sum</span>(best)
+<span class="c-fn">print</span>(<span class="c-str">'除錯：S ='</span>, s)</pre><pre class="c-out">輸入：4 3
+3 1 2
+2 5 4
+7 6 1
+2 2 5
+輸出：
+除錯： [3, 1, 2] → best = [3]
+除錯： [2, 5, 4] → best = [3, 5]
+除錯： [7, 6, 1] → best = [3, 5, 7]
+除錯： [2, 2, 5] → best = [3, 5, 7, 5]
+除錯：S = 20</pre></div><div class="note"><h4>對照手算</h4><ul><li>手算：每一列的最大值是 3、5、7、5，S = 20。</li><li>印出來的 best 一列一列變長，最後是 [3, 5, 7, 5]，和手算相同 → 前半部正確，再往下寫整除的部分。</li></ul></div></div><div class="foot">除錯用的 print 交卷前一定要刪掉或改成註解，否則輸出會多出內容而答錯。</div><div class="folio">第<b>十三</b>頁</div></article>
+
+<article class="paper" data-folio="十四" style="--accent:#2E6F9E;--tint:#E4EDF4"><div class="side"><span>練</span><span>①</span></div><div class="eyebrow">練習</div><h1>成績總表</h1><div class="drill-time"><b>37</b><span class="u">分鐘</span><span class="t"><b>練習①</b><br>對應作業：apcs_m1_01.html</span></div><div class="body"><div class="dsec"><h4>要做什麼</h4><ol class="steps"><li>打開 <b>apcs_m1_01.html</b>，讀入 n 位同學、m 科的成績表。</li><li>先輸出每位同學（每一列）的總分。</li><li>再輸出每一科（每一行）的最高分，送 VPL 評測。</li></ol></div><div class="code" data-code="n, m = map(int, input().split())
+g = []
+for _ in range(n):
+    g.append(list(map(int, input().split())))
+# 想想：每一列的總和怎麼算？每一行要怎麼「一行一行」取出來？"><div class="c-label">起手式（接下去自己寫）</div><button class="copy" type="button">複製</button><pre class="c-src">n, m = <span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())
+g = []
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(n):
+    g.append(<span class="c-fn">list</span>(<span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())))
+<span class="c-com"># 想想：每一列的總和怎麼算？每一行要怎麼「一行一行」取出來？</span></pre></div></div><div class="note"><h4>注意</h4><ul><li>先用範例一手算：三位同學的總分、四科的最高分各是多少？</li><li>取出第 j 行：固定 j，讓 i 從 0 走到 n − 1，取 g[i][j]。</li><li>寫完一部分就印出來對照，最後記得刪掉除錯輸出。</li></ul></div><div class="foot">做得快的同學：試試<b>「APCS 中級延伸」</b>的延伸一 b266 矩陣轉換。</div><div class="folio">第<b>十四</b>頁</div></article>
+
+<article class="paper" data-folio="十五" style="--accent:#3F9A63;--tint:#E2F0EB"><div class="side"><span>總</span><span>結</span></div><div class="eyebrow">總結 · 5 分鐘</div><h1>這堂課你會了什麼</h1><div class="body"><div class="tw"><table><tr><th>能力</th><th>一句話記住</th><th>考古題</th></tr><tr><td>一維 → 二維</td><td>g[i] 是一整列、g[i][j] 是一格；每讀一行就 append</td><td>—</td></tr><tr><td>逐列處理</td><td>每讀一列，就把這一列的結果存下來</td><td>c295</td></tr><tr><td>逐行處理</td><td>固定 j，讓 i 走過每一列</td><td>練習①</td></tr><tr><td>解題流程</td><td>讀題 → 手算 → 拆動作 → 寫程式 → 印出對照</td><td>每一題</td></tr></table></div><div class="note"><h4>課後怎麼練</h4><ul><li>完成課堂練習 apcs_m1_01。</li><li>想多學：<b>「APCS 中級延伸」</b>延伸一（b266 翻轉與旋轉），以及本講義的延伸教材 f606。</li><li>下一堂（APCS 中級 2）：方格上的移動。</li></ul></div></div><div class="foot">VPL <b>只有課堂能評測</b>；回家用 IDLE 練習，或直接到 ZeroJudge 送出考古題。</div><div class="folio">第<b>十五</b>頁</div></article>
+
+<article class="paper" data-folio="十六" style="--accent:#7A5BA6;--tint:#EEE8F5"><div class="side"><span>延</span><span>伸</span></div><div class="eyebrow">延伸教材 · 表格計算</div><h1>f606 流量</h1><div class="body"><p class="tx"><b>題意</b>：n 台伺服器、m 個城市，已知每台伺服器到每個城市的流量。每個<b>方案</b>指定每台伺服器放在哪個城市；先算出「城市到城市」的總流量，再依規則算出費用。輸出所有方案中最小的費用。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 186" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#3F9A63"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#B7282E"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#2E6F9E"/></marker></defs><text x="380" y="22" class="b" font-size="15" fill="#2B3945" text-anchor="middle">f606：先算「城市到城市」的總流量表，再依規則算費用</text><rect x="60" y="44" width="110" height="34" rx="0" fill="#E4EDF4" stroke="#C4D6DE" stroke-width="1"/><text x="115.0" y="66.44" class="b" font-size="13" fill="#2E6F9E" text-anchor="middle"></text><rect x="170" y="44" width="120" height="34" rx="0" fill="#E4EDF4" stroke="#C4D6DE" stroke-width="1"/><text x="230.0" y="66.44" class="b" font-size="13" fill="#2E6F9E" text-anchor="middle">到城市 0</text><rect x="290" y="44" width="120" height="34" rx="0" fill="#E4EDF4" stroke="#C4D6DE" stroke-width="1"/><text x="350.0" y="66.44" class="b" font-size="13" fill="#2E6F9E" text-anchor="middle">到城市 1</text><rect x="60" y="78" width="110" height="34" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="115.0" y="100.44" class="m" font-size="13" fill="#2B3945" text-anchor="middle">城市 0</text><rect x="170" y="78" width="120" height="34" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="230.0" y="100.44" class="m" font-size="13" fill="#2B3945" text-anchor="middle">120</text><rect x="290" y="78" width="120" height="34" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="350.0" y="100.44" class="m" font-size="13" fill="#2B3945" text-anchor="middle">1500</text><rect x="60" y="112" width="110" height="34" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="115.0" y="134.44" class="m" font-size="13" fill="#2B3945" text-anchor="middle">城市 1</text><rect x="170" y="112" width="120" height="34" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="230.0" y="134.44" class="m" font-size="13" fill="#2B3945" text-anchor="middle">300</text><rect x="290" y="112" width="120" height="34" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="350.0" y="134.44" class="m" font-size="13" fill="#2B3945" text-anchor="middle">80</text><text x="440" y="70" font-size="13" fill="#2B3945" text-anchor="start">同一個城市：流量 × 1</text><text x="440" y="100" font-size="13" fill="#2B3945" text-anchor="start">1000 以內：流量 × 3</text><text x="440" y="130" font-size="13" fill="#2B3945" text-anchor="start">超過 1000：3000 ＋ 超過的部分 × 2</text><text x="380" y="172" class="b" font-size="13" fill="#7A5BA6" text-anchor="middle">每一個方案都算一次費用，輸出最小的</text></svg><figcaption>關鍵是先累加出城市到城市的總流量表。</figcaption></figure><ul class="items"><li><code>flow[city[i]][j] += q[i][j]</code>：伺服器 i 放在 city[i]，它送往城市 j 的流量都算在這兩個城市之間。</li><li>費用規則要照「總流量」算，所以一定要先加總完再計算。</li></ul><p class="tx" style="color:#5E7686">建議：先到 ZeroJudge 自己寫寫看，卡住了再看參考程式。</p><div class="code" data-code="n, m, k = map(int, input().split())
+q = []                                      # q[i][j]：伺服器 i 到城市 j 的流量
+for _ in range(n):
+    q.append(list(map(int, input().split())))
+best = None
+for _ in range(k):
+    city = list(map(int, input().split()))       # 每台伺服器放在哪個城市
+    flow = []                               # 城市到城市的總流量
+    for _ in range(m):
+        flow.append([0] * m)
+    for i in range(n):
+        for j in range(m):
+            flow[city[i]][j] += q[i][j]
+    cost = 0
+    for a in range(m):
+        for b in range(m):
+            f = flow[a][b]
+            if a == b:
+                cost += f
+            elif f &lt;= 1000:
+                cost += f * 3
+            else:
+                cost += 3000 + (f - 1000) * 2
+    if best is None or cost &lt; best:
+        best = cost
+print(best)"><div class="c-label">f606 參考程式</div><button class="copy" type="button">複製</button><pre class="c-src">n, m, k = <span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())
+q = []                                      <span class="c-com"># q[i][j]：伺服器 i 到城市 j 的流量</span>
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(n):
+    q.append(<span class="c-fn">list</span>(<span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())))
+best = <span class="c-kw">None</span>
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(k):
+    city = <span class="c-fn">list</span>(<span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split()))       <span class="c-com"># 每台伺服器放在哪個城市</span>
+    flow = []                               <span class="c-com"># 城市到城市的總流量</span>
+    <span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(m):
+        flow.append([<span class="c-num">0</span>] * m)
+    <span class="c-kw">for</span> i <span class="c-kw">in</span> <span class="c-fn">range</span>(n):
+        <span class="c-kw">for</span> j <span class="c-kw">in</span> <span class="c-fn">range</span>(m):
+            flow[city[i]][j] += q[i][j]
+    cost = <span class="c-num">0</span>
+    <span class="c-kw">for</span> a <span class="c-kw">in</span> <span class="c-fn">range</span>(m):
+        <span class="c-kw">for</span> b <span class="c-kw">in</span> <span class="c-fn">range</span>(m):
+            f = flow[a][b]
+            <span class="c-kw">if</span> a == b:
+                cost += f
+            <span class="c-kw">elif</span> f &lt;= <span class="c-num">1000</span>:
+                cost += f * <span class="c-num">3</span>
+            <span class="c-kw">else</span>:
+                cost += <span class="c-num">3000</span> + (f - <span class="c-num">1000</span>) * <span class="c-num">2</span>
+    <span class="c-kw">if</span> best <span class="c-kw">is</span> <span class="c-kw">None</span> <span class="c-kw">or</span> cost &lt; best:
+        best = cost
+<span class="c-fn">print</span>(best)</pre><pre class="c-out">輸入：2 2 2
+100 1200
+50 30
+0 1
+1 1
+輸出：
+1680</pre></div></div><div class="foot">ZeroJudge 題號 <b>f606</b>。</div><div class="folio">第<b>十六</b>頁</div></article>
+
+<article class="paper" data-folio="十七" style="--accent:#7A5BA6;--tint:#EEE8F5"><div class="side"><span>延</span><span>伸</span></div><div class="eyebrow">延伸教材 · 自我挑戰</div><h1>更多二維陣列題</h1><div class="body"><p class="tx">下列歷屆第二題都用到這堂課的二維基礎；其中「移動」與「同時更新」的題目，會在中級 2、中級 3 介紹。</p><div class="tw"><table><tr><th>題號</th><th>題目</th><th>用到的能力</th></tr><tr><td>h027</td><td>矩陣總和（APCS 202001-2）</td><td>逐列、逐行處理</td></tr><tr><td>j123</td><td>運貨站（APCS 202210-2）</td><td>二維索引、放置判斷</td></tr><tr><td>k732</td><td>特殊位置（APCS 202306-2）</td><td>周圍範圍（中級 2）</td></tr><tr><td>o077</td><td>電子畫布（APCS 202406-2）</td><td>範圍更新（中級 2）</td></tr></table></div><div class="note"><h4>怎麼練</h4><ul><li>到 ZeroJudge 用題號搜尋。</li><li>先用範例手算一次，寫出「每一回合要做的事」，再寫程式。</li></ul></div></div><div class="foot">寫完一題，記下它用到的能力。</div><div class="folio">第<b>十七</b>頁</div></article></main>
+<aside class="rail">
+  <button class="rail-btn" id="menu" aria-label="開啟大綱" title="大綱">☰</button>
+  <div class="pager">
+    <button id="prev" aria-label="上一頁" title="上一頁">▲</button>
+    <span class="pos" id="pos"></span>
+    <button id="next" aria-label="下一頁" title="下一頁">▼</button>
+  </div>
+  <button class="rail-btn" id="print" aria-label="列印" title="列印">⎙</button>
+</aside>
+<script>
+const papers=[...document.querySelectorAll('.paper')];
+const tocItems=[...document.querySelectorAll('.toc li')];
+const pos=document.getElementById('pos');
+const prev=document.getElementById('prev'), next=document.getElementById('next');
+const toc=document.getElementById('toc'), scrim=document.getElementById('scrim');
+const HAN=papers.map(p=>p.dataset.folio), LAST=HAN[HAN.length-1];
+let i=0;
+function mark(n){
+  i=Math.max(0,Math.min(papers.length-1,n));
+  papers.forEach((p,k)=>p.classList.toggle('cur',k===i));
+  tocItems.forEach((t,k)=>t.classList.toggle('cur',k===i));
+  pos.innerHTML='<b>'+HAN[i]+'</b><s></s><i>'+LAST+'</i>';
+  prev.disabled=i===0; next.disabled=i===papers.length-1;
+}
+function go(n){
+  n=Math.max(0,Math.min(papers.length-1,n));
+  papers[n].scrollIntoView({behavior:'smooth',block:'start'});
+  history.replaceState(null,'','#p'+(n+1));
+  mark(n);
+}
+function openToc(o){toc.classList.toggle('on',o);scrim.classList.toggle('on',o);}
+prev.onclick=()=>go(i-1); next.onclick=()=>go(i+1);
+document.getElementById('menu').onclick=()=>openToc(true);
+document.getElementById('close').onclick=()=>openToc(false);
+scrim.onclick=()=>openToc(false);
+tocItems.forEach((t,k)=>{t.onclick=()=>{go(k);openToc(false);};
+  t.tabIndex=0;t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t.click();}};});
+document.getElementById('print').onclick=()=>window.print();
+addEventListener('keydown',e=>{
+  if(e.target.classList&&e.target.classList.contains('copy'))return;
+  if(e.key==='PageDown'){e.preventDefault();go(i+1);}
+  else if(e.key==='PageUp'){e.preventDefault();go(i-1);}
+  else if(e.key==='ArrowRight'){e.preventDefault();go(i+1);}
+  else if(e.key==='ArrowLeft'){e.preventDefault();go(i-1);}
+  else if(e.key==='Escape')openToc(false);
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(papers.length-1);}
+});
+// 捲動時更新目前頁
+let ticking=false;
+function onScroll(){
+  if(ticking)return; ticking=true;
+  requestAnimationFrame(()=>{
+    const mid=innerHeight*0.35;
+    let best=0,bd=Infinity;
+    papers.forEach((p,k)=>{
+      const r=p.getBoundingClientRect();
+      const d=Math.abs(r.top-mid);
+      if(r.bottom>0&&d<bd){bd=d;best=k;}
+    });
+    mark(best); ticking=false;
+  });
+}
+addEventListener('scroll',onScroll,{passive:true});
+const h=parseInt((location.hash||'').replace('#p',''),10);
+if(!isNaN(h)&&h>=1){papers[h-1].scrollIntoView({block:'start'});mark(h-1);}else{mark(0);}
+</script>
+<script id="copyfix">
+(function(){
+  function fallback(text){
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    ta.remove();return ok;
+  }
+  function done(btn,ok){var t=btn.dataset.label||btn.textContent;btn.dataset.label=t;
+    btn.textContent=ok?'已複製':'請手動選取';setTimeout(function(){btn.textContent=t;},1500);}
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest&&e.target.closest('.copy');if(!btn)return;
+    var box=btn.closest('[data-code]');var pre=btn.parentElement.querySelector('pre');
+    var text=box?box.dataset.code:(pre?pre.innerText:'');
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){done(btn,true);},function(){done(btn,fallback(text));});
+    }else{done(btn,fallback(text));}
+  });
+})();
+</script></body>
+</html>

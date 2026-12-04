@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APCS 中級 2｜課堂講義</title>
+<style>
+:root{
+  --paper:#FCFBF8;--field:#E7EDF0;--ink:#2B3945;--sub:#5E7686;--pale:#C4D6DE;
+  --soft:#E6EEF2;--rule:#D3DEE4;--akane:#B7282E;
+  --serif:"Noto Serif TC","Songti TC","Source Han Serif TC","Yu Mincho","MS Mincho",serif;
+  --sans:"Noto Sans TC","PingFang TC","Hiragino Sans","Microsoft JhengHei",sans-serif;
+  --mono:"JetBrains Mono","Cascadia Mono","Consolas","Menlo","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--field);color:var(--ink);font-family:var(--sans);
+  padding:2.2rem 0 4rem}
+.stage{--pw:min(92vw, 790px);display:flex;flex-direction:column;
+  align-items:center;gap:1.8rem}
+.paper{display:flex;flex-direction:column;position:relative;width:var(--pw);
+  min-height:22em;height:auto;background:var(--paper);
+  border:1px solid var(--rule);box-shadow:0 1px 2px rgba(43,57,69,.06),0 18px 44px rgba(43,57,69,.14);
+  font-size:clamp(12px, calc(var(--pw)/46), 17px);padding:2.9em 2.6em 3.4em;
+  scroll-margin-top:1.6rem;--accent:var(--sub);--tint:var(--soft)}
+.paper::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:var(--accent)}
+@media (max-width:640px){.stage{--pw:94vw}}
+
+.side{position:absolute;top:2.8em;right:.9em;display:flex;flex-direction:column;align-items:center;
+  font-family:var(--serif);font-size:.88em;color:var(--accent);opacity:.9}
+.side span{line-height:1.42;display:block}
+.side span.dot{font-size:.55em;line-height:2.2;opacity:.7}
+.side::after{content:"";display:block;margin-top:.5em;width:1px;height:3em;background:var(--accent);opacity:.4}
+.folio{position:absolute;bottom:1.1em;right:1.9em;font-family:var(--serif);color:var(--sub);
+  font-size:.74em;letter-spacing:.2em}
+.folio b{font-weight:400;font-size:1.6em;color:var(--ink);margin:0 .18em}
+
+.eyebrow{font-size:.82em;letter-spacing:.4em;color:var(--accent);font-weight:700;
+  padding-bottom:.65em;border-bottom:2px solid var(--accent);margin-right:2.2em}
+h1{font-family:var(--serif);font-size:2em;line-height:1.32;font-weight:700;
+  margin:.55em 1.8em .3em 0;letter-spacing:.03em}
+
+.body{display:flex;flex-direction:column;gap:1.15em}
+figure{margin:0;display:flex;align-items:center;justify-content:center}
+figure img{display:block;width:100%;height:auto}
+
+ul.items{list-style:none;margin:0;padding:0}
+ul.items li{position:relative;padding:.55em 0 .55em 1.5em;font-size:1.02em;line-height:1.75;
+  border-top:1px solid var(--rule)}
+ul.items li:last-child{border-bottom:1px solid var(--rule)}
+ul.items li::before{content:"";position:absolute;left:.1em;top:1.25em;width:.5em;height:.5em;background:var(--accent)}
+ul.items li b{color:var(--accent)}
+
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:.55em 0 .55em 2.2em;
+  font-size:1.02em;line-height:1.65;border-bottom:1px solid var(--rule)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:.62em;width:1.5em;height:1.5em;
+  line-height:1.5em;text-align:center;background:var(--accent);color:var(--paper);
+  font-family:var(--serif);font-size:.85em}
+ol.steps li b{color:var(--accent)}
+
+.foot{margin-top:.7em;background:var(--tint);border-left:5px solid var(--accent);
+  padding:.75em 1em;font-size:1em;line-height:1.65;flex:0 0 auto}
+.foot b{color:var(--accent)}
+.warn{background:var(--akane);color:var(--paper);font-family:var(--serif);font-weight:700;
+  font-size:1.05em;padding:.5em .85em;text-align:center;letter-spacing:.05em}
+
+table{border-collapse:collapse;width:100%;font-size:.98em}
+th,td{border:1px solid var(--rule);padding:.62em .75em;text-align:left;line-height:1.6}
+th{background:var(--tint);color:var(--accent);font-weight:700;font-size:.95em}
+td:first-child{font-family:var(--mono);font-weight:700;color:var(--accent);white-space:nowrap}
+tbody tr:nth-child(even){background:#FAFCFD}
+
+/* 程式碼 */
+.code{position:relative;background:#F6F8F6;border:1px solid #DDE4E2;border-left:4px solid var(--accent);
+  padding:.7em .95em .75em}
+.c-label{font-size:.82em;color:var(--sub);letter-spacing:.06em;margin-bottom:.35em;
+  font-family:var(--serif)}
+pre{margin:0;font-family:var(--mono);font-size:1.06em;line-height:1.75;white-space:pre-wrap;
+  word-break:break-word}
+.c-src{color:#2B3945}
+.c-kw{color:#B7282E;font-weight:700}
+.c-fn{color:#2E6F9E;font-weight:700}
+.c-str{color:#3F9A63}
+.c-num{color:#C8922A;font-weight:700}
+.c-com{color:#93A2AC;font-style:italic}
+.c-out{margin-top:.5em;padding-top:.45em;border-top:1px dashed #C9D5D2;color:#4C5B66;font-size:.94em}
+.c-out::before{content:"▸ 執行結果";display:block;font-family:var(--sans);font-size:.8em;
+  color:var(--sub);letter-spacing:.12em;margin-bottom:.25em}
+.c-out.err{color:#B7282E}
+.c-out.err::before{content:"▸ 錯誤訊息";color:#B7282E}
+.copy{position:absolute;top:.45em;right:.5em;font-family:var(--sans);font-size:.76em;
+  letter-spacing:.1em;color:var(--sub);background:var(--paper);border:1px solid var(--rule);
+  border-radius:3px;padding:.2em .55em;cursor:pointer}
+.copy:hover{background:var(--soft);color:var(--ink)}
+.copy.done{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+
+/* 圖 + 程式 對照 */
+.split{display:grid;grid-template-columns:38% 1fr;gap:1em;align-items:center}
+.split.narrow{grid-template-columns:31% 1fr}
+.split.narrow pre{font-size:.97em}
+.split.stack{grid-template-columns:1fr;gap:.6em}
+.split.big{grid-template-columns:1fr;gap:.7em}
+.split.big{grid-template-rows:auto auto auto}
+.split.big .fc img{width:auto;height:auto;max-width:100%;max-height:26em}
+.split.stack .fc img{max-height:12em;width:auto;margin:0 auto}
+.split .fc{border:1px dashed var(--pale);background:#FBFCFD;padding:.4em;display:flex;
+  align-items:center;justify-content:center}
+.split .fc img{width:100%;max-height:100%;display:block}
+.split .cap{grid-column:1/-1;font-size:.85em;color:var(--sub);font-family:var(--serif);
+  letter-spacing:.1em;margin-bottom:-.35em}
+
+/* 練習操作頁（drill） */
+.drill-time{display:flex;align-items:center;gap:.7em;background:var(--accent);
+  color:var(--paper);padding:.65em 1.1em;margin:.2em 0 .1em}
+.drill-time b{font-family:var(--serif);font-size:3.4em;line-height:.85;font-weight:700}
+.drill-time .u{font-size:1.15em;font-weight:700;letter-spacing:.08em}
+.drill-time .t{margin-left:auto;text-align:right;font-size:.95em;line-height:1.55;opacity:.95}
+.drill-time .t b{font-family:var(--sans);font-size:1em;font-weight:700;line-height:1.55}
+.dsec{margin-top:.2em}
+.dsec h4{font-family:var(--serif);font-size:1.05em;letter-spacing:.2em;margin:0 0 .45em;
+  color:var(--accent);padding-bottom:.3em;border-bottom:2px solid var(--accent)}
+.dsec ol.steps li{font-size:1.12em;padding:.6em 0 .6em 2.3em}
+.dsec ol.steps li::before{top:.72em;width:1.6em;height:1.6em;line-height:1.6em;font-size:.88em}
+.note{background:var(--tint);border-left:5px solid var(--accent);padding:.75em 1em}
+.note h4{font-family:var(--serif);font-size:1em;letter-spacing:.2em;margin:0 0 .35em;color:var(--accent)}
+.note ul{list-style:none;margin:0;padding:0}
+.note li{position:relative;padding:.3em 0 .3em 1.3em;font-size:1.02em;line-height:1.7}
+.note li::before{content:"";position:absolute;left:.1em;top:1.02em;width:.45em;height:.45em;
+  background:var(--accent)}
+.note li b{color:var(--accent)}
+.dex{border:1.6px dashed var(--accent);background:#FBFCFD;padding:.65em .9em}
+.dex h4{font-family:var(--serif);font-size:1em;letter-spacing:.2em;margin:0 0 .4em;color:var(--accent)}
+.dex .row{display:grid;grid-template-columns:auto 1fr;gap:.3em .9em;
+  font-size:1em;line-height:1.65}
+.dex .k{color:var(--accent);font-weight:700;white-space:nowrap}
+.dex .v b{color:var(--ink)}
+
+/* 練習頁 */
+.file{position:absolute;top:2.4em;right:2.9em;font-family:var(--serif);font-size:.86em;
+  font-weight:700;color:var(--accent);border:2px solid var(--accent);padding:.2em .6em;background:var(--paper)}
+.task{background:var(--tint);border:2px solid var(--accent);padding:.9em 1em;
+  font-size:1.15em;line-height:1.8}
+.task b{color:var(--accent)}
+.task .ex{display:block;margin-top:.4em;font-size:.85em;color:var(--sub)}
+.hint{margin-top:.6em;border-top:2px solid var(--accent);padding-top:.5em}
+.hint h4{font-family:var(--serif);font-size:.98em;margin:0 0 .3em;color:var(--accent);letter-spacing:.16em}
+.hint ol{list-style:none;margin:0;padding:0;counter-reset:h}
+.hint ol li{counter-increment:h;position:relative;padding:.28em 0 .28em 1.8em;font-size:.98em;line-height:1.6}
+.hint ol li::before{content:counter(h);position:absolute;left:0;top:.38em;width:1.25em;height:1.25em;
+  line-height:1.25em;text-align:center;background:var(--accent);color:var(--paper);
+  font-size:.78em;font-family:var(--serif)}
+.hint ol li b{color:var(--accent)}
+
+/* 封面 */
+.paper.cover{padding-top:4em}
+.cover .seal{position:absolute;top:2.6em;right:2.8em;width:3.1em;height:3.1em;
+  border:2.5px solid var(--akane);border-radius:3px;color:var(--akane);font-family:var(--serif);
+  font-size:1em;font-weight:700;display:flex;align-items:center;justify-content:center;
+  line-height:1.05;text-align:center;transform:rotate(-4deg)}
+.cover .mark{font-family:var(--serif);font-size:.85em;letter-spacing:.5em;color:var(--sub)}
+.cover h1{font-size:3em;line-height:1.24;margin:.6em 1.4em .3em 0}
+.cover .sub{font-family:var(--serif);font-size:1.15em;letter-spacing:.22em;color:var(--accent);font-weight:600}
+.cover .rule{height:2px;background:var(--accent);margin:1.1em 2em 1.1em 0;opacity:.5}
+.cover .lead{font-size:1.1em;line-height:1.9;background:var(--tint);border-left:6px solid var(--accent);
+  padding:.9em 1em;margin-right:1em}
+.cover .lead b{color:var(--accent)}
+
+@media (max-width:640px){.split{grid-template-columns:1fr}}
+
+.menu-btn{position:fixed;top:1.1rem;right:1.1rem;z-index:30;background:var(--paper);
+  border:1px solid var(--rule);border-radius:2px;color:var(--ink);font-family:var(--serif);
+  font-size:.9rem;letter-spacing:.24em;padding:.6rem 1rem;cursor:pointer;box-shadow:0 2px 10px rgba(43,57,69,.1)}
+.menu-btn:hover{background:var(--soft)}
+.menu-btn:focus-visible,.nav button:focus-visible,.toc li:focus-visible,.copy:focus-visible{outline:2px solid var(--sub);outline-offset:2px}
+.scrim{position:fixed;inset:0;background:rgba(43,57,69,.22);opacity:0;pointer-events:none;transition:opacity .25s;z-index:31}
+.scrim.on{opacity:1;pointer-events:auto}
+.toc{position:fixed;top:0;right:0;height:100%;width:min(23rem,88vw);z-index:32;background:var(--paper);
+  border-left:1px solid var(--rule);transform:translateX(101%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+  padding:2.5rem 1.4rem;overflow-y:auto}
+.toc.on{transform:none}
+.toc h2{font-family:var(--serif);font-size:1rem;letter-spacing:.5em;font-weight:600;color:var(--sub);
+  margin:0 0 1.1rem;padding-bottom:.8rem;border-bottom:1px solid var(--rule)}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{display:flex;gap:.7rem;align-items:baseline;cursor:pointer;padding:.55rem .5rem;
+  border-bottom:1px solid var(--rule);font-size:.9rem;border-left:5px solid var(--accent,var(--pale))}
+.toc li:hover{background:var(--soft)}
+.toc li.cur{background:var(--soft)}
+.paper.cur{box-shadow:0 1px 2px rgba(43,57,69,.06),0 18px 44px rgba(43,57,69,.14),
+  0 0 0 2px var(--accent)}
+.toc .n{font-family:var(--serif);color:var(--accent,var(--sub));min-width:2.4em;font-weight:700;font-size:.85rem}
+.toc .close{position:absolute;top:.9rem;right:1rem;background:none;border:0;font-size:1.3rem;color:var(--sub);cursor:pointer;line-height:1}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:1.1rem;z-index:25;display:flex;
+  align-items:center;gap:.5rem;background:var(--paper);border:1px solid var(--rule);border-radius:999px;
+  padding:.34rem .5rem;box-shadow:0 2px 12px rgba(43,57,69,.12)}
+.nav button{border:0;background:none;cursor:pointer;color:var(--ink);font-size:1rem;padding:.35rem .7rem;border-radius:999px}
+.nav button:hover:not(:disabled){background:var(--soft)}
+.nav button:disabled{color:var(--pale);cursor:default}
+.nav .pos{font-family:var(--serif);font-size:.88rem;color:var(--sub);letter-spacing:.1em;min-width:6.5rem;text-align:center}
+.print{position:fixed;left:1.1rem;bottom:1.1rem;z-index:25;background:none;border:1px solid var(--rule);
+  border-radius:2px;color:var(--sub);font-size:.8rem;letter-spacing:.2em;padding:.5rem .8rem;cursor:pointer;font-family:var(--serif)}
+.print:hover{background:var(--paper)}
+
+
+/* ---------- 右側控制列（大綱／翻頁／列印） ---------- */
+.menu-btn{display:none!important}
+.rail{position:fixed;right:.8rem;top:50%;transform:translateY(-50%);z-index:30;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.rail button{width:2.4rem;height:2.4rem;display:flex;align-items:center;justify-content:center;
+  background:var(--paper);border:1px solid var(--rule);border-radius:6px;color:var(--sub);
+  font-size:1rem;line-height:1;cursor:pointer;padding:0;font-family:var(--sans);
+  box-shadow:0 1px 6px rgba(43,57,69,.1)}
+.rail button:hover:not(:disabled){background:var(--soft);color:var(--ink)}
+.rail button:disabled{color:var(--pale);cursor:default}
+.rail button:focus-visible{outline:2px solid var(--sub);outline-offset:2px}
+.pager{display:flex;flex-direction:column;align-items:center;background:var(--paper);
+  border:1px solid var(--rule);border-radius:6px;overflow:hidden;
+  box-shadow:0 1px 6px rgba(43,57,69,.1)}
+.pager button{border:0;border-radius:0;box-shadow:none;height:2rem;font-size:.8rem}
+.pager .pos{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:100%;min-width:2.4rem;padding:.3rem 0;font-family:var(--serif);color:var(--sub);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);line-height:1.15}
+.pager .pos b{font-weight:600;font-size:.82rem;color:var(--ink)}
+.pager .pos i{font-style:normal;font-size:.66rem}
+.pager .pos s{display:block;width:1.05rem;height:1px;background:var(--rule);margin:.15rem 0;
+  text-decoration:none}
+@media (max-width:640px){.rail{right:.4rem;gap:.35rem}
+  .rail button{width:2.1rem;height:2.1rem}}
+@media print{.rail{display:none!important}}
+
+@media print{
+  @page{size:A4 portrait;margin:0}
+  body{background:#fff;display:block;overflow:visible}
+  .menu-btn,.toc,.scrim,.nav,.print,.copy{display:none!important}
+  .stage{--pw:210mm}
+  .stage{--pw:210mm;gap:0}
+  .paper{display:flex!important;flex-direction:column;width:210mm;min-height:0;height:auto;
+    font-size:11.5pt;border:0;box-shadow:none;page-break-after:always;
+    padding:16mm 15mm 14mm}
+  .paper.cur{box-shadow:none}
+  .paper:last-child{page-break-after:auto}
+}
+
+.body p.tx{margin:0;line-height:1.9;font-size:1.03em}
+.body p.tx b{color:var(--accent)}
+.tw{overflow-x:auto}
+figure.fig{display:block;margin:.2em 0;text-align:center}
+figure.fig svg{display:block;width:100%;height:auto;max-width:100%;margin:0 auto;
+  border:1px solid var(--rule);background:#FBFCFD;border-radius:6px}
+figure.fig figcaption{font-size:.86em;color:var(--sub);margin-top:.55em;line-height:1.65;
+  font-family:var(--serif);letter-spacing:.04em}
+.quiz{border:1.6px dashed var(--accent);padding:.7em 1em;background:#FBFCFD}
+.quiz h4{font-family:var(--serif);margin:0 0 .4em;color:var(--accent);letter-spacing:.2em}
+.quiz ol{margin:0;padding-left:1.4em}
+.quiz li{line-height:1.8;margin:.35em 0}
+.quiz details{display:inline-block;margin-left:.4em;font-size:.94em}
+.quiz summary{cursor:pointer;color:var(--accent);font-weight:700}
+.quiz details[open] summary{margin-bottom:.2em}
+.tbox{margin-top:.9em;border:1px solid var(--rule);border-left:5px solid #5E7686;
+  background:#F4F6F7;padding:.6em 1em;font-size:.93em}
+.tbox h4{margin:0 0 .3em;font-family:var(--serif);color:#5E7686;letter-spacing:.2em;font-size:.98em}
+.tbox ul{margin:0;padding-left:1.2em}.tbox li{line-height:1.7}
+.think{border:2px solid var(--accent);background:var(--tint);padding:.7em 1em}
+.think h4{font-family:var(--serif);margin:0 0 .4em;color:var(--accent);letter-spacing:.3em}
+.think ol{margin:0;padding-left:1.4em}.think li{line-height:1.85;margin:.25em 0}
+.wrongdemo{border-left-color:#B7282E!important}
+.wrongdemo .c-label{color:#B7282E;font-weight:700}
+.wrongdemo .why{margin-top:.45em;color:#B7282E;font-size:.93em;line-height:1.7}
+@media print{.quiz details{display:block}.quiz details>*{display:block}}
+</style>
+</head>
+<body>
+<div class="scrim" id="scrim"></div>
+<nav class="toc" id="toc" aria-label="頁面大綱">
+  <button class="close" id="close" aria-label="關閉大綱">×</button>
+  <h2>目次</h2>
+  <ul><li style="--accent:#2F8F76"><span class="n">扉</span><span class="t">APCS 中級 2｜課堂講義</span></li><li style="--accent:#C8922A"><span class="n">一</span><span class="t">導覽 · 3 分鐘｜這堂課怎麼走</span></li><li style="--accent:#2F8F76"><span class="n">二</span><span class="t">基礎 ① · 3 分鐘｜方向陣列</span></li><li style="--accent:#2F8F76"><span class="n">三</span><span class="t">基礎 ② · 3 分鐘｜邊界檢查</span></li><li style="--accent:#2E6F9E"><span class="n">四</span><span class="t">例題 · 步驟 1 · 讀題｜e287 機器人的路徑：讀懂題目</span></li><li style="--accent:#2E6F9E"><span class="n">五</span><span class="t">例題 · 步驟 2 · 起點｜第一部分：找起點</span></li><li style="--accent:#2E6F9E"><span class="n">六</span><span class="t">例題 · 步驟 3 · 下一步｜第二部分：下一步走哪裡</span></li><li style="--accent:#2E6F9E"><span class="n">七</span><span class="t">例題 · 步驟 4 · 追蹤｜完整路徑追蹤</span></li><li style="--accent:#2E6F9E"><span class="n">八</span><span class="t">例題 · 步驟 5 · 走過｜怎麼記錄「走過」</span></li><li style="--accent:#2E6F9E"><span class="n">九</span><span class="t">例題 · 示範程式 · 5 分鐘｜e287 示範：起點＋一步一步移動</span></li><li style="--accent:#3F9A63"><span class="n">十</span><span class="t">例題 · 除錯 · 5 分鐘｜e287：印出每一步的位置</span></li><li style="--accent:#2E6F9E"><span class="n">十一</span><span class="t">練習｜掃地機器人</span></li><li style="--accent:#3F9A63"><span class="n">十二</span><span class="t">總結 · 5 分鐘｜這堂課你會了什麼</span></li><li style="--accent:#7A5BA6"><span class="n">十三</span><span class="t">延伸教材 · 八個方向｜周圍八格</span></li><li style="--accent:#7A5BA6"><span class="n">十四</span><span class="t">延伸教材 · 自我挑戰｜更多方格移動題</span></li></ul>
+</nav>
+<main class="stage">
+<article class="paper cover" data-folio="扉" style="--accent:#2F8F76;--tint:#E6EEF2"><div class="seal">中級<br>2</div><div class="side"><span>中級</span><span>2</span></div><div class="mark">APCS 程式設計　課堂講義</div><h1>APCS 中級 2：<br>方格上的移動</h1><div class="sub">高二多元選修　APCS 程式設計　課堂講義</div><div class="rule"></div><div class="body"><div class="code" data-code="a, b, c = map(int, input().split())"><div class="c-label">第一個程式</div><button class="copy" type="button">複製</button><pre class="c-src">a, b, c = <span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())</pre></div></div><p class="lead">一題考古題：依規則移動（e287）。</p><div class="folio" style="letter-spacing:.34em">扉頁</div></article>
+
+<article class="paper" data-folio="一" style="--accent:#C8922A;--tint:#F7EEDA"><div class="side"><span>流</span><span>程</span></div><div class="eyebrow">導覽 · 3 分鐘</div><h1>這堂課怎麼走</h1><div class="body"><p class="tx">中級 1 學了二維串列的讀入與走訪；這堂課讓「角色」在方格上<b>移動</b>：方向陣列、邊界檢查，再把機器人的路徑一步一步模擬出來。</p><div class="tw"><table><tr><th>時間</th><th>內容</th><th>考古題</th><th>課堂練習</th></tr><tr><td>0～10 分</td><td>基礎：方向陣列、邊界檢查</td><td>—</td><td>—</td></tr><tr><td>10～50 分</td><td>例題：依規則移動（拆成 5 步）、除錯</td><td>e287 機器人的路徑</td><td>—</td></tr><tr><td>50～95 分</td><td>練習</td><td>—</td><td>① 掃地機器人</td></tr><tr><td>95～100 分</td><td>總結</td><td>—</td><td>—</td></tr></table></div><div class="note"><h4>解題流程（中級 1 學過）</h4><ul><li>讀題找狀態 → 手算範例 → 拆成小動作 → 寫成程式 → 印出中間狀態對照。</li><li>這題的「狀態」：機器人的位置 (x, y)、走過的格子、目前的總和。</li></ul></div></div><div class="folio">第<b>一</b>頁</div></article>
+
+<article class="paper" data-folio="二" style="--accent:#2F8F76;--tint:#E2F0EB"><div class="side"><span>方</span><span>向</span></div><div class="eyebrow">基礎 ① · 3 分鐘</div><h1>方向陣列</h1><div class="body"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#3F9A63"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#B7282E"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#2E6F9E"/></marker></defs><text x="380" y="22" class="b" font-size="15" fill="#2B3945" text-anchor="middle">方向陣列：把「上下左右」寫成 (列的變化, 行的變化)</text><rect x="160" y="106" width="60" height="48" rx="6" fill="#2E6F9E" stroke="#2E6F9E" stroke-width="2"/><text x="190.0" y="134.68" class="b m" font-size="13" fill="#fff" text-anchor="middle">(x, y)</text><rect x="152" y="32" width="76" height="44" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="190.0" y="58.14" class="b m" font-size="11.5" fill="#2B3945" text-anchor="middle">(x−1, y)</text><text x="190" y="24" class="b" font-size="13" fill="#2E6F9E" text-anchor="middle">上</text><rect x="152" y="184" width="76" height="44" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="190.0" y="210.14" class="b m" font-size="11.5" fill="#2B3945" text-anchor="middle">(x+1, y)</text><text x="190" y="244" class="b" font-size="13" fill="#2E6F9E" text-anchor="middle">下</text><rect x="52" y="108" width="76" height="44" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="90.0" y="134.14" class="b m" font-size="11.5" fill="#2B3945" text-anchor="middle">(x, y−1)</text><text x="90" y="100" class="b" font-size="13" fill="#2E6F9E" text-anchor="middle">左</text><rect x="252" y="108" width="76" height="44" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="290.0" y="134.14" class="b m" font-size="11.5" fill="#2B3945" text-anchor="middle">(x, y+1)</text><text x="290" y="100" class="b" font-size="13" fill="#2E6F9E" text-anchor="middle">右</text><rect x="400" y="50" width="90" height="32" rx="0" fill="#E4EDF4" stroke="#C4D6DE" stroke-width="1"/><text x="445.0" y="71.12" class="b" font-size="13" fill="#2E6F9E" text-anchor="middle">方向</text><rect x="490" y="50" width="80" height="32" rx="0" fill="#E4EDF4" stroke="#C4D6DE" stroke-width="1"/><text x="530.0" y="71.12" class="b" font-size="13" fill="#2E6F9E" text-anchor="middle">dx</text><rect x="570" y="50" width="80" height="32" rx="0" fill="#E4EDF4" stroke="#C4D6DE" stroke-width="1"/><text x="610.0" y="71.12" class="b" font-size="13" fill="#2E6F9E" text-anchor="middle">dy</text><rect x="400" y="82" width="90" height="32" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="445.0" y="103.12" class="m" font-size="13" fill="#2B3945" text-anchor="middle">上</text><rect x="490" y="82" width="80" height="32" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="530.0" y="103.12" class="m" font-size="13" fill="#2B3945" text-anchor="middle">-1</text><rect x="570" y="82" width="80" height="32" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="610.0" y="103.12" class="m" font-size="13" fill="#2B3945" text-anchor="middle">0</text><rect x="400" y="114" width="90" height="32" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="445.0" y="135.12" class="m" font-size="13" fill="#2B3945" text-anchor="middle">下</text><rect x="490" y="114" width="80" height="32" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="530.0" y="135.12" class="m" font-size="13" fill="#2B3945" text-anchor="middle">1</text><rect x="570" y="114" width="80" height="32" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="610.0" y="135.12" class="m" font-size="13" fill="#2B3945" text-anchor="middle">0</text><rect x="400" y="146" width="90" height="32" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="445.0" y="167.12" class="m" font-size="13" fill="#2B3945" text-anchor="middle">左</text><rect x="490" y="146" width="80" height="32" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="530.0" y="167.12" class="m" font-size="13" fill="#2B3945" text-anchor="middle">0</text><rect x="570" y="146" width="80" height="32" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="610.0" y="167.12" class="m" font-size="13" fill="#2B3945" text-anchor="middle">-1</text><rect x="400" y="178" width="90" height="32" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="445.0" y="199.12" class="m" font-size="13" fill="#2B3945" text-anchor="middle">右</text><rect x="490" y="178" width="80" height="32" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="530.0" y="199.12" class="m" font-size="13" fill="#2B3945" text-anchor="middle">0</text><rect x="570" y="178" width="80" height="32" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="610.0" y="199.12" class="m" font-size="13" fill="#2B3945" text-anchor="middle">1</text><text x="525" y="232" class="m" font-size="12" fill="#2E6F9E" text-anchor="middle">for dx, dy in ((-1,0),(1,0),(0,-1),(0,1)):</text></svg><figcaption>四個方向寫成一張表，用同一段程式處理。</figcaption></figure><div class="code" data-code="x, y = 1, 1
+for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+    print(x + dx, y + dy)"><div class="c-label">印出四個鄰居的位置</div><button class="copy" type="button">複製</button><pre class="c-src">x, y = <span class="c-num">1</span>, <span class="c-num">1</span>
+<span class="c-kw">for</span> dx, dy <span class="c-kw">in</span> ((-<span class="c-num">1</span>, <span class="c-num">0</span>), (<span class="c-num">1</span>, <span class="c-num">0</span>), (<span class="c-num">0</span>, -<span class="c-num">1</span>), (<span class="c-num">0</span>, <span class="c-num">1</span>)):
+    <span class="c-fn">print</span>(x + dx, y + dy)</pre><pre class="c-out">0 1
+2 1
+1 0
+1 2</pre></div></div><div class="foot">不用方向陣列也可以，但要寫四段幾乎一樣的程式，很容易抄錯。</div><div class="folio">第<b>二</b>頁</div></article>
+
+<article class="paper" data-folio="三" style="--accent:#2F8F76;--tint:#E2F0EB"><div class="side"><span>方</span><span>向</span></div><div class="eyebrow">基礎 ② · 3 分鐘</div><h1>邊界檢查</h1><div class="body"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 286" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#3F9A63"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#B7282E"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#2E6F9E"/></marker></defs><text x="380" y="22" class="b" font-size="15" fill="#2B3945" text-anchor="middle">邊界檢查：下一格要先確定「在方格裡」，才能去讀它</text><rect x="120" y="96" width="54" height="46" rx="6" fill="#2E6F9E" stroke="#2E6F9E" stroke-width="2"/><text x="147.0" y="123.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle"></text><rect x="180" y="96" width="54" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="207.0" y="123.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle"></text><rect x="240" y="96" width="54" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="267.0" y="123.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle"></text><rect x="300" y="96" width="54" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="327.0" y="123.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle"></text><rect x="120" y="148" width="54" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="147.0" y="175.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle"></text><rect x="180" y="148" width="54" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="207.0" y="175.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle"></text><rect x="240" y="148" width="54" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="267.0" y="175.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle"></text><rect x="300" y="148" width="54" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="327.0" y="175.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle"></text><rect x="120" y="200" width="54" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="147.0" y="227.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle"></text><rect x="180" y="200" width="54" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="207.0" y="227.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle"></text><rect x="240" y="200" width="54" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="267.0" y="227.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle"></text><rect x="300" y="200" width="54" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="327.0" y="227.32" class="b m" font-size="12" fill="#2B3945" text-anchor="middle"></text><text x="147" y="125" class="b" font-size="12" fill="#fff" text-anchor="middle">目前</text><rect x="120" y="44" width="54" height="44" rx="6" fill="#F7E6E6" stroke="#B7282E" stroke-width="2"/><text x="147.0" y="70.32" class="b m" font-size="12" fill="#B7282E" text-anchor="middle">✗ 上</text><rect x="60" y="96" width="54" height="46" rx="6" fill="#F7E6E6" stroke="#B7282E" stroke-width="2"/><text x="87.0" y="123.32" class="b m" font-size="12" fill="#B7282E" text-anchor="middle">✗ 左</text><text x="560" y="110" class="b" font-size="13" fill="#2B3945" text-anchor="start">目前在 (0, 0)：</text><text x="560" y="136" font-size="12.5" fill="#B7282E" text-anchor="start">上 → (−1, 0) 超出範圍</text><text x="560" y="160" font-size="12.5" fill="#B7282E" text-anchor="start">左 → (0, −1) 超出範圍</text><text x="560" y="184" font-size="12.5" fill="#3F9A63" text-anchor="start">下、右 → 可以檢查</text><text x="380" y="272" class="b m" font-size="13" fill="#2E6F9E" text-anchor="middle">if 0 &lt;= nx &lt; m and 0 &lt;= ny &lt; n:　　（先檢查，再讀 g[nx][ny]）</text></svg><figcaption>角落、邊上的格子，有些鄰居不存在。</figcaption></figure><div class="code wrongdemo" data-code="g = [[1, 2], [3, 4]]
+x, y = 0, 0
+print(g[x - 1][y])"><div class="c-label">✗ 錯誤示範：沒有檢查邊界</div><button class="copy" type="button">複製</button><pre class="c-src">g = [[<span class="c-num">1</span>, <span class="c-num">2</span>], [<span class="c-num">3</span>, <span class="c-num">4</span>]]
+x, y = <span class="c-num">0</span>, <span class="c-num">0</span>
+<span class="c-fn">print</span>(g[x - <span class="c-num">1</span>][y])</pre><pre class="c-out">3</pre><div class="why">x − 1 = −1，Python 拿到最後一列的 3，不會報錯，答案卻錯了。</div></div><ul class="items"><li>往下或往右超出範圍時，會出現 IndexError；往上或往左超出時（−1），<b>不會報錯</b>，更危險。</li></ul></div><div class="foot">口訣：<b>先檢查在範圍內，再讀 g[nx][ny]</b>。</div><div class="folio">第<b>三</b>頁</div></article>
+
+<article class="paper" data-folio="四" style="--accent:#2E6F9E;--tint:#E4EDF4"><div class="side"><span>移</span><span>動</span></div><div class="eyebrow">例題 · 步驟 1 · 讀題</div><h1>e287 機器人的路徑：讀懂題目</h1><div class="body"><p class="tx"><b>題意</b>：方格中每一格有一個不同的數字。機器人從<b>最小的數字</b>出發，每次移動到上下左右<b>沒走過</b>的格子中數字最小的那一格；沒有可以走的格子就停。輸出走過的格子的數字總和。</p><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 206" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#3F9A63"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#B7282E"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#2E6F9E"/></marker></defs><text x="380" y="22" class="b" font-size="15" fill="#2B3945" text-anchor="middle">輸入一個方格，輸出一個總和</text><text x="130" y="52" class="b" font-size="13" fill="#5E7686" text-anchor="middle">輸入</text><text x="470" y="52" class="b" font-size="13" fill="#5E7686" text-anchor="middle">輸出</text><rect x="60" y="62" width="140" height="26" rx="4" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="1.3"/><text x="130" y="80" class="m" font-size="13.5" fill="#2B3945" text-anchor="middle">3 3</text><rect x="60" y="94" width="140" height="26" rx="4" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="1.3"/><text x="130" y="112" class="m" font-size="13.5" fill="#2B3945" text-anchor="middle">5 3 4</text><rect x="60" y="126" width="140" height="26" rx="4" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="1.3"/><text x="130" y="144" class="m" font-size="13.5" fill="#2B3945" text-anchor="middle">6 9 1</text><rect x="60" y="158" width="140" height="26" rx="4" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="1.3"/><text x="130" y="176" class="m" font-size="13.5" fill="#2B3945" text-anchor="middle">8 7 2</text><path d="M212 126 L392 126" stroke="#5E7686" stroke-width="2" fill="none" marker-end="url(#as)"/><rect x="400" y="62" width="140" height="26" rx="4" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="1.3"/><text x="470" y="80" class="m" font-size="13.5" fill="#2B3945" text-anchor="middle">36</text><text x="570" y="78" class="b" font-size="12.5" fill="#2E6F9E" text-anchor="start">兩個部分：</text><text x="570" y="102" font-size="12.5" fill="#5E7686" text-anchor="start">① 找起點（最小值）</text><text x="570" y="126" font-size="12.5" fill="#5E7686" text-anchor="start">② 一步一步移動</text><text x="570" y="150" font-size="12.5" fill="#5E7686" text-anchor="start">　 直到不能走</text></svg><figcaption>範例的輸入與輸出：先看懂「給什麼、要什麼」。</figcaption></figure><div class="tw"><table><tr><th>三步驟</th><th>e287 的答案</th></tr><tr><td>① 輸入</td><td>第一行 m、n；接下來 m 行</td></tr><tr><td>② 變數</td><td>目前位置 (x, y)、走過的格子、總和</td></tr><tr><td>③ 輸出</td><td>一個整數：總和</td></tr></table></div></div><div class="foot">讀題時圈出三個限制：<b>沒走過</b>、<b>不能出界</b>、<b>挑最小</b>。</div><div class="folio">第<b>四</b>頁</div></article>
+
+<article class="paper" data-folio="五" style="--accent:#2E6F9E;--tint:#E4EDF4"><div class="side"><span>移</span><span>動</span></div><div class="eyebrow">例題 · 步驟 2 · 起點</div><h1>第一部分：找起點</h1><div class="body"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 236" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#3F9A63"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#B7282E"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#2E6F9E"/></marker></defs><text x="380" y="22" class="b" font-size="15" fill="#2B3945" text-anchor="middle">第一部分：整個方格中最小的數，就是起點</text><rect x="120" y="46" width="56" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="148.0" y="74.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">5</text><rect x="182" y="46" width="56" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="210.0" y="74.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">3</text><rect x="244" y="46" width="56" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="272.0" y="74.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">4</text><rect x="120" y="96" width="56" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="148.0" y="124.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">6</text><rect x="182" y="96" width="56" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="210.0" y="124.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">9</text><rect x="244" y="96" width="56" height="46" rx="6" fill="#E9F3ED" stroke="#2E6F9E" stroke-width="2"/><text x="272.0" y="124.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">1</text><rect x="120" y="146" width="56" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="148.0" y="174.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">8</text><rect x="182" y="146" width="56" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="210.0" y="174.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">7</text><rect x="244" y="146" width="56" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="272.0" y="174.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">2</text><text x="560" y="80" font-size="13" fill="#2B3945" text-anchor="start">兩層迴圈走過每一格，</text><text x="560" y="104" font-size="13" fill="#2B3945" text-anchor="start">記住最小值的位置 (x, y)</text><text x="560" y="140" class="b" font-size="13" fill="#3F9A63" text-anchor="start">最小的是 1，在第 1 列第 2 行</text><text x="380" y="222" font-size="12.5" fill="#5E7686" text-anchor="middle">和找一維串列的最小值一樣，只是位置要記「列」和「行」兩個數</text></svg><figcaption>起點就是整個方格的最小值。</figcaption></figure><div class="code" data-code="g = [[5, 3, 4], [6, 9, 1], [8, 7, 2]]
+x, y = 0, 0
+for i in range(3):
+    for j in range(3):
+        if g[i][j] &lt; g[x][y]:
+            x, y = i, j
+print(x, y, g[x][y])"><div class="c-label">找最小值的位置</div><button class="copy" type="button">複製</button><pre class="c-src">g = [[<span class="c-num">5</span>, <span class="c-num">3</span>, <span class="c-num">4</span>], [<span class="c-num">6</span>, <span class="c-num">9</span>, <span class="c-num">1</span>], [<span class="c-num">8</span>, <span class="c-num">7</span>, <span class="c-num">2</span>]]
+x, y = <span class="c-num">0</span>, <span class="c-num">0</span>
+<span class="c-kw">for</span> i <span class="c-kw">in</span> <span class="c-fn">range</span>(<span class="c-num">3</span>):
+    <span class="c-kw">for</span> j <span class="c-kw">in</span> <span class="c-fn">range</span>(<span class="c-num">3</span>):
+        <span class="c-kw">if</span> g[i][j] &lt; g[x][y]:
+            x, y = i, j
+<span class="c-fn">print</span>(x, y, g[x][y])</pre><pre class="c-out">1 2 1</pre></div></div><div class="foot">先把簡單的部分寫好、印出來確認，再寫移動。</div><div class="folio">第<b>五</b>頁</div></article>
+
+<article class="paper" data-folio="六" style="--accent:#2E6F9E;--tint:#E4EDF4"><div class="side"><span>移</span><span>動</span></div><div class="eyebrow">例題 · 步驟 3 · 下一步</div><h1>第二部分：下一步走哪裡</h1><div class="body"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#3F9A63"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#B7282E"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#2E6F9E"/></marker></defs><text x="380" y="22" class="b" font-size="14" fill="#2B3945" text-anchor="middle">第二部分：從目前的格子，看上下左右「沒走過」的鄰居中最小的</text><rect x="110" y="48" width="56" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="138.0" y="76.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">5</text><rect x="172" y="48" width="56" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="200.0" y="76.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">3</text><rect x="234" y="48" width="56" height="46" rx="6" fill="#FFF8EA" stroke="#2E6F9E" stroke-width="2"/><text x="262.0" y="76.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">4</text><rect x="110" y="98" width="56" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="138.0" y="126.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">6</text><rect x="172" y="98" width="56" height="46" rx="6" fill="#FFF8EA" stroke="#2E6F9E" stroke-width="2"/><text x="200.0" y="126.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">9</text><rect x="234" y="98" width="56" height="46" rx="6" fill="#BFD3E6" stroke="#2E6F9E" stroke-width="2"/><text x="262.0" y="126.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">1</text><rect x="110" y="148" width="56" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="138.0" y="176.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">8</text><rect x="172" y="148" width="56" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="200.0" y="176.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">7</text><rect x="234" y="148" width="56" height="46" rx="6" fill="#E9F3ED" stroke="#2E6F9E" stroke-width="2"/><text x="262.0" y="176.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">2</text><text x="240" y="210" font-size="12.5" fill="#5E7686" text-anchor="middle">目前在 1；鄰居是 4、9、2（右邊超出範圍）</text><text x="470" y="80" class="m" font-size="13" fill="#2B3945" text-anchor="start">上：4</text><text x="470" y="104" class="b m" font-size="13" fill="#3F9A63" text-anchor="start">下：2  ← 最小</text><text x="470" y="128" class="m" font-size="13" fill="#2B3945" text-anchor="start">左：9</text><text x="470" y="152" font-size="13" fill="#B7282E" text-anchor="start">右：超出範圍</text><text x="380" y="236" class="b" font-size="13" fill="#2E6F9E" text-anchor="middle">每一步都做這件事：選最小、移過去、標記成「走過」</text></svg><figcaption>用方向陣列檢查四個鄰居：在範圍內、沒走過、比較小。</figcaption></figure><div class="quiz"><h4>小試身手</h4><ol><li>如果四個鄰居都走過了，機器人會怎樣？<details><summary>看答案</summary>停下來，迴圈結束</details></li><li>「沒走過」要怎麼知道？<details><summary>看答案</summary>用一張表記錄走過的格子（步驟 5）</details></li></ol></div></div><div class="foot">「下一步」的三個條件：<b>在範圍內、沒走過、最小</b>。</div><div class="folio">第<b>六</b>頁</div></article>
+
+<article class="paper" data-folio="七" style="--accent:#2E6F9E;--tint:#E4EDF4"><div class="side"><span>移</span><span>動</span></div><div class="eyebrow">例題 · 步驟 4 · 追蹤</div><h1>完整路徑追蹤</h1><div class="body"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 284" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#3F9A63"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#B7282E"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#2E6F9E"/></marker></defs><text x="380" y="22" class="b" font-size="14" fill="#2B3945" text-anchor="middle">完整路徑：紅色編號是走的順序，一直走到四周都走過（或出界）為止</text><rect x="60" y="56" width="56" height="46" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="88.0" y="84.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">5</text><rect x="122" y="56" width="56" height="46" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="150.0" y="84.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">3</text><rect x="184" y="56" width="56" height="46" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="212.0" y="84.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">4</text><rect x="60" y="106" width="56" height="46" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="88.0" y="134.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">6</text><rect x="122" y="106" width="56" height="46" rx="6" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="2"/><text x="150.0" y="134.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">9</text><rect x="184" y="106" width="56" height="46" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="212.0" y="134.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">1</text><rect x="60" y="156" width="56" height="46" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="88.0" y="184.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">8</text><rect x="122" y="156" width="56" height="46" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="150.0" y="184.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">7</text><rect x="184" y="156" width="56" height="46" rx="6" fill="#E4EDF4" stroke="#2E6F9E" stroke-width="2"/><text x="212.0" y="184.76" class="b m" font-size="16" fill="#2B3945" text-anchor="middle">2</text><circle cx="193" cy="114" r="10" fill="#B7282E"/><text x="193" y="118.5" class="b" font-size="12.5" fill="#fff" text-anchor="middle">1</text><circle cx="193" cy="164" r="10" fill="#B7282E"/><text x="193" y="168.5" class="b" font-size="12.5" fill="#fff" text-anchor="middle">2</text><circle cx="131" cy="164" r="10" fill="#B7282E"/><text x="131" y="168.5" class="b" font-size="12.5" fill="#fff" text-anchor="middle">3</text><circle cx="69" cy="164" r="10" fill="#B7282E"/><text x="69" y="168.5" class="b" font-size="12.5" fill="#fff" text-anchor="middle">4</text><circle cx="69" cy="114" r="10" fill="#B7282E"/><text x="69" y="118.5" class="b" font-size="12.5" fill="#fff" text-anchor="middle">5</text><circle cx="69" cy="64" r="10" fill="#B7282E"/><text x="69" y="68.5" class="b" font-size="12.5" fill="#fff" text-anchor="middle">6</text><circle cx="131" cy="64" r="10" fill="#B7282E"/><text x="131" y="68.5" class="b" font-size="12.5" fill="#fff" text-anchor="middle">7</text><circle cx="193" cy="64" r="10" fill="#B7282E"/><text x="193" y="68.5" class="b" font-size="12.5" fill="#fff" text-anchor="middle">8</text><rect x="300" y="46" width="80" height="22" rx="0" fill="#E4EDF4" stroke="#C4D6DE" stroke-width="1"/><text x="340.0" y="60.52" class="b" font-size="12" fill="#2E6F9E" text-anchor="middle">第幾步</text><rect x="380" y="46" width="110" height="22" rx="0" fill="#E4EDF4" stroke="#C4D6DE" stroke-width="1"/><text x="435.0" y="60.52" class="b" font-size="12" fill="#2E6F9E" text-anchor="middle">位置</text><rect x="490" y="46" width="80" height="22" rx="0" fill="#E4EDF4" stroke="#C4D6DE" stroke-width="1"/><text x="530.0" y="60.52" class="b" font-size="12" fill="#2E6F9E" text-anchor="middle">數字</text><rect x="570" y="46" width="90" height="22" rx="0" fill="#E4EDF4" stroke="#C4D6DE" stroke-width="1"/><text x="615.0" y="60.52" class="b" font-size="12" fill="#2E6F9E" text-anchor="middle">total</text><rect x="300" y="68" width="80" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="340.0" y="82.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">1</text><rect x="380" y="68" width="110" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="435.0" y="82.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">(1, 2)</text><rect x="490" y="68" width="80" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="530.0" y="82.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">1</text><rect x="570" y="68" width="90" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="615.0" y="82.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">1</text><rect x="300" y="90" width="80" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="340.0" y="104.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">2</text><rect x="380" y="90" width="110" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="435.0" y="104.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">(2, 2)</text><rect x="490" y="90" width="80" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="530.0" y="104.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">2</text><rect x="570" y="90" width="90" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="615.0" y="104.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">3</text><rect x="300" y="112" width="80" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="340.0" y="126.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">3</text><rect x="380" y="112" width="110" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="435.0" y="126.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">(2, 1)</text><rect x="490" y="112" width="80" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="530.0" y="126.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">7</text><rect x="570" y="112" width="90" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="615.0" y="126.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">10</text><rect x="300" y="134" width="80" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="340.0" y="148.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">4</text><rect x="380" y="134" width="110" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="435.0" y="148.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">(2, 0)</text><rect x="490" y="134" width="80" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="530.0" y="148.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">8</text><rect x="570" y="134" width="90" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="615.0" y="148.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">18</text><rect x="300" y="156" width="80" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="340.0" y="170.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">5</text><rect x="380" y="156" width="110" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="435.0" y="170.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">(1, 0)</text><rect x="490" y="156" width="80" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="530.0" y="170.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">6</text><rect x="570" y="156" width="90" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="615.0" y="170.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">24</text><rect x="300" y="178" width="80" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="340.0" y="192.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">6</text><rect x="380" y="178" width="110" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="435.0" y="192.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">(0, 0)</text><rect x="490" y="178" width="80" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="530.0" y="192.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">5</text><rect x="570" y="178" width="90" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="615.0" y="192.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">29</text><rect x="300" y="200" width="80" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="340.0" y="214.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">7</text><rect x="380" y="200" width="110" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="435.0" y="214.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">(0, 1)</text><rect x="490" y="200" width="80" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="530.0" y="214.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">3</text><rect x="570" y="200" width="90" height="22" rx="0" fill="#FFFFFF" stroke="#C4D6DE" stroke-width="1"/><text x="615.0" y="214.52" class="m" font-size="12" fill="#2B3945" text-anchor="middle">32</text><rect x="300" y="222" width="80" height="22" rx="0" fill="#E9F3ED" stroke="#C4D6DE" stroke-width="1"/><text x="340.0" y="236.52" class="b m" font-size="12" fill="#2B3945" text-anchor="middle">8</text><rect x="380" y="222" width="110" height="22" rx="0" fill="#E9F3ED" stroke="#C4D6DE" stroke-width="1"/><text x="435.0" y="236.52" class="b m" font-size="12" fill="#2B3945" text-anchor="middle">(0, 2)</text><rect x="490" y="222" width="80" height="22" rx="0" fill="#E9F3ED" stroke="#C4D6DE" stroke-width="1"/><text x="530.0" y="236.52" class="b m" font-size="12" fill="#2B3945" text-anchor="middle">4</text><rect x="570" y="222" width="90" height="22" rx="0" fill="#E9F3ED" stroke="#C4D6DE" stroke-width="1"/><text x="615.0" y="236.52" class="b m" font-size="12" fill="#2B3945" text-anchor="middle">36</text><text x="380" y="270" class="b" font-size="13.5" fill="#2E6F9E" text-anchor="middle">走了 8 格，total = 36</text></svg><figcaption>紅色箭頭是機器人走的順序。</figcaption></figure></div><div class="foot">寫程式前，先用手把範例的路徑走一次。</div><div class="folio">第<b>七</b>頁</div></article>
+
+<article class="paper" data-folio="八" style="--accent:#2E6F9E;--tint:#E4EDF4"><div class="side"><span>移</span><span>動</span></div><div class="eyebrow">例題 · 步驟 5 · 走過</div><h1>怎麼記錄「走過」</h1><div class="body"><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 292" role="img"><style>text{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}.m{font-family:'JetBrains Mono','Consolas',monospace}.b{font-weight:700}</style><defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#5E7686"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#3F9A63"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#B7282E"/></marker><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9z" fill="#2E6F9E"/></marker></defs><text x="380" y="22" class="b" font-size="15" fill="#2B3945" text-anchor="middle">怎麼記錄「走過」？兩種方法（以走了三步 1 → 2 → 7 為例）</text><rect x="40" y="40" width="320" height="214" rx="8" fill="#FBFCFD" stroke="#2E6F9E" stroke-width="2" stroke-dasharray="6 4"/><text x="200" y="64" class="b" font-size="13.5" fill="#2E6F9E" text-anchor="middle">方法一：另外一張表 seen</text><rect x="110" y="78" width="56" height="40" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="138.0" y="103.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">F</text><rect x="172" y="78" width="56" height="40" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="200.0" y="103.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">F</text><rect x="234" y="78" width="56" height="40" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="262.0" y="103.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">F</text><rect x="110" y="124" width="56" height="40" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="138.0" y="149.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">F</text><rect x="172" y="124" width="56" height="40" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="200.0" y="149.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">F</text><rect x="234" y="124" width="56" height="40" rx="6" fill="#E9F3ED" stroke="#2E6F9E" stroke-width="2"/><text x="262.0" y="149.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">T</text><rect x="110" y="170" width="56" height="40" rx="6" fill="#FFFFFF" stroke="#2E6F9E" stroke-width="2"/><text x="138.0" y="195.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">F</text><rect x="172" y="170" width="56" height="40" rx="6" fill="#E9F3ED" stroke="#2E6F9E" stroke-width="2"/><text x="200.0" y="195.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">T</text><rect x="234" y="170" width="56" height="40" rx="6" fill="#E9F3ED" stroke="#2E6F9E" stroke-width="2"/><text x="262.0" y="195.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">T</text><text x="200" y="240" class="b m" font-size="13" fill="#2E6F9E" text-anchor="middle">seen[x][y] = True</text><rect x="410" y="40" width="320" height="214" rx="8" fill="#FBFCFD" stroke="#3F9A63" stroke-width="2" stroke-dasharray="6 4"/><text x="570" y="64" class="b" font-size="13.5" fill="#3F9A63" text-anchor="middle">方法二：把走過的格子改成很大的數</text><rect x="480" y="78" width="56" height="40" rx="6" fill="#FFFFFF" stroke="#3F9A63" stroke-width="2"/><text x="508.0" y="103.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">5</text><rect x="542" y="78" width="56" height="40" rx="6" fill="#FFFFFF" stroke="#3F9A63" stroke-width="2"/><text x="570.0" y="103.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">3</text><rect x="604" y="78" width="56" height="40" rx="6" fill="#FFFFFF" stroke="#3F9A63" stroke-width="2"/><text x="632.0" y="103.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">4</text><rect x="480" y="124" width="56" height="40" rx="6" fill="#FFFFFF" stroke="#3F9A63" stroke-width="2"/><text x="508.0" y="149.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">6</text><rect x="542" y="124" width="56" height="40" rx="6" fill="#FFFFFF" stroke="#3F9A63" stroke-width="2"/><text x="570.0" y="149.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">9</text><rect x="604" y="124" width="56" height="40" rx="6" fill="#E9F3ED" stroke="#3F9A63" stroke-width="2"/><text x="632.0" y="149.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">∞</text><rect x="480" y="170" width="56" height="40" rx="6" fill="#FFFFFF" stroke="#3F9A63" stroke-width="2"/><text x="508.0" y="195.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">8</text><rect x="542" y="170" width="56" height="40" rx="6" fill="#E9F3ED" stroke="#3F9A63" stroke-width="2"/><text x="570.0" y="195.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">∞</text><rect x="604" y="170" width="56" height="40" rx="6" fill="#E9F3ED" stroke="#3F9A63" stroke-width="2"/><text x="632.0" y="195.4" class="b m" font-size="15" fill="#2B3945" text-anchor="middle">∞</text><text x="570" y="240" class="b m" font-size="13" fill="#3F9A63" text-anchor="middle">g[x][y] = 1000001</text><text x="380" y="278" font-size="12.5" fill="#5E7686" text-anchor="middle">方法二的好處：「找最小」時，走過的格子自然不會被選到（PDF 的寫法）</text></svg><figcaption>兩種方法都可以，選一種自己習慣的。</figcaption></figure><ul class="items"><li>講義的示範程式用<b>方法一</b>（seen 表）：比較直覺。</li><li>PDF 的參考解用<b>方法二</b>，還在方格外面圍一圈很大的數，就不用檢查邊界（哨兵）。</li></ul></div><div class="foot">「走過」的記錄要在<b>移動前</b>就標記好，下一步才不會走回來。</div><div class="folio">第<b>八</b>頁</div></article>
+
+<article class="paper" data-folio="九" style="--accent:#2E6F9E;--tint:#E4EDF4"><div class="side"><span>移</span><span>動</span></div><div class="eyebrow">例題 · 示範程式 · 5 分鐘</div><h1>e287 示範：起點＋一步一步移動</h1><div class="body"><div class="code" data-code="m, n = map(int, input().split())
+g = []
+for _ in range(m):
+    g.append(list(map(int, input().split())))
+x, y = 0, 0
+for i in range(m):                      # 第一部分：找最小值當起點
+    for j in range(n):
+        if g[i][j] &lt; g[x][y]:
+            x, y = i, j
+seen = []                               # 走過的格子
+for _ in range(m):
+    seen.append([False] * n)
+total = 0
+while True:
+    total += g[x][y]
+    seen[x][y] = True
+    bx, by = -1, -1                     # 第二部分：找沒走過的最小鄰居
+    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+        nx, ny = x + dx, y + dy
+        if 0 &lt;= nx &lt; m and 0 &lt;= ny &lt; n and not seen[nx][ny]:
+            if bx == -1 or g[nx][ny] &lt; g[bx][by]:
+                bx, by = nx, ny
+    if bx == -1:                        # 四周都走過或出界：停
+        break
+    x, y = bx, by
+print(total)"><div class="c-label">e287 完整解</div><button class="copy" type="button">複製</button><pre class="c-src">m, n = <span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())
+g = []
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(m):
+    g.append(<span class="c-fn">list</span>(<span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())))
+x, y = <span class="c-num">0</span>, <span class="c-num">0</span>
+<span class="c-kw">for</span> i <span class="c-kw">in</span> <span class="c-fn">range</span>(m):                      <span class="c-com"># 第一部分：找最小值當起點</span>
+    <span class="c-kw">for</span> j <span class="c-kw">in</span> <span class="c-fn">range</span>(n):
+        <span class="c-kw">if</span> g[i][j] &lt; g[x][y]:
+            x, y = i, j
+seen = []                               <span class="c-com"># 走過的格子</span>
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(m):
+    seen.append([<span class="c-kw">False</span>] * n)
+total = <span class="c-num">0</span>
+<span class="c-kw">while</span> <span class="c-kw">True</span>:
+    total += g[x][y]
+    seen[x][y] = <span class="c-kw">True</span>
+    bx, by = -<span class="c-num">1</span>, -<span class="c-num">1</span>                     <span class="c-com"># 第二部分：找沒走過的最小鄰居</span>
+    <span class="c-kw">for</span> dx, dy <span class="c-kw">in</span> ((-<span class="c-num">1</span>, <span class="c-num">0</span>), (<span class="c-num">1</span>, <span class="c-num">0</span>), (<span class="c-num">0</span>, -<span class="c-num">1</span>), (<span class="c-num">0</span>, <span class="c-num">1</span>)):
+        nx, ny = x + dx, y + dy
+        <span class="c-kw">if</span> <span class="c-num">0</span> &lt;= nx &lt; m <span class="c-kw">and</span> <span class="c-num">0</span> &lt;= ny &lt; n <span class="c-kw">and</span> <span class="c-kw">not</span> seen[nx][ny]:
+            <span class="c-kw">if</span> bx == -<span class="c-num">1</span> <span class="c-kw">or</span> g[nx][ny] &lt; g[bx][by]:
+                bx, by = nx, ny
+    <span class="c-kw">if</span> bx == -<span class="c-num">1</span>:                        <span class="c-com"># 四周都走過或出界：停</span>
+        <span class="c-kw">break</span>
+    x, y = bx, by
+<span class="c-fn">print</span>(total)</pre><pre class="c-out">輸入：3 3
+5 3 4
+6 9 1
+8 7 2
+輸出：
+36</pre></div><div class="note"><h4>自己試試看</h4><ul><li>Moodle：本題的 VPL 測資 <b>e287</b>（課堂示範用）。</li><li>ZeroJudge：搜尋題號 <b>e287</b>，送出同一份程式。</li></ul></div></div><div class="foot">程式分兩段：找起點（兩層迴圈）、移動（while True ＋ break）。</div><div class="folio">第<b>九</b>頁</div></article>
+
+<article class="paper" data-folio="十" style="--accent:#3F9A63;--tint:#E2F0EB"><div class="side"><span>除</span><span>錯</span></div><div class="eyebrow">例題 · 除錯 · 5 分鐘</div><h1>e287：印出每一步的位置</h1><div class="body"><p class="tx">移動題最容易錯在「下一步走哪裡」。在每一步印出位置與總和，就能和「步驟 4 完整路徑追蹤」的手算表逐行對照。</p><div class="code" data-code="m, n = map(int, input().split())
+g = []
+for _ in range(m):
+    g.append(list(map(int, input().split())))
+x, y = 0, 0
+for i in range(m):
+    for j in range(n):
+        if g[i][j] &lt; g[x][y]:
+            x, y = i, j
+seen = []
+for _ in range(m):
+    seen.append([False] * n)
+total = 0
+while True:
+    total += g[x][y]
+    seen[x][y] = True
+    print(&#x27;除錯：在&#x27;, (x, y), &#x27;值&#x27;, g[x][y], &#x27;總和&#x27;, total)
+    bx, by = -1, -1
+    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+        nx, ny = x + dx, y + dy
+        if 0 &lt;= nx &lt; m and 0 &lt;= ny &lt; n and not seen[nx][ny]:
+            if bx == -1 or g[nx][ny] &lt; g[bx][by]:
+                bx, by = nx, ny
+    if bx == -1:
+        break
+    x, y = bx, by
+print(total)"><div class="c-label">加上除錯輸出（交卷前刪掉）</div><button class="copy" type="button">複製</button><pre class="c-src">m, n = <span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())
+g = []
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(m):
+    g.append(<span class="c-fn">list</span>(<span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())))
+x, y = <span class="c-num">0</span>, <span class="c-num">0</span>
+<span class="c-kw">for</span> i <span class="c-kw">in</span> <span class="c-fn">range</span>(m):
+    <span class="c-kw">for</span> j <span class="c-kw">in</span> <span class="c-fn">range</span>(n):
+        <span class="c-kw">if</span> g[i][j] &lt; g[x][y]:
+            x, y = i, j
+seen = []
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(m):
+    seen.append([<span class="c-kw">False</span>] * n)
+total = <span class="c-num">0</span>
+<span class="c-kw">while</span> <span class="c-kw">True</span>:
+    total += g[x][y]
+    seen[x][y] = <span class="c-kw">True</span>
+    <span class="c-fn">print</span>(<span class="c-str">'除錯：在'</span>, (x, y), <span class="c-str">'值'</span>, g[x][y], <span class="c-str">'總和'</span>, total)
+    bx, by = -<span class="c-num">1</span>, -<span class="c-num">1</span>
+    <span class="c-kw">for</span> dx, dy <span class="c-kw">in</span> ((-<span class="c-num">1</span>, <span class="c-num">0</span>), (<span class="c-num">1</span>, <span class="c-num">0</span>), (<span class="c-num">0</span>, -<span class="c-num">1</span>), (<span class="c-num">0</span>, <span class="c-num">1</span>)):
+        nx, ny = x + dx, y + dy
+        <span class="c-kw">if</span> <span class="c-num">0</span> &lt;= nx &lt; m <span class="c-kw">and</span> <span class="c-num">0</span> &lt;= ny &lt; n <span class="c-kw">and</span> <span class="c-kw">not</span> seen[nx][ny]:
+            <span class="c-kw">if</span> bx == -<span class="c-num">1</span> <span class="c-kw">or</span> g[nx][ny] &lt; g[bx][by]:
+                bx, by = nx, ny
+    <span class="c-kw">if</span> bx == -<span class="c-num">1</span>:
+        <span class="c-kw">break</span>
+    x, y = bx, by
+<span class="c-fn">print</span>(total)</pre><pre class="c-out">輸入：3 3
+5 3 4
+6 9 1
+8 7 2
+輸出：
+除錯：在 (1, 2) 值 1 總和 1
+除錯：在 (2, 2) 值 2 總和 3
+除錯：在 (2, 1) 值 7 總和 10
+除錯：在 (2, 0) 值 8 總和 18
+除錯：在 (1, 0) 值 6 總和 24
+除錯：在 (0, 0) 值 5 總和 29
+除錯：在 (0, 1) 值 3 總和 32
+除錯：在 (0, 2) 值 4 總和 36
+36</pre></div><div class="note"><h4>對照手算</h4><ul><li>手算路徑：1 → 2 → 4 → 3 → 5 → 6 → 8 → 7 → 9，總和 45。</li><li>印出的位置和手算表一行一行比對；第一個不一樣的地方，就是程式要修改的地方。</li></ul></div></div><div class="foot">除錯用的 print 交卷前一定要刪掉或改成註解，否則輸出會多出內容而答錯。</div><div class="folio">第<b>十</b>頁</div></article>
+
+<article class="paper" data-folio="十一" style="--accent:#2E6F9E;--tint:#E4EDF4"><div class="side"><span>練</span><span>①</span></div><div class="eyebrow">練習</div><h1>掃地機器人</h1><div class="drill-time"><b>40</b><span class="u">分鐘</span><span class="t"><b>練習①</b><br>對應作業：apcs_m2_01.html</span></div><div class="body"><div class="dsec"><h4>要做什麼</h4><ol class="steps"><li>打開 <b>apcs_m2_01.html</b>，讀入地圖、起點與指令。</li><li>依指令移動，撞到牆或超出地圖就停在原地。</li><li>輸出最後的位置與走過的格子數，送 VPL 評測。</li></ol></div><div class="code" data-code="r, c = map(int, input().split())
+g = []
+for _ in range(r):
+    g.append(input())
+x, y = map(int, input().split())
+cmd = input().strip()
+# 想想：四個方向要怎麼表示？下一格「能不能走」要先檢查哪些條件？"><div class="c-label">起手式（接下去自己寫）</div><button class="copy" type="button">複製</button><pre class="c-src">r, c = <span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())
+g = []
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(r):
+    g.append(<span class="c-fn">input</span>())
+x, y = <span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())
+cmd = <span class="c-fn">input</span>().strip()
+<span class="c-com"># 想想：四個方向要怎麼表示？下一格「能不能走」要先檢查哪些條件？</span></pre></div><div class="dex"><h4>子題</h4><div class="row"><span class="k">子題 1</span><span class="v">地圖只有一列</span><span class="k">子題 2</span><span class="v">一般情況</span></div></div></div><div class="note"><h4>注意</h4><ul><li>和 e287 一樣要用方向陣列、檢查邊界；不同的是方向由「指令」決定。</li><li>走過的格子用 seen 表記錄（和例題一樣），第一次走到才加 1，重複的只算一次。</li></ul></div><div class="foot">課後延伸：到 ZeroJudge 練習 <b>e287、o712</b>。</div><div class="folio">第<b>十一</b>頁</div></article>
+
+<article class="paper" data-folio="十二" style="--accent:#3F9A63;--tint:#E2F0EB"><div class="side"><span>總</span><span>結</span></div><div class="eyebrow">總結 · 5 分鐘</div><h1>這堂課你會了什麼</h1><div class="body"><div class="tw"><table><tr><th>能力</th><th>一句話記住</th><th>考古題</th></tr><tr><td>方向陣列</td><td>四個方向寫成 (dx, dy) 的表</td><td>e287</td></tr><tr><td>邊界檢查</td><td>先檢查 0 ≤ nx &lt; m，再讀 g[nx][ny]</td><td>e287</td></tr><tr><td>依規則移動</td><td>找下一步 → 移動 → 標記走過，直到不能走</td><td>e287</td></tr><tr><td>除錯</td><td>每一步印出位置，和手算的路徑對照</td><td>每一題</td></tr></table></div><div class="note"><h4>課後怎麼練</h4><ul><li>完成課堂練習 apcs_m2_01。</li><li>想多學：<b>「APCS 中級延伸」</b>延伸二（g596 往四個方向延伸），以及本講義的延伸教材「周圍八格」。</li><li>下一堂（APCS 中級 3）：同時更新。</li></ul></div></div><div class="foot">VPL <b>只有課堂能評測</b>；回家用 IDLE 練習，或直接到 ZeroJudge 送出考古題。</div><div class="folio">第<b>十二</b>頁</div></article>
+
+<article class="paper" data-folio="十三" style="--accent:#7A5BA6;--tint:#EEE8F5"><div class="side"><span>延</span><span>伸</span></div><div class="eyebrow">延伸教材 · 八個方向</div><h1>周圍八格</h1><div class="body"><p class="tx">有些題目要看<b>周圍 8 格</b>（含斜對角），例如踩地雷的提示數字。用兩層 for 讓 di、dj 各從 −1 走到 1，跳過自己即可。</p><div class="code" data-code="r, c = map(int, input().split())
+g = []
+for _ in range(r):
+    g.append(input())
+for i in range(r):
+    row = &#x27;&#x27;
+    for j in range(c):
+        if g[i][j] == &#x27;*&#x27;:
+            row += &#x27;*&#x27;
+            continue
+        k = 0
+        for di in (-1, 0, 1):                     # 周圍 8 格（含自己，自己不是地雷）
+            for dj in (-1, 0, 1):
+                ni, nj = i + di, j + dj
+                if 0 &lt;= ni &lt; r and 0 &lt;= nj &lt; c and g[ni][nj] == &#x27;*&#x27;:
+                    k += 1
+        row += str(k)
+    print(row)"><div class="c-label">地雷提示（每個空地周圍有幾顆地雷）</div><button class="copy" type="button">複製</button><pre class="c-src">r, c = <span class="c-fn">map</span>(<span class="c-fn">int</span>, <span class="c-fn">input</span>().split())
+g = []
+<span class="c-kw">for</span> _ <span class="c-kw">in</span> <span class="c-fn">range</span>(r):
+    g.append(<span class="c-fn">input</span>())
+<span class="c-kw">for</span> i <span class="c-kw">in</span> <span class="c-fn">range</span>(r):
+    row = <span class="c-str">''</span>
+    <span class="c-kw">for</span> j <span class="c-kw">in</span> <span class="c-fn">range</span>(c):
+        <span class="c-kw">if</span> g[i][j] == <span class="c-str">'*'</span>:
+            row += <span class="c-str">'*'</span>
+            <span class="c-kw">continue</span>
+        k = <span class="c-num">0</span>
+        <span class="c-kw">for</span> di <span class="c-kw">in</span> (-<span class="c-num">1</span>, <span class="c-num">0</span>, <span class="c-num">1</span>):                     <span class="c-com"># 周圍 8 格（含自己，自己不是地雷）</span>
+            <span class="c-kw">for</span> dj <span class="c-kw">in</span> (-<span class="c-num">1</span>, <span class="c-num">0</span>, <span class="c-num">1</span>):
+                ni, nj = i + di, j + dj
+                <span class="c-kw">if</span> <span class="c-num">0</span> &lt;= ni &lt; r <span class="c-kw">and</span> <span class="c-num">0</span> &lt;= nj &lt; c <span class="c-kw">and</span> g[ni][nj] == <span class="c-str">'*'</span>:
+                    k += <span class="c-num">1</span>
+        row += <span class="c-fn">str</span>(k)
+    <span class="c-fn">print</span>(row)</pre><pre class="c-out">輸入：3 4
+*...
+..*.
+....
+輸出：
+*211
+12*1
+0111</pre></div><ul class="items"><li>邊界檢查一樣重要：角落的格子只有 3 個鄰居。</li></ul></div><div class="foot">相關考古題：k732 特殊位置。</div><div class="folio">第<b>十三</b>頁</div></article>
+
+<article class="paper" data-folio="十四" style="--accent:#7A5BA6;--tint:#EEE8F5"><div class="side"><span>延</span><span>伸</span></div><div class="eyebrow">延伸教材 · 自我挑戰</div><h1>更多方格移動題</h1><div class="body"><div class="tw"><table><tr><th>題號</th><th>題目</th><th>用到的能力</th></tr><tr><td>o712</td><td>蒐集寶石（APCS 202410-2）</td><td>方向陣列、依規則移動</td></tr><tr><td>m932</td><td>蜜蜂觀察（APCS 202401-2）</td><td>六個方向的移動</td></tr><tr><td>k732</td><td>特殊位置（APCS 202306-2）</td><td>周圍範圍的檢查</td></tr><tr><td>m371</td><td>卡牌遊戲（APCS 202310-2）</td><td>往一個方向找</td></tr><tr><td>g276</td><td>魔王迷宮（APCS 202109-2）</td><td>多個物件移動（中級延伸）</td></tr></table></div><div class="note"><h4>怎麼練</h4><ul><li>到 ZeroJudge 用題號搜尋。</li><li>先用範例手算一次，寫出「每一回合要做的事」，再寫程式。</li></ul></div></div><div class="foot">寫完一題，記下它用到的能力。</div><div class="folio">第<b>十四</b>頁</div></article></main>
+<aside class="rail">
+  <button class="rail-btn" id="menu" aria-label="開啟大綱" title="大綱">☰</button>
+  <div class="pager">
+    <button id="prev" aria-label="上一頁" title="上一頁">▲</button>
+    <span class="pos" id="pos"></span>
+    <button id="next" aria-label="下一頁" title="下一頁">▼</button>
+  </div>
+  <button class="rail-btn" id="print" aria-label="列印" title="列印">⎙</button>
+</aside>
+<script>
+const papers=[...document.querySelectorAll('.paper')];
+const tocItems=[...document.querySelectorAll('.toc li')];
+const pos=document.getElementById('pos');
+const prev=document.getElementById('prev'), next=document.getElementById('next');
+const toc=document.getElementById('toc'), scrim=document.getElementById('scrim');
+const HAN=papers.map(p=>p.dataset.folio), LAST=HAN[HAN.length-1];
+let i=0;
+function mark(n){
+  i=Math.max(0,Math.min(papers.length-1,n));
+  papers.forEach((p,k)=>p.classList.toggle('cur',k===i));
+  tocItems.forEach((t,k)=>t.classList.toggle('cur',k===i));
+  pos.innerHTML='<b>'+HAN[i]+'</b><s></s><i>'+LAST+'</i>';
+  prev.disabled=i===0; next.disabled=i===papers.length-1;
+}
+function go(n){
+  n=Math.max(0,Math.min(papers.length-1,n));
+  papers[n].scrollIntoView({behavior:'smooth',block:'start'});
+  history.replaceState(null,'','#p'+(n+1));
+  mark(n);
+}
+function openToc(o){toc.classList.toggle('on',o);scrim.classList.toggle('on',o);}
+prev.onclick=()=>go(i-1); next.onclick=()=>go(i+1);
+document.getElementById('menu').onclick=()=>openToc(true);
+document.getElementById('close').onclick=()=>openToc(false);
+scrim.onclick=()=>openToc(false);
+tocItems.forEach((t,k)=>{t.onclick=()=>{go(k);openToc(false);};
+  t.tabIndex=0;t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t.click();}};});
+document.getElementById('print').onclick=()=>window.print();
+addEventListener('keydown',e=>{
+  if(e.target.classList&&e.target.classList.contains('copy'))return;
+  if(e.key==='PageDown'){e.preventDefault();go(i+1);}
+  else if(e.key==='PageUp'){e.preventDefault();go(i-1);}
+  else if(e.key==='ArrowRight'){e.preventDefault();go(i+1);}
+  else if(e.key==='ArrowLeft'){e.preventDefault();go(i-1);}
+  else if(e.key==='Escape')openToc(false);
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(papers.length-1);}
+});
+// 捲動時更新目前頁
+let ticking=false;
+function onScroll(){
+  if(ticking)return; ticking=true;
+  requestAnimationFrame(()=>{
+    const mid=innerHeight*0.35;
+    let best=0,bd=Infinity;
+    papers.forEach((p,k)=>{
+      const r=p.getBoundingClientRect();
+      const d=Math.abs(r.top-mid);
+      if(r.bottom>0&&d<bd){bd=d;best=k;}
+    });
+    mark(best); ticking=false;
+  });
+}
+addEventListener('scroll',onScroll,{passive:true});
+const h=parseInt((location.hash||'').replace('#p',''),10);
+if(!isNaN(h)&&h>=1){papers[h-1].scrollIntoView({block:'start'});mark(h-1);}else{mark(0);}
+</script>
+<script id="copyfix">
+(function(){
+  function fallback(text){
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    ta.remove();return ok;
+  }
+  function done(btn,ok){var t=btn.dataset.label||btn.textContent;btn.dataset.label=t;
+    btn.textContent=ok?'已複製':'請手動選取';setTimeout(function(){btn.textContent=t;},1500);}
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest&&e.target.closest('.copy');if(!btn)return;
+    var box=btn.closest('[data-code]');var pre=btn.parentElement.querySelector('pre');
+    var text=box?box.dataset.code:(pre?pre.innerText:'');
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){done(btn,true);},function(){done(btn,fallback(text));});
+    }else{done(btn,fallback(text));}
+  });
+})();
+</script></body>
+</html>
