@@ -1,0 +1,327 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>210_期末專題製作指南</title><style>
+:root{
+  --paper:#FCFBF8;--field:#E7EDF0;--ink:#203246;--sub:#536C80;--pale:#C4D6DE;
+  --soft:#E6EEF2;--rule:#B4C9D9;--akane:#C52832;
+  --serif:"Noto Serif TC","Songti TC","Source Han Serif TC","Yu Mincho","MS Mincho",serif;
+  --sans:"Noto Sans TC","PingFang TC","Hiragino Sans","Microsoft JhengHei",sans-serif;
+  --mono:"JetBrains Mono","Cascadia Mono","Consolas","Menlo","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--field);color:var(--ink);font-family:var(--sans);
+  padding:2.2rem 0 4rem}
+.stage{--pw:min(92vw, 790px);display:flex;flex-direction:column;
+  align-items:center;gap:1.8rem}
+.paper{display:flex;flex-direction:column;position:relative;width:var(--pw);
+  min-height:22em;height:auto;background:var(--paper);
+  border:1px solid var(--rule);box-shadow:0 1px 2px rgba(43,57,69,.06),0 18px 44px rgba(43,57,69,.14);
+  font-size:clamp(12px, calc(var(--pw)/46), 17px);padding:2.9em 2.6em 3.4em;
+  scroll-margin-top:1.6rem;--accent:var(--sub);--tint:var(--soft)}
+.paper::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:var(--accent)}
+@media (max-width:640px){.stage{--pw:94vw}}
+
+.side{position:absolute;top:2.8em;right:.9em;display:flex;flex-direction:column;align-items:center;
+  font-family:var(--serif);font-size:.88em;color:var(--accent);opacity:.9}
+.side span{line-height:1.42;display:block}
+.side span.dot{font-size:.55em;line-height:2.2;opacity:.7}
+.side::after{content:"";display:block;margin-top:.5em;width:1px;height:3em;background:var(--accent);opacity:.4}
+.folio{position:absolute;bottom:1.1em;right:1.9em;font-family:var(--serif);color:var(--sub);
+  font-size:.74em;letter-spacing:.2em}
+.folio b{font-weight:400;font-size:1.6em;color:var(--ink);margin:0 .18em}
+
+.eyebrow{font-size:.82em;letter-spacing:.4em;color:var(--accent);font-weight:700;
+  padding-bottom:.65em;border-bottom:2px solid var(--accent);margin-right:2.2em}
+h1{font-family:var(--serif);font-size:2em;line-height:1.32;font-weight:700;
+  margin:.55em 1.8em .3em 0;letter-spacing:.03em}
+
+.body{display:flex;flex-direction:column;gap:1.15em}
+figure{margin:0;display:flex;align-items:center;justify-content:center}
+figure img{display:block;width:100%;height:auto}
+
+ul.items{list-style:none;margin:0;padding:0}
+ul.items li{position:relative;padding:.55em 0 .55em 1.5em;font-size:1.02em;line-height:1.75;
+  border-top:1px solid var(--rule)}
+ul.items li:last-child{border-bottom:1px solid var(--rule)}
+ul.items li::before{content:"";position:absolute;left:.1em;top:1.25em;width:.5em;height:.5em;background:var(--accent)}
+ul.items li b{color:var(--accent)}
+
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:.55em 0 .55em 2.2em;
+  font-size:1.02em;line-height:1.65;border-bottom:1px solid var(--rule)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:.62em;width:1.5em;height:1.5em;
+  line-height:1.5em;text-align:center;background:var(--accent);color:var(--paper);
+  font-family:var(--serif);font-size:.85em}
+ol.steps li b{color:var(--accent)}
+
+.foot{margin-top:.7em;background:var(--tint);border-left:5px solid var(--accent);
+  padding:.75em 1em;font-size:1em;line-height:1.65;flex:0 0 auto}
+.foot b{color:var(--accent)}
+.warn{background:var(--akane);color:var(--paper);font-family:var(--serif);font-weight:700;
+  font-size:1.05em;padding:.5em .85em;text-align:center;letter-spacing:.05em}
+
+table{border-collapse:collapse;width:100%;font-size:.98em}
+th,td{border:1px solid var(--rule);padding:.62em .75em;text-align:left;line-height:1.6}
+th{background:var(--tint);color:var(--accent);font-weight:700;font-size:.95em}
+td:first-child{font-family:var(--mono);font-weight:700;color:var(--accent);white-space:nowrap}
+tbody tr:nth-child(even){background:#FAFCFD}
+
+/* 程式碼 */
+.code{position:relative;background:#F6F8F6;border:1px solid #DDE4E2;border-left:4px solid var(--accent);
+  padding:.7em .95em .75em}
+.c-label{font-size:.82em;color:var(--sub);letter-spacing:.06em;margin-bottom:.35em;
+  font-family:var(--serif)}
+pre{margin:0;font-family:var(--mono);font-size:1.06em;line-height:1.75;white-space:pre-wrap;
+  word-break:break-word}
+.c-src{color:#203246}
+.c-kw{color:#C52832;font-weight:700}
+.c-fn{color:#0868B2;font-weight:700}
+.c-str{color:#008451}
+.c-num{color:#B87905;font-weight:700}
+.c-com{color:#93A2AC;font-style:italic}
+.c-out{margin-top:.5em;padding-top:.45em;border-top:1px dashed #C9D5D2;color:#4C5B66;font-size:.94em}
+.c-out::before{content:"▸ 執行結果";display:block;font-family:var(--sans);font-size:.8em;
+  color:var(--sub);letter-spacing:.12em;margin-bottom:.25em}
+.c-out.err{color:#C52832}
+.c-out.err::before{content:"▸ 錯誤訊息";color:#C52832}
+.copy{position:absolute;top:.45em;right:.5em;font-family:var(--sans);font-size:.76em;
+  letter-spacing:.1em;color:var(--sub);background:var(--paper);border:1px solid var(--rule);
+  border-radius:3px;padding:.2em .55em;cursor:pointer}
+.copy:hover{background:var(--soft);color:var(--ink)}
+.copy.done{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+
+/* 圖 + 程式 對照 */
+.split{display:grid;grid-template-columns:38% 1fr;gap:1em;align-items:center}
+.split.narrow{grid-template-columns:31% 1fr}
+.split.narrow pre{font-size:.97em}
+.split.stack{grid-template-columns:1fr;gap:.6em}
+.split.big{grid-template-columns:1fr;gap:.7em}
+.split.big{grid-template-rows:auto auto auto}
+.split.big .fc img{width:auto;height:auto;max-width:100%;max-height:26em}
+.split.stack .fc img{max-height:12em;width:auto;margin:0 auto}
+.split .fc{border:1px dashed var(--pale);background:#FBFCFD;padding:.4em;display:flex;
+  align-items:center;justify-content:center}
+.split .fc img{width:100%;max-height:100%;display:block}
+.split .cap{grid-column:1/-1;font-size:.85em;color:var(--sub);font-family:var(--serif);
+  letter-spacing:.1em;margin-bottom:-.35em}
+
+/* 練習操作頁（drill） */
+.drill-time{display:flex;align-items:center;gap:.7em;background:var(--accent);
+  color:var(--paper);padding:.65em 1.1em;margin:.2em 0 .1em}
+.drill-time b{font-family:var(--serif);font-size:3.4em;line-height:.85;font-weight:700}
+.drill-time .u{font-size:1.15em;font-weight:700;letter-spacing:.08em}
+.drill-time .t{margin-left:auto;text-align:right;font-size:.95em;line-height:1.55;opacity:.95}
+.drill-time .t b{font-family:var(--sans);font-size:1em;font-weight:700;line-height:1.55}
+.dsec{margin-top:.2em}
+.dsec h4{font-family:var(--serif);font-size:1.05em;letter-spacing:.2em;margin:0 0 .45em;
+  color:var(--accent);padding-bottom:.3em;border-bottom:2px solid var(--accent)}
+.dsec ol.steps li{font-size:1.12em;padding:.6em 0 .6em 2.3em}
+.dsec ol.steps li::before{top:.72em;width:1.6em;height:1.6em;line-height:1.6em;font-size:.88em}
+.note{background:var(--tint);border-left:5px solid var(--accent);padding:.75em 1em}
+.note h4{font-family:var(--serif);font-size:1em;letter-spacing:.2em;margin:0 0 .35em;color:var(--accent)}
+.note ul{list-style:none;margin:0;padding:0}
+.note li{position:relative;padding:.3em 0 .3em 1.3em;font-size:1.02em;line-height:1.7}
+.note li::before{content:"";position:absolute;left:.1em;top:1.02em;width:.45em;height:.45em;
+  background:var(--accent)}
+.note li b{color:var(--accent)}
+.dex{border:1.6px dashed var(--accent);background:#FBFCFD;padding:.65em .9em}
+.dex h4{font-family:var(--serif);font-size:1em;letter-spacing:.2em;margin:0 0 .4em;color:var(--accent)}
+.dex .row{display:grid;grid-template-columns:auto 1fr;gap:.3em .9em;
+  font-size:1em;line-height:1.65}
+.dex .k{color:var(--accent);font-weight:700;white-space:nowrap}
+.dex .v b{color:var(--ink)}
+
+/* 練習頁 */
+.file{position:absolute;top:2.4em;right:2.9em;font-family:var(--serif);font-size:.86em;
+  font-weight:700;color:var(--accent);border:2px solid var(--accent);padding:.2em .6em;background:var(--paper)}
+.task{background:var(--tint);border:2px solid var(--accent);padding:.9em 1em;
+  font-size:1.15em;line-height:1.8}
+.task b{color:var(--accent)}
+.task .ex{display:block;margin-top:.4em;font-size:.85em;color:var(--sub)}
+.hint{margin-top:.6em;border-top:2px solid var(--accent);padding-top:.5em}
+.hint h4{font-family:var(--serif);font-size:.98em;margin:0 0 .3em;color:var(--accent);letter-spacing:.16em}
+.hint ol{list-style:none;margin:0;padding:0;counter-reset:h}
+.hint ol li{counter-increment:h;position:relative;padding:.28em 0 .28em 1.8em;font-size:.98em;line-height:1.6}
+.hint ol li::before{content:counter(h);position:absolute;left:0;top:.38em;width:1.25em;height:1.25em;
+  line-height:1.25em;text-align:center;background:var(--accent);color:var(--paper);
+  font-size:.78em;font-family:var(--serif)}
+.hint ol li b{color:var(--accent)}
+
+/* 封面 */
+.paper.cover{padding-top:4em}
+.cover .seal{position:absolute;top:2.6em;right:2.8em;width:3.1em;height:3.1em;
+  border:2.5px solid var(--akane);border-radius:3px;color:var(--akane);font-family:var(--serif);
+  font-size:1em;font-weight:700;display:flex;align-items:center;justify-content:center;
+  line-height:1.05;text-align:center;transform:rotate(-4deg)}
+.cover .mark{font-family:var(--serif);font-size:.85em;letter-spacing:.5em;color:var(--sub)}
+.cover h1{font-size:3em;line-height:1.24;margin:.6em 1.4em .3em 0}
+.cover .sub{font-family:var(--serif);font-size:1.15em;letter-spacing:.22em;color:var(--accent);font-weight:600}
+.cover .rule{height:2px;background:var(--accent);margin:1.1em 2em 1.1em 0;opacity:.5}
+.cover .lead{font-size:1.1em;line-height:1.9;background:var(--tint);border-left:6px solid var(--accent);
+  padding:.9em 1em;margin-right:1em}
+.cover .lead b{color:var(--accent)}
+
+@media (max-width:640px){.split{grid-template-columns:1fr}}
+
+.menu-btn{position:fixed;top:1.1rem;right:1.1rem;z-index:30;background:var(--paper);
+  border:1px solid var(--rule);border-radius:2px;color:var(--ink);font-family:var(--serif);
+  font-size:.9rem;letter-spacing:.24em;padding:.6rem 1rem;cursor:pointer;box-shadow:0 2px 10px rgba(43,57,69,.1)}
+.menu-btn:hover{background:var(--soft)}
+.menu-btn:focus-visible,.nav button:focus-visible,.toc li:focus-visible,.copy:focus-visible{outline:2px solid var(--sub);outline-offset:2px}
+.scrim{position:fixed;inset:0;background:rgba(43,57,69,.22);opacity:0;pointer-events:none;transition:opacity .25s;z-index:31}
+.scrim.on{opacity:1;pointer-events:auto}
+.toc{position:fixed;top:0;right:0;height:100%;width:min(23rem,88vw);z-index:32;background:var(--paper);
+  border-left:1px solid var(--rule);transform:translateX(101%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+  padding:2.5rem 1.4rem;overflow-y:auto}
+.toc.on{transform:none}
+.toc h2{font-family:var(--serif);font-size:1rem;letter-spacing:.5em;font-weight:600;color:var(--sub);
+  margin:0 0 1.1rem;padding-bottom:.8rem;border-bottom:1px solid var(--rule)}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{display:flex;gap:.7rem;align-items:baseline;cursor:pointer;padding:.55rem .5rem;
+  border-bottom:1px solid var(--rule);font-size:.9rem;border-left:5px solid var(--accent,var(--pale))}
+.toc li:hover{background:var(--soft)}
+.toc li.cur{background:var(--soft)}
+.paper.cur{box-shadow:0 1px 2px rgba(43,57,69,.06),0 18px 44px rgba(43,57,69,.14),
+  0 0 0 2px var(--accent)}
+.toc .n{font-family:var(--serif);color:var(--accent,var(--sub));min-width:2.4em;font-weight:700;font-size:.85rem}
+.toc .close{position:absolute;top:.9rem;right:1rem;background:none;border:0;font-size:1.3rem;color:var(--sub);cursor:pointer;line-height:1}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:1.1rem;z-index:25;display:flex;
+  align-items:center;gap:.5rem;background:var(--paper);border:1px solid var(--rule);border-radius:999px;
+  padding:.34rem .5rem;box-shadow:0 2px 12px rgba(43,57,69,.12)}
+.nav button{border:0;background:none;cursor:pointer;color:var(--ink);font-size:1rem;padding:.35rem .7rem;border-radius:999px}
+.nav button:hover:not(:disabled){background:var(--soft)}
+.nav button:disabled{color:var(--pale);cursor:default}
+.nav .pos{font-family:var(--serif);font-size:.88rem;color:var(--sub);letter-spacing:.1em;min-width:6.5rem;text-align:center}
+.print{position:fixed;left:1.1rem;bottom:1.1rem;z-index:25;background:none;border:1px solid var(--rule);
+  border-radius:2px;color:var(--sub);font-size:.8rem;letter-spacing:.2em;padding:.5rem .8rem;cursor:pointer;font-family:var(--serif)}
+.print:hover{background:var(--paper)}
+
+
+/* ---------- 右側控制列（大綱／翻頁／列印） ---------- */
+.menu-btn{display:none!important}
+.rail{position:fixed;right:.8rem;top:50%;transform:translateY(-50%);z-index:30;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.rail button{width:2.4rem;height:2.4rem;display:flex;align-items:center;justify-content:center;
+  background:var(--paper);border:1px solid var(--rule);border-radius:6px;color:var(--sub);
+  font-size:1rem;line-height:1;cursor:pointer;padding:0;font-family:var(--sans);
+  box-shadow:0 1px 6px rgba(43,57,69,.1)}
+.rail button:hover:not(:disabled){background:var(--soft);color:var(--ink)}
+.rail button:disabled{color:var(--pale);cursor:default}
+.rail button:focus-visible{outline:2px solid var(--sub);outline-offset:2px}
+.pager{display:flex;flex-direction:column;align-items:center;background:var(--paper);
+  border:1px solid var(--rule);border-radius:6px;overflow:hidden;
+  box-shadow:0 1px 6px rgba(43,57,69,.1)}
+.pager button{border:0;border-radius:0;box-shadow:none;height:2rem;font-size:.8rem}
+.pager .pos{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:100%;min-width:2.4rem;padding:.3rem 0;font-family:var(--serif);color:var(--sub);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);line-height:1.15}
+.pager .pos b{font-weight:600;font-size:.82rem;color:var(--ink)}
+.pager .pos i{font-style:normal;font-size:.66rem}
+.pager .pos s{display:block;width:1.05rem;height:1px;background:var(--rule);margin:.15rem 0;
+  text-decoration:none}
+@media (max-width:640px){.rail{right:.4rem;gap:.35rem}
+  .rail button{width:2.1rem;height:2.1rem}}
+@media print{.rail{display:none!important}}
+
+@media print{
+  @page{size:A4 portrait;margin:0}
+  body{background:#fff;display:block;overflow:visible}
+  .menu-btn,.toc,.scrim,.nav,.print,.copy{display:none!important}
+  .stage{--pw:210mm}
+  .stage{--pw:210mm;gap:0}
+  .paper{display:flex!important;flex-direction:column;width:210mm;min-height:0;height:auto;
+    font-size:11.5pt;border:0;box-shadow:none;page-break-after:always;
+    padding:16mm 15mm 14mm}
+  .paper.cur{box-shadow:none}
+  .paper:last-child{page-break-after:auto}
+}
+
+.stage{--pw:790px}.paper{width:790px;min-height:1117px;padding:45px 55px 57px;font-size:15px}.paper h1{font-size:33px;margin:.48em 15px .3em 0;line-height:1.32}.paper .body{gap:14px}.eyebrow{font-size:12px;font-weight:800;border-bottom-width:3px}.side{font-size:12px;top:55px}.deck{line-height:1.75;color:var(--sub);margin:0 0 16px}.topic{font-family:var(--serif);font-size:20px;color:var(--accent);margin:0 0 9px;font-weight:700}.diagram{background:#FBFCFD;border:1px solid #A7C8DF;padding:10px 13px 8px;margin:0}.diagram svg{display:block;width:100%;height:auto}.diagram figcaption{color:var(--sub);font-size:11px;line-height:1.6;margin-top:4px}.task-grid{display:grid;grid-template-columns:282px 1fr;gap:19px;align-items:start}.task-grid .code{padding:12px 12px 13px;border-left-width:5px}.task-grid pre{font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}.c-label{font-size:11px;margin-bottom:8px;padding-right:40px}.c-fn{color:#0868B2}.c-num{color:#A36400}.c-com{color:#536C80}.variation{border-top:1px solid var(--rule);padding:8px 0;font-size:13px;line-height:1.75}.variation:first-child{border-top:0;padding-top:0}.variation b{color:var(--accent)}.listen-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.listen-grid>div{border-top:3px solid var(--accent);padding-top:8px;font-size:13px;line-height:1.7}.listen-grid b{display:block;color:var(--accent);margin-bottom:4px}.record-link{font-size:11px;color:var(--sub);margin:0}.mini-code{font-family:var(--mono);color:#0868B2;background:#EAF3FA;padding:1px 4px}.overview{display:grid;grid-template-columns:1fr 1fr;gap:14px}.overview div{border-top:3px solid var(--accent);background:var(--tint);padding:14px;line-height:1.8}.overview b{display:block;color:var(--accent)}.body p{line-height:1.8;margin:.1em 0}.paper.cover h1{font-size:49px;margin-right:40px}.cover .lead{font-size:17px}.code-full pre{font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.code-full{padding:15px 18px}.step-label{font-size:12px;color:var(--accent);letter-spacing:.1em}.notes-list{padding-left:20px;margin:0}.notes-list li{line-height:1.8;margin:7px 0}.folio{font-size:11px}.pair-time{background:var(--accent);color:#fff;padding:9px 12px;font-size:12px;line-height:1.7}.paper td:first-child{white-space:normal;font-family:var(--sans)}.paper th{background:#0868B2;color:white}.paper table{font-size:13px}.cover .seal{border-color:#B87905;color:#B87905}.paper .foot{font-size:13px}.rail{right:1rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.toc{width:min(27rem,92vw)}
+@media screen and (max-width:850px){.stage{--pw:94vw}.paper{width:94vw;min-height:0;padding:32px 36px 50px 27px}.paper h1{font-size:28px}.paper.cover h1{font-size:39px}.side{display:none}.task-grid,.overview,.listen-grid{grid-template-columns:1fr}.task-grid pre{font-size:14px}.diagram{padding:8px}.rail{right:4px}.paper .body{gap:13px}}
+@media print{.stage{--pw:210mm;gap:0}.paper{width:210mm;min-height:0;height:auto;padding:13mm 14mm 17mm;font-size:10pt;break-after:page;overflow:visible}.paper h1{font-size:25pt}.paper .body{gap:10px}.deck{font-size:10pt;margin-bottom:10px}.eyebrow{font-size:9pt}.task-grid{grid-template-columns:74mm 1fr;gap:5mm}.task-grid pre{font-size:9.3pt;line-height:1.55}.variation{font-size:9pt;padding:6px 0;line-height:1.65}.listen-grid>div{font-size:9pt}.diagram{break-inside:avoid}.diagram figcaption{font-size:8pt}.code{break-inside:avoid}.code-full pre{font-size:9.2pt;line-height:1.55}.folio{bottom:5mm}.overview{break-inside:avoid}.rail{display:none!important}.paper.cover{min-height:297mm}.paper:last-child{break-after:auto}.side{display:none}.copy{display:none}.record-link{font-size:8pt}}
+
+.diagram{display:block}@media print{body{padding:0!important;margin:0}.paper.cover{min-height:295mm}}
+
+.paper,.paper.cover{min-height:0;height:auto}.paper.cover{padding-top:45px}.paper{padding-bottom:60px}.paper h1{font-size:32px}.diagram{display:block}.optional{border:1px solid var(--rule);padding:12px 14px;background:#F5FAF7}.optional summary{cursor:pointer;color:var(--accent);font-weight:bold;font-size:15px;line-height:1.7}.optional[open] summary{margin-bottom:12px}.optional .code{margin-top:10px}.optional p{font-size:14px;line-height:1.8}.record-link{font-size:14px;line-height:1.8}.core{background:var(--tint);border-left:5px solid var(--accent);padding:11px 14px;font-size:15px;line-height:1.8}.step-label{font-size:14px}.folio{font-size:12px}@media print{.paper,.paper.cover{min-height:0;height:auto}.optional{display:none}.paper{break-after:page}.record-link{font-size:10pt}.core{font-size:10pt}.paper h1{font-size:25pt}.paper:last-child{break-after:auto}}
+</style></head><body><div class="scrim" id="scrim"></div><nav class="toc" id="toc" aria-label="頁面大綱"><button class="close" id="close" aria-label="關閉大綱">×</button><h2>目次</h2><ul><li style="--accent:#0F6E8C"><span class="n">扉</span><span class="t">封面</span></li><li style="--accent:#0F6E8C"><span class="n">一</span><span class="t">時程</span></li><li style="--accent:#B87905"><span class="n">二</span><span class="t">繳交</span></li><li style="--accent:#B87905"><span class="n">三</span><span class="t">評分</span></li><li style="--accent:#5B4B9A"><span class="n">四</span><span class="t">怎麼寫</span></li><li style="--accent:#5B4B9A"><span class="n">五</span><span class="t">好的說明</span></li><li style="--accent:#5B4B9A"><span class="n">六</span><span class="t">問 AI</span></li></ul></nav><main class="stage"><article id="p1" data-folio="扉" class="paper cover" style="--accent:#0F6E8C;--tint:#E6F1F4"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="seal">專題</div><div class="eyebrow">210 班　音樂・程式　期末專題</div><h1>期末專題<br>製作指南</h1><div class="body"><p>接下來三週是製作時間，第四週上課結束前一定要交。這份指南告訴你：每週做到哪、要交哪三樣東西、怎麼評分，以及作品說明怎麼寫才完整。</p><div class="core">交件日：1/6（第四週）上課結束前，上傳 Classroom</div></div></article><article id="p2" data-folio="一" class="paper " style="--accent:#0F6E8C;--tint:#E6F1F4"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">時程</div><h1>三週做完，第四週交</h1><div class="body"><table style="width:100%;border-collapse:collapse;margin:.6em 0;font-size:.95em"><tr><th style="background:var(--accent);color:#fff;padding:.45em .6em;text-align:left">週次</th><th style="background:var(--accent);color:#fff;padding:.45em .6em;text-align:left">日期</th><th style="background:var(--accent);color:#fff;padding:.45em .6em;text-align:left">要完成到哪裡</th><th style="background:var(--accent);color:#fff;padding:.45em .6em;text-align:left">進度紀錄</th></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">製作第一週</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">12/16</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">定速度、段落長度；主旋律寫成 <code>define</code>，完成 A 段</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">填第一週那頁</td></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">製作第二週</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">12/23</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">用 <code>in_thread</code>／<code>live_loop</code> 加伴奏、鼓、低音；全曲架構完成，長度 ≥ 1 分 30 秒</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">填第二週那頁</td></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">製作第三週</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">12/30</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top"><code>with_fx</code>、<code>amp</code> 修飾；錄音存檔；說明寫完至少一半</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">填第三週那頁</td></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">繳交週</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">1/6</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">補完說明 → 檢核表全部打勾 → 上傳</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">檢核表</td></tr></table><p>每週下課前存一次程式，檔名加日期（例如 <code>張OO_1216.rb</code>），改壞了還能回去。</p></div><div class="folio">第<b>一</b>頁</div></article><article id="p3" data-folio="二" class="paper " style="--accent:#B87905;--tint:#FBF3E3"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">繳交</div><h1>要交的三樣東西</h1><div class="body"><table style="width:100%;border-collapse:collapse;margin:.6em 0;font-size:.95em"><tr><th style="background:var(--accent);color:#fff;padding:.45em .6em;text-align:left">檔案</th><th style="background:var(--accent);color:#fff;padding:.45em .6em;text-align:left">格式</th><th style="background:var(--accent);color:#fff;padding:.45em .6em;text-align:left">要求</th></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">作品說明</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">簡報 .pptx 或 文件 .docx（擇一）</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">用老師給的模板，九個部分都要寫，灰色提示字刪掉</td></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">程式碼</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">.rb</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">Sonic Pi 選 File → Save；打開能直接播放、沒有紅字</td></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">音樂檔</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">.wav（或 .mp3）</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">按 Rec 錄完整首，至少 <b>1 分 30 秒</b>；不接受 YouTube 連結</td></tr></table><div class="core">三個檔名都用：<b>210_座號_姓名_期末專題</b>，例如 210_05_王小明_期末專題.wav</div><p>錄音小提醒：先按 Rec 再按 Run，音樂完全停止、餘音結束後再按 Rec 停止，存檔後自己從頭聽一次。</p></div><div class="folio">第<b>二</b>頁</div></article><article id="p4" data-folio="三" class="paper " style="--accent:#B87905;--tint:#FBF3E3"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">評分</div><h1>怎麼評分</h1><div class="body"><table style="width:100%;border-collapse:collapse;margin:.6em 0;font-size:.95em"><tr><th style="background:var(--accent);color:#fff;padding:.45em .6em;text-align:left">項目</th><th style="background:var(--accent);color:#fff;padding:.45em .6em;text-align:left">比重</th><th style="background:var(--accent);color:#fff;padding:.45em .6em;text-align:left">看什麼</th></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">程式運用</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">35%</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">用到課堂語法的廣度與正確性：<code>define</code>、<code>in_thread</code>／<code>live_loop</code>、<code>.times</code>、<code>chord</code>／<code>scale</code>、<code>with_fx</code> 等；程式能完整播放；用函式和迴圈避免重複</td></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">說明完整度</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">35%</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">九個部分都寫；樂曲架構拍數對得上實際長度；至少 3 段程式碼說明，講清楚「用到的語法」和「這段在做什麼」；心得具體</td></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">音樂表現</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">30%</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">有清楚的段落與層次；曲風（或原曲改編）特色聽得出來；長度 ≥ 1 分 30 秒、錄音完整</td></tr></table><p>音樂檔是作品主體，老師會聽音樂檔評分；程式碼和說明用來看你怎麼做到的。</p></div><div class="folio">第<b>三</b>頁</div></article><article id="p5" data-folio="四" class="paper " style="--accent:#5B4B9A;--tint:#EFECF7"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">作品說明</div><h1>九個部分怎麼寫</h1><div class="body"><table style="width:100%;border-collapse:collapse;margin:.6em 0;font-size:.95em"><tr><th style="background:var(--accent);color:#fff;padding:.45em .6em;text-align:left">部分</th><th style="background:var(--accent);color:#fff;padding:.45em .6em;text-align:left">寫什麼</th></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">1 封面</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">作品名稱、類型、班級座號姓名</td></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">2 作品說明</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">類型、曲風或原曲、創作動機（兩三句）</td></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">3 曲風／原曲介紹</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">背景、三個特徵，以及你打算怎麼呈現</td></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">4 樂曲架構</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">段落表＋速度＋總長度（拍數算式）</td></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">5 聲部設計</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">每個聲部用什麼音色、負責什麼</td></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">6–8 程式碼說明 ×3</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">程式片段、用到的語法（第幾週）、用音樂的話說明效果</td></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">9 心得</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">遇到的困難、怎麼解決、學到什麼</td></tr></table><p>範例檔有兩份：<b>範例一《沙之神殿》</b>（風格仿作・電影配樂）和<b>範例二《愛麗絲在海邊》</b>（Remix・給愛麗絲→Reggae），簡報和文件版內容相同，選你習慣的格式。</p></div><div class="folio">第<b>四</b>頁</div></article><article id="p6" data-folio="五" class="paper " style="--accent:#5B4B9A;--tint:#EFECF7"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">作品說明</div><h1>好的說明 vs 不夠的說明</h1><div class="body"><table style="width:100%;border-collapse:collapse;margin:.6em 0;font-size:.95em"><tr><th style="background:var(--accent);color:#fff;padding:.45em .6em;text-align:left"></th><th style="background:var(--accent);color:#fff;padding:.45em .6em;text-align:left">不夠的寫法</th><th style="background:var(--accent);color:#fff;padding:.45em .6em;text-align:left">好的寫法</th></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">程式碼說明</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">「這段是鼓。」</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">「B 段才加入定音鼓：前面 sleep 48 等前奏和 A 段，之後每 4 拍敲一下，讓音樂突然變得有力量。」</td></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">樂曲架構</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">「大概一分多鐘。」</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">「80 BPM，32 小節 128 拍 → 96 秒，約 1 分 36 秒。」</td></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">心得</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">「很好玩，學到很多。」</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">「一開始所有聲部同時出現很亂，我先在紙上算拍數，再用 sleep 讓每個聲部按段落進來。」</td></tr></table><p>學長姐寫得好的說明都有個共同點：每段程式都說出「為了什麼音樂效果」而這樣寫，而不只是翻譯程式。</p><div class="code" data-code="# B 段才進場：前奏 16 拍 + A 段 32 拍 = 等 48 拍
+in_thread do
+  sleep 48
+  16.times do
+    sample :bd_boom, amp: 1.5
+    sleep 4
+  end
+end"><div class="c-label">範例一的程式碼片段</div><button class="copy" type="button">複製</button><pre class="c-src"><span class="c-com"># B 段才進場：前奏 16 拍 + A 段 32 拍 = 等 48 拍</span>
+<span class="c-fn">in_thread</span> <span class="c-fn">do</span>
+  <span class="c-fn">sleep</span> <span class="c-num">48</span>
+  <span class="c-num">16.</span><span class="c-fn">times</span> <span class="c-fn">do</span>
+    <span class="c-fn">sample</span> <span class="c-str">:bd_boom</span>, amp: <span class="c-num">1.5</span>
+    <span class="c-fn">sleep</span> <span class="c-num">4</span>
+  <span class="c-fn">end</span>
+<span class="c-fn">end</span></pre></div></div><div class="folio">第<b>五</b>頁</div></article><article id="p7" data-folio="六" class="paper " style="--accent:#5B4B9A;--tint:#EFECF7"><div class="side"><span>音</span><span>樂</span><span class="dot">・</span><span>程</span><span>式</span></div><div class="eyebrow">AI 協作</div><h1>卡住時怎麼問 AI</h1><div class="body"><p>一樣用「想 → 問 → 核 → 改」：先想清楚要什麼聲音，再問；AI 給的程式一定要自己跑過、聽過再改。</p><table style="width:100%;border-collapse:collapse;margin:.6em 0;font-size:.95em"><tr><th style="background:var(--accent);color:#fff;padding:.45em .6em;text-align:left">情況</th><th style="background:var(--accent);color:#fff;padding:.45em .6em;text-align:left">可以這樣問</th></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">算長度</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">「我在用 Sonic Pi，use_bpm 80，總共 128 拍，請幫我算是幾分幾秒，並說明算法。」</td></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">出現紅字</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">「我在用 Sonic Pi，這段跑出紅字，請指出是哪一行、哪裡錯，不要整段重寫。」</td></tr><tr><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">寫說明</td><td style="border:1px solid #c9d1d6;padding:.45em .6em;vertical-align:top">「我在用 Sonic Pi，這是我的程式片段，請問我說明裡哪裡講得不清楚？」（說明要自己寫，AI 只幫你檢查）</td></tr></table><div class="core">作品說明要用你自己的話寫；用了 AI 幫忙的地方，在心得「怎麼解決」寫出來。</div></div><div class="folio">第<b>六</b>頁</div></article></main><aside class="rail">
+  <button class="rail-btn" id="menu" aria-label="開啟大綱" title="大綱">☰</button>
+  <div class="pager">
+    <button id="prev" aria-label="上一頁" title="上一頁">▲</button>
+    <span class="pos" id="pos"></span>
+    <button id="next" aria-label="下一頁" title="下一頁">▼</button>
+  </div>
+  <button class="rail-btn" id="print" aria-label="列印" title="列印">⎙</button>
+</aside><script>
+const papers=[...document.querySelectorAll('.paper')];
+const tocItems=[...document.querySelectorAll('.toc li')];
+const pos=document.getElementById('pos');
+const prev=document.getElementById('prev'), next=document.getElementById('next');
+const toc=document.getElementById('toc'), scrim=document.getElementById('scrim');
+const HAN=papers.map(p=>p.dataset.folio), LAST=HAN[HAN.length-1];
+let i=0;
+function mark(n){
+  i=Math.max(0,Math.min(papers.length-1,n));
+  papers.forEach((p,k)=>p.classList.toggle('cur',k===i));
+  tocItems.forEach((t,k)=>t.classList.toggle('cur',k===i));
+  pos.innerHTML='<b>'+HAN[i]+'</b><s></s><i>'+LAST+'</i>';
+  prev.disabled=i===0; next.disabled=i===papers.length-1;
+}
+function go(n){
+  n=Math.max(0,Math.min(papers.length-1,n));
+  papers[n].scrollIntoView({behavior:'smooth',block:'start'});
+  history.replaceState(null,'','#p'+(n+1));
+  mark(n);
+}
+function openToc(o){toc.classList.toggle('on',o);scrim.classList.toggle('on',o);}
+prev.onclick=()=>go(i-1); next.onclick=()=>go(i+1);
+document.getElementById('menu').onclick=()=>openToc(true);
+document.getElementById('close').onclick=()=>openToc(false);
+scrim.onclick=()=>openToc(false);
+tocItems.forEach((t,k)=>{t.onclick=()=>{go(k);openToc(false);};
+  t.tabIndex=0;t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t.click();}};});
+document.getElementById('print').onclick=()=>window.print();
+addEventListener('keydown',e=>{
+  if(e.target.classList&&e.target.classList.contains('copy'))return;
+  if(e.key==='PageDown'){e.preventDefault();go(i+1);}
+  else if(e.key==='PageUp'){e.preventDefault();go(i-1);}
+  else if(e.key==='ArrowRight'){e.preventDefault();go(i+1);}
+  else if(e.key==='ArrowLeft'){e.preventDefault();go(i-1);}
+  else if(e.key==='Escape')openToc(false);
+  else if(e.key==='Home'){e.preventDefault();go(0);}
+  else if(e.key==='End'){e.preventDefault();go(papers.length-1);}
+});
+// 捲動時更新目前頁
+let ticking=false;
+function onScroll(){
+  if(ticking)return; ticking=true;
+  requestAnimationFrame(()=>{
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-3){mark(papers.length-1);ticking=false;return;}
+    const mid=24;
+    let best=0,bd=Infinity;
+    papers.forEach((p,k)=>{
+      const r=p.getBoundingClientRect();
+      const d=Math.abs(r.top-mid);
+      if(r.bottom>0&&d<bd){bd=d;best=k;}
+    });
+    mark(best); ticking=false;
+  });
+}
+addEventListener('scroll',onScroll,{passive:true});
+const h=parseInt((location.hash||'').replace('#p',''),10);
+if(!isNaN(h)&&h>=1&&h<=papers.length){papers[h-1].scrollIntoView({block:'start'});mark(h-1);}else{mark(0);}
+
+document.querySelectorAll('.copy').forEach(b=>{b.onclick=async()=>{const text=b.closest('.code').dataset.code;try{await navigator.clipboard.writeText(text)}catch(e){const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok){b.textContent='請選取程式';return}}b.textContent='已複製';setTimeout(()=>b.textContent='複製',1200)}});
+</script></body></html>
